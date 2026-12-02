@@ -229,32 +229,32 @@
   },
   {
    "id": "autocompact-window",
-   "rule": "autoCompactWindow stays 250000; never commit a different number.",
-   "source": "rules/token-discipline.md (founder 2026-10-17)",
+   "rule": "autoCompactWindow stays 300000; never commit a different number.",
+   "source": "rules/token-discipline.md (founder 2026-12-02)",
    "class": "check",
    "home": "cloud-kit/rules/token-discipline.md",
-   "anchor": "autoCompactWindow is 250000",
+   "anchor": "autoCompactWindow is 300000",
    "surface": "write",
    "action": "block",
    "check": "regex",
-   "message": "autoCompactWindow must stay 250000 (founder 2026-10-17).",
+   "message": "autoCompactWindow must stay 300000 (founder 2026-12-02).",
    "bad": [
     {
      "path": "/r/app/.claude/settings.json",
-     "text": "{\"autoCompactWindow\": 200000}"
+     "text": "{\"autoCompactWindow\": 250000}"
     }
    ],
    "good": [
     {
      "path": "/r/app/.claude/settings.json",
-     "text": "{\"autoCompactWindow\": 250000}"
+     "text": "{\"autoCompactWindow\": 300000}"
     },
     {
      "path": "/r/app/config.json",
      "text": "{\"autoCompactWindow\": 1}"
     }
    ],
-   "pattern": "\\\"autoCompactWindow\\\"\\s*:\\s*(?!250000\\b)\\d+",
+   "pattern": "\\\"autoCompactWindow\\\"\\s*:\\s*(?!300000\\b)\\d+",
    "paths": "(?:^|/)\\.claude/settings(?:\\.local)?\\.json$"
   },
   {
