@@ -1,4 +1,4 @@
-import json, os, subprocess, sys, tempfile, threading, unittest
+import json, os, re, subprocess, sys, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -46,6 +46,31 @@ def run(event, home, token=TOKEN, url=None, extra=None, session="s1", transcript
     if transcript:
         payload["transcript_path"] = transcript
     return subprocess.run([sys.executable, HOOK], input=json.dumps(payload), capture_output=True, text=True, env=env, timeout=20)
+
+
+def hook_timeout():
+    with open(HOOK) as f:
+        return float(re.search(r"^TIMEOUT = ([\d.]+)", f.read(), re.M).group(1))
+
+
+def fastest_run(event, home, limit, **kw):
+    """Best of 3 wall-clock times, stopping at the first under `limit`. Every try must exit 0 silently.
+
+    A busy machine can slow one Python start-up. A hook that really waits on the
+    server is over the limit every time. Each try uses a fresh session so the
+    sent-recently stamp can't skip the request.
+    """
+    import time
+    best = None
+    for i in range(3):
+        t = time.time()
+        r = run(event, home, session=f"timed-{i}", **kw)
+        took = time.time() - t
+        assert (r.returncode, r.stdout, r.stderr) == (0, "", ""), r
+        best = took if best is None else min(best, took)
+        if best < limit:
+            break
+    return best
 
 
 class ChiefCloudReport(unittest.TestCase):
@@ -155,13 +180,9 @@ class ChiefCloudReport(unittest.TestCase):
         self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
 
     def test_hung_server_times_out_fast(self):
-        import time
         srv, url = serve(Hang)
         try:
-            t = time.time()
-            r = run("SessionStart", self.home, url=url)
-            self.assertEqual(r.returncode, 0)
-            self.assertLess(time.time() - t, 5)
+            self.assertLess(fastest_run("SessionStart", self.home, 5, url=url), 5)
         finally:
             srv.shutdown()
 
@@ -174,15 +195,21 @@ class ChiefCloudReport(unittest.TestCase):
         self.assertEqual([h["body"]["event"]["chat_state"] for h in Capture.hits], ["waiting", "working"])
 
     def test_background_mode_returns_at_once_even_with_a_hung_server(self):
-        import time
         srv, url = serve(Hang)
         try:
-            t = time.time()
-            r = run("Stop", self.home, url=url, extra={"CHIEF_HOOK_FOREGROUND": "0"})
-            self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
-            self.assertLess(time.time() - t, 1.0)
+            # Waiting inline always takes at least the hook's own request timeout.
+            limit = hook_timeout()
+            self.assertLess(fastest_run("Stop", self.home, limit, url=url, extra={"CHIEF_HOOK_FOREGROUND": "0"}), limit)
         finally:
             srv.shutdown()
+
+    def test_background_mode_still_posts(self):
+        import time
+        run("SessionStart", self.home, url=self.url, extra={"CHIEF_HOOK_FOREGROUND": "0"})
+        end = time.time() + 15
+        while not Capture.hits and time.time() < end:
+            time.sleep(0.05)
+        self.assertEqual(len(Capture.hits), 1)
 
     def test_skips_chief_runner_and_opt_out(self):
         for extra in ({"CHIEF_RUNNER": "1"}, {"CHIEF_JOB_ID": "j"}, {"CHIEF_LEDGER_SKIP": "1"}):
@@ -222,11 +249,12 @@ class ChiefCloudReport(unittest.TestCase):
             def log_message(self, *a):
                 pass
 
-        bad_srv = HTTPServer(("127.0.0.2", 0), Bad)
+        # "127.1" reaches loopback but is not on the allowlist; macOS has no 127.0.0.2 to bind.
+        bad_srv = HTTPServer(("127.0.0.1", 0), Bad)
         threading.Thread(target=bad_srv.serve_forever, daemon=True).start()
         try:
             mod.DEFAULT_URL = self.url
-            env = {"HOME": self.home, "CHIEF_INGEST_CLOUD_TOKEN": TOKEN, "CHIEF_INGEST_URL": f"http://127.0.0.2:{bad_srv.server_port}/"}
+            env = {"HOME": self.home, "CHIEF_HOOK_FOREGROUND": "1", "CHIEF_INGEST_CLOUD_TOKEN": TOKEN, "CHIEF_INGEST_URL": f"http://127.1:{bad_srv.server_port}/"}
             stdin = io.StringIO(json.dumps({"hook_event_name": "SessionStart", "session_id": "s9", "cwd": self.home}))
             with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sys, "stdin", stdin):
                 mod.main()
