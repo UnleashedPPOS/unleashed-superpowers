@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PostToolUse hook: suggest a fresh chat only for genuinely long-lived sessions.
 
-Auto-compact (200k) keeps each chat's context bounded, so a chat can and should keep
+Auto-compact (300k) keeps each chat's context bounded, so a chat can and should keep
 working through compactions until the job is done. This hook never asks a chat to stop.
 It counts compactions; after COMPACT_AT of them (and every STEP more) it reminds the chat
 that, once the current job is finished, the NEXT job should start in a fresh session.
