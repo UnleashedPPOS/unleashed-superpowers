@@ -126,6 +126,11 @@ class Gate(unittest.TestCase):
         self.assertIsNone(hook.decide({"transcript_path": "/nonexistent.jsonl", "tool_input": {}}))
         self.assertIsNone(self.run_gate([tool_use("Edit", file_path="/Users/x/a.py")]))
 
+    def test_side_session_brief_counts_as_prompt(self):
+        brief = {"type": "user", "turnOrigin": "peer", "message": {"content": "Build the thing in repo X"}}
+        self.assertTrue(self.run_gate([brief, EDIT]))
+        self.assertIsNone(self.run_gate([brief, EDIT, *denied_wrap_up()]))
+
     def test_quoted_scheduled_path_is_not_a_scheduled_run(self):
         self.assertTrue(self.run_gate([user("why did ~/.claude/scheduled-tasks/motor/SKILL.md fail? fix it"), EDIT]))
 

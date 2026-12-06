@@ -83,7 +83,9 @@ def parse(line):
 def load(path, head_users=3, chunk=1 << 20):
     """(first few user entries, entries from the last real prompt to the end).
 
-    Reads the head, then the file backwards until a real prompt, so a 600 MB transcript stays fast."""
+    Reads the head, then the file backwards until a real prompt, so a 600 MB transcript stays fast.
+    A session another session started may have no founder prompt at all: then the whole file comes
+    back and its opening brief counts as the prompt."""
     head = []
     with open(path, "rb") as f:
         for raw in f:
@@ -111,9 +113,9 @@ def load(path, head_users=3, chunk=1 << 20):
         e = parse(buf)
         if e is not None:
             tail.append(e)
-            if is_real_prompt(e):
-                return head, tail[::-1]
-    return head, []
+    tail.reverse()
+    first = next((i for i, e in enumerate(tail) if e.get("type") == "user"), None)
+    return head, ([] if first is None else tail[first:])
 
 
 def is_scheduled_run(head):
