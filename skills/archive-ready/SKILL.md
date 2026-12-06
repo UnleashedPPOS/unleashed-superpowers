@@ -27,6 +27,8 @@ anything for me to do. Then if all of that's all good, it gives us a message of 
 
 ## Mandatory checklist
 
+Skip the whole check, in one line, when this is a sub-agent or a scheduled-task run.
+
 Work through every pass. Use real evidence (commands, PR state, live URLs, read-backs), never memory
 of what you think happened. Batch independent checks in one message.
 
@@ -78,8 +80,8 @@ For each piece of code, config, data or content the chat produced, check the one
    - `✅ ARCHIVE-READY (founder to-dos on the status page): nothing left for Claude. This chat can be archived.`
    - `⛔ NOT READY: <N> open: <item>; <item>.` (each item names who it waits on)
 3. On ARCHIVE-READY, file this chat in the sidebar section "Ready to archive":
-   `mcp__ccd_sidebar__list_sections`, create it with `mcp__ccd_sidebar__create_section` if missing,
-   then `mcp__ccd_sidebar__move_sessions` with `["self"]`. Never archive the chat yourself unless
+   `mcp__ccd_sidebar__create_section` (it returns the existing section if the name is taken), then
+   `mcp__ccd_sidebar__move_sessions` with `["self"]`. Never archive the chat yourself unless
    the founder says so in this chat.
 4. Put the verdict in the `wrap_up` recap as well, so the next-step box shows it.
 

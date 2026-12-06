@@ -14,14 +14,22 @@ def user(text):
     return {"type": "user", "message": {"role": "user", "content": text}}
 
 
-def tool_use(name, **inp):
+def tool_use(name, id="t", **inp):
     return {"type": "assistant", "message": {"role": "assistant",
-            "content": [{"type": "tool_use", "id": "t", "name": name, "input": inp}]}}
+            "content": [{"type": "tool_use", "id": id, "name": name, "input": inp}]}}
 
 
-def tool_result(text):
+def tool_result(text, id="t", is_error=False):
     return {"type": "user", "message": {"role": "user",
-            "content": [{"type": "tool_result", "tool_use_id": "t", "content": text}]}}
+            "content": [{"type": "tool_result", "tool_use_id": id, "content": text, "is_error": is_error}]}}
+
+
+def denied_wrap_up():
+    return [tool_use("mcp__ccd_turn__wrap_up", id="w1", recap="x"),
+            tool_result([{"type": "text", "text": hook.REASON}], id="w1", is_error=True)]
+
+
+EDIT = tool_use("Edit", file_path="/Users/x/Developer/app/a.py")
 
 
 class Gate(unittest.TestCase):
@@ -63,13 +71,49 @@ class Gate(unittest.TestCase):
                                          tool_use("Skill", skill="unleashed-superpowers:archive-ready")]))
 
     def test_fires_only_once_per_prompt(self):
-        self.assertIsNone(self.run_gate([user("fix"), tool_use("Edit", file_path="/Users/x/a.py"),
-                                         tool_result(hook.REASON)]))
+        self.assertIsNone(self.run_gate([user("fix"), EDIT, *denied_wrap_up()]))
+
+    def test_tag_in_other_tool_output_does_not_suppress(self):
+        self.assertTrue(self.run_gate([user("fix"), EDIT, tool_use("Bash", id="b", command="cat hook.py"),
+                                       tool_result(hook.REASON, id="b")]))
 
     def test_new_prompt_resets(self):
-        r = self.run_gate([user("fix"), tool_use("Edit", file_path="/Users/x/a.py"), tool_result(hook.REASON),
+        r = self.run_gate([user("fix"), EDIT, *denied_wrap_up(),
                            user("now also do Y"), tool_use("Edit", file_path="/Users/x/b.py")])
         self.assertTrue(r)
+
+    def test_change_commands(self):
+        for cmd in ["git commit -m x", "git -C /r push -u origin b", "cd r && git merge main",
+                    "supabase db push", "gh pr merge 3 --squash", "gh pr ready 3", "git rebase origin/main"]:
+            with self.subTest(cmd=cmd):
+                self.assertTrue(self.run_gate([user("go"), tool_use("Bash", command=cmd)]))
+
+    def test_read_only_git_commands(self):
+        for cmd in ["git merge-base origin/main HEAD", "git log --merges", "git status -sb",
+                    "git log --grep=commit", "git --no-pager log -1", "git show HEAD --stat"]:
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(self.run_gate([user("look"), tool_use("Bash", command=cmd)]))
+
+    def test_ctx_execute_merge_counts(self):
+        self.assertTrue(self.run_gate([user("merge"), tool_use("mcp__plugin_context-mode_context-mode__ctx_execute",
+                                                                language="shell", code="gh pr merge 9 --squash")]))
+        self.assertTrue(self.run_gate([user("merge"), tool_use("mcp__plugin_context-mode_context-mode__ctx_batch_execute",
+                                                                commands=[{"label": "m", "command": "git push"}])]))
+
+    def test_multiedit_and_notebook_count(self):
+        self.assertTrue(self.run_gate([user("x"), tool_use("MultiEdit", file_path="/Users/x/a.py")]))
+        self.assertTrue(self.run_gate([user("x"), tool_use("NotebookEdit", notebook_path="/Users/x/a.ipynb")]))
+
+    def test_reminder_mentioning_skill_does_not_skip(self):
+        r = self.run_gate([user("<system-reminder>skills: archive-ready ...</system-reminder>build the archive-ready skill"), EDIT])
+        self.assertTrue(r)
+
+    def test_missing_or_promptless_transcript_allows(self):
+        self.assertIsNone(hook.decide({"transcript_path": "/nonexistent.jsonl", "tool_input": {}}))
+        self.assertIsNone(self.run_gate([tool_use("Edit", file_path="/Users/x/a.py")]))
+
+    def test_quoted_scheduled_path_is_not_a_scheduled_run(self):
+        self.assertTrue(self.run_gate([user("why did ~/.claude/scheduled-tasks/motor/SKILL.md fail? fix it"), EDIT]))
 
     def test_work_before_last_prompt_does_not_count(self):
         self.assertIsNone(self.run_gate([user("fix"), tool_use("Edit", file_path="/Users/x/a.py"),
@@ -88,8 +132,9 @@ class Gate(unittest.TestCase):
         first = user('<scheduled-task name="motor" file="/Users/x/.claude/scheduled-tasks/motor/SKILL.md">go</scheduled-task>')
         self.assertIsNone(self.run_gate([first, tool_use("Edit", file_path="/Users/x/a.py")]))
 
-    def test_prompt_asking_for_check_is_left_to_skill(self):
-        self.assertIsNone(self.run_gate([user("/archive-ready"), tool_use("Edit", file_path="/Users/x/a.py")]))
+    def test_slash_command_counts_as_run(self):
+        cmd = user("<command-message>archive-ready</command-message>\n<command-name>/unleashed-superpowers:archive-ready</command-name>")
+        self.assertIsNone(self.run_gate([user("fix"), EDIT, cmd]))
 
     def test_main_prints_deny_json_and_is_silent_on_garbage(self):
         fd, path = tempfile.mkstemp(suffix=".jsonl")
