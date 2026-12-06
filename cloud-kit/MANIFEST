@@ -2,6 +2,7 @@
 cloud-kit/agents/haiku-worker.md
 cloud-kit/agents/opus-thinker.md
 cloud-kit/agents/sonnet-builder.md
+cloud-kit/hooks/archive-ready-gate.py
 cloud-kit/hooks/auto-ship-check.py
 cloud-kit/hooks/chief-cloud-report.py
 cloud-kit/hooks/context-size-nudge.py
@@ -26,6 +27,7 @@ cloud-kit/rules/token-discipline.md
 cloud-kit/rules/user-handoffs.md
 cloud-kit/rules/working-style.md
 commands/ai-native-reframe.md
+commands/archive-ready.md
 commands/document-feature-module.md
 commands/dod.md
 commands/high-level-mode.md
@@ -33,6 +35,7 @@ commands/learnings.md
 commands/red-team.md
 commands/ship-check.md
 output-styles/high-level.md
+skills/archive-ready/SKILL.md
 skills/authoring-ios-shortcuts/SKILL.md
 skills/council/SKILL.md
 skills/council/decisions.md

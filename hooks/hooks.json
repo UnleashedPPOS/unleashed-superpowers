@@ -1,5 +1,5 @@
 {
-  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac.",
+  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the archive-ready gate on wrap_up.",
   "hooks": {
     "SessionStart": [
       {
@@ -29,6 +29,16 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/heavy-gate.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__ccd_turn__wrap_up",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/archive-ready-gate.py\"",
             "timeout": 10
           }
         ]
