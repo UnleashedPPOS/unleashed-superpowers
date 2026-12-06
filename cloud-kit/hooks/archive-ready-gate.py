@@ -36,7 +36,8 @@ SCHEDULED = re.compile(r"<scheduled-task[\s>]")
 ASKED = re.compile(r"<command-name>/?(?:[\w-]+:)?archive-ready</command-name>")
 LEADING_REMINDER = re.compile(r"^\s*(<system-reminder>.*?</system-reminder>\s*)+", re.S)
 NOT_A_PROMPT = ("<command-name>", "<local-command", "<task-notification>", "<side-sessions-event>",
-                "<ci-monitor-event>", "Caveat:", "[Request interrupted")
+                "<ci-monitor-event>", "<cross-session-message", "<agent-message", "Caveat:",
+                "[Request interrupted")
 REASON = (f"{TAG} This turn changed things and the wrap-up has no question for the founder, so the chat "
           "looks finished. Before wrap_up, load the `archive-ready` skill (unleashed-superpowers) and run "
           "all five passes: every ask, gaps and unknown unknowns, shipped means shipped (ship-check, tests, "
@@ -56,33 +57,68 @@ def text_of(content):
 def is_real_prompt(entry):
     if entry.get("type") != "user" or entry.get("isMeta") or entry.get("isCompactSummary"):
         return False
+    if entry.get("turnOrigin") not in (None, "human"):
+        return False  # task notifications, peers, scheduled triggers, app-restart continuations, host text
     origin = entry.get("origin")
     if isinstance(origin, dict) and origin.get("kind") not in (None, "human"):
         return False
     content = (entry.get("message") or {}).get("content")
     if isinstance(content, list) and any(isinstance(b, dict) and b.get("type") == "tool_result" for b in content):
         return False
+    if isinstance(origin, dict) and origin.get("kind") == "human":
+        return True  # e.g. a message that is only an image
     t = LEADING_REMINDER.sub("", text_of(content))
     if "</system-reminder>" in t and not t.lstrip().startswith(NOT_A_PROMPT):
         t = t.rpartition("</system-reminder>")[2]
     return bool(t.strip()) and not t.lstrip().startswith(NOT_A_PROMPT)
 
 
-def load(path):
-    out = []
-    with open(path, encoding="utf-8", errors="replace") as f:
-        for line in f:
-            try:
-                out.append(json.loads(line))
-            except ValueError:
-                pass
-    return out
+def parse(line):
+    try:
+        return json.loads(line)
+    except ValueError:
+        return None
 
 
-def is_scheduled_run(entries):
+def load(path, head_users=3, chunk=1 << 20):
+    """(first few user entries, entries from the last real prompt to the end).
+
+    Reads the head, then the file backwards until a real prompt, so a 600 MB transcript stays fast."""
+    head = []
+    with open(path, "rb") as f:
+        for raw in f:
+            e = parse(raw)
+            if e and e.get("type") == "user":
+                head.append(e)
+                if len(head) >= head_users:
+                    break
+        f.seek(0, 2)
+        pos, buf, tail = f.tell(), b"", []
+        while pos > 0:
+            step = min(chunk, pos)
+            pos -= step
+            f.seek(pos)
+            buf = f.read(step) + buf
+            lines = buf.split(b"\n")
+            buf = lines.pop(0)  # maybe a partial line; finish it on the next chunk
+            for raw in reversed(lines):
+                e = parse(raw)
+                if e is None:
+                    continue
+                tail.append(e)
+                if is_real_prompt(e):
+                    return head, tail[::-1]
+        e = parse(buf)
+        if e is not None:
+            tail.append(e)
+            if is_real_prompt(e):
+                return head, tail[::-1]
+    return head, []
+
+
+def is_scheduled_run(head):
     """A scheduled-task run opens with a <scheduled-task ...> prompt in one of its first user entries."""
-    users = [e for e in entries if e.get("type") == "user"][:3]
-    return any(SCHEDULED.search(text_of((e.get("message") or {}).get("content"))) for e in users)
+    return any(SCHEDULED.search(text_of((e.get("message") or {}).get("content"))) for e in head)
 
 
 def strings(v):
@@ -115,12 +151,10 @@ def decide(payload):
     path = payload.get("transcript_path") or ""
     if not path or not os.path.exists(path):
         return None
-    entries = load(path)
-    if is_scheduled_run(entries):
+    head, entries = load(path)
+    if not entries or is_scheduled_run(head):
         return None
-    start = max((i for i, e in enumerate(entries) if is_real_prompt(e)), default=-1)
-    if start < 0:
-        return None
+    start = 0  # entries[0] is the last real prompt
     changed, wrap_ids = False, set()
     for e in entries[start + 1:]:
         if e.get("type") == "user" and ASKED.search(text_of((e.get("message") or {}).get("content"))):

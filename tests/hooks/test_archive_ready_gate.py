@@ -108,6 +108,20 @@ class Gate(unittest.TestCase):
         r = self.run_gate([user("<system-reminder>skills: archive-ready ...</system-reminder>build the archive-ready skill"), EDIT])
         self.assertTrue(r)
 
+    def test_cross_session_and_auto_continuation_are_not_prompts(self):
+        xs = {"type": "user", "turnOrigin": "sdk", "message": {"content": '<cross-session-message from="local_1">hi</cross-session-message>'}}
+        ac = {"type": "user", "turnOrigin": "auto_continuation", "message": {"content": "The app was quit while you were working"}}
+        self.assertIsNone(self.run_gate([user("fix"), EDIT, *denied_wrap_up(), xs, ac]))
+
+    def test_image_only_founder_message_is_a_prompt(self):
+        img = {"type": "user", "origin": {"kind": "human"}, "message": {"content": [{"type": "image"}]}}
+        self.assertTrue(self.run_gate([user("fix"), EDIT, *denied_wrap_up(), img, EDIT]))
+
+    def test_reads_big_transcript_backwards(self):
+        big = [tool_result("x" * 5000, id=f"r{i}") for i in range(600)]  # ~3 MB, several chunks
+        self.assertTrue(self.run_gate([user("old"), *big, user("fix"), *big, EDIT]))
+        self.assertIsNone(self.run_gate([user("old"), EDIT, *big, user("thanks")]))
+
     def test_missing_or_promptless_transcript_allows(self):
         self.assertIsNone(hook.decide({"transcript_path": "/nonexistent.jsonl", "tool_input": {}}))
         self.assertIsNone(self.run_gate([tool_use("Edit", file_path="/Users/x/a.py")]))
