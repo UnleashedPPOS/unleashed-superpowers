@@ -1337,6 +1337,14 @@
    "class": "prose",
    "home": "output-styles/high-level.md",
    "anchor": "Sub-agents never publish a page"
+  },
+  {
+   "id": "founder-eyes-qa",
+   "rule": "UI QA checks meaning and behaviour, not just layout: machine sense check, tap every touched control, cold read, counts match.",
+   "source": "founder 2026-12-07 (New place cards, GLASSE/S chip, three-steps-lists-two, dead Take-me-to button)",
+   "class": "prose",
+   "home": "skills/definition-of-done/SKILL.md",
+   "anchor": "Founder eyes: does it make sense"
   }
  ]
 }

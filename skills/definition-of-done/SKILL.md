@@ -35,6 +35,16 @@ Founder, after a demo Directory shipped with mismatched tiles and uneven boxes: 
 - [ ] Zoom into suspicious regions (crop the screenshot) before saying "looks fine". "Looks fine" without naming what you checked is not a pass.
 - [ ] If the screen is bad, fix it in the same PR. Never list "UI is rough" under Remaining. Before/after screenshots go in the PR body.
 
+## 2c · Founder eyes: does it make sense, and does every tap work? (HARD RULE, 2026-12-07)
+Founder, after 2b passed and these still shipped: five identical "New place" cards stamped UNKNOWN, a unit chip wrapped as "GLASSE / S", an AI reply saying "three steps" and listing two, and a "Take me to Fundamentals" button that did nothing: "Whatever checks you're doing… figure out a better way." Looking at a screenshot checks LAYOUT. This checks MEANING and BEHAVIOUR, by machine first and then by a written cold read.
+- [ ] Machine pass where the repo has one (os-mobile: `bun run qa:sense -- --only <area>` after a web export). It flags placeholder labels, repeated card titles, mid-word wraps, clipped text, dead taps and count claims that don't match the list. Every new finding is fixed, or added to `tasks/qa/sense/baseline.json` with a reason. Report link in the PR.
+- [ ] Tap every control you added or touched, in the real app or the web export, and write what each one did ("NAME IT → name sheet opens"). A control whose result you did not see is `NOT DONE`. "Take me to X" / "Open X" links must land on X.
+- [ ] Cold read, one line per changed screen, as a member who has never seen it: can I tell every item apart? does every label name a real thing (never "New place", "Unknown", "Item 1")? would I know what to tap next? Write the answer, not "looks fine".
+- [ ] Every number or claim on screen matches what is shown: counts, "N to confirm", AI summaries ("added 3 things" lists exactly 3, by name). AI confirmations are built from the records actually created, never the model's prose, and a test asserts the count.
+- [ ] The page the member started on decides what gets made (Create with AI on Fundamentals makes fundamentals). A test pins it.
+- [ ] Screens the web export can't reach (native-only: Signal, Blocker) get a render test with realistic fixture data asserting the visible text: no placeholder, no duplicate titles, no repeated counters.
+- [ ] Words on chips and buttons are whole words that fit at 390 pt (no "MIN / HRS / SESSIO-N"); short UI words, no jargon ("PWA", "anchor", internal names).
+
 ## 3 · Back end / data
 - [ ] Tables have RLS (owner + service_role paths) and a migration that passes the idempotency checker.
 - [ ] Every client insert/select uses columns that exist in the migration (grep both sides).
@@ -85,6 +95,7 @@ DoD · <feature>  —  DONE 31 · N/A 4 · OWNER 3 · NOT DONE 0
 1 Intent ........ DONE
 2 Front end ..... DONE (hint added on Home)
 2b Visual QA ... DONE (desktop + phone shots inspected, tiles unified)
+2c Founder eyes ... DONE (qa:sense 0 new, 6 taps recorded, cold read per screen)
 3 Back end ...... OWNER: Elliot — supabase db push (no CLI token in cloud env)
 ...
 ```

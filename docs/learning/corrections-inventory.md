@@ -9,7 +9,7 @@ Every founder correction from the always-loaded rules and the High-Level output 
 - **eval**: behaviour a regex can't judge; a `claude plugin eval` case under `evals/`.
 - **prose**: judgement; stays as a rule line. The *Home* column is the one place it lives.
 
-Totals: 105 corrections; 36 checks, 9 evals, 60 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
+Totals: 106 corrections; 36 checks, 9 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
 
 | ID | Rule | Class | Enforced by | Home | Source |
 |---|---|---|---|---|---|
@@ -109,6 +109,7 @@ Totals: 105 corrections; 36 checks, 9 evals, 60 prose. Always-loaded word count:
 | `worktree-per-helper` | Each helper works in its own worktree; verify pwd before merge/commit. | prose | prose | `cloud-kit/rules/working-style.md` | rules/working-style.md |
 | `one-status-page` | One page per piece of work, republished to the same link. | prose | prose | `output-styles/high-level.md` | output-styles/high-level.md |
 | `subagents-no-page` | Sub-agents never publish a page. | prose | prose | `output-styles/high-level.md` | output-styles/high-level.md |
+| `founder-eyes-qa` | UI QA checks meaning and behaviour, not just layout: machine sense check, tap every touched control, cold read, counts match. | prose | prose | `skills/definition-of-done/SKILL.md` | founder 2026-12-07 (New place cards, GLASSE/S chip, three-steps-lists-two, dead Take-me-to button) |
 | `gpt-oss-quirks` | gpt-oss: include_reasoning false, no response_format, max_tokens headroom. | prose | prose | `skills/llm-provider-chain/SKILL.md` | skills/llm-provider-chain/SKILL.md |
 | `haiku-400s` | Strip temperature/top_p/response_format on the Haiku hop. | prose | prose | `skills/llm-provider-chain/SKILL.md` | skills/llm-provider-chain/SKILL.md |
 | `llm-migration-routine` | Moving a repo off OpenRouter: one helper, mocked tests, one PR, no merge. | prose | prose | `skills/llm-provider-chain/SKILL.md` | skills/llm-provider-chain/SKILL.md |
