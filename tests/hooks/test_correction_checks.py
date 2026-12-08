@@ -261,6 +261,11 @@ class EventTest(TempHome):
         out = self.call({"hook_event_name": "PostToolUse", "tool_name": "Bash", "tool_input": {"command": "ls"},
                          "transcript_path": t, "session_id": "s3", "tool_use_id": "t1"})
         self.assertIn("narration-while-working", out["hookSpecificOutput"]["additionalContext"])
+        packed = "**Title**\nI'll read the files. Then I'll grep the tests. Then commit."
+        t = self.transcript([prompt("spawn a chat"), tool_call("m1", "t1", name, {"title": "x"}, text=packed)])
+        out = self.call({"hook_event_name": "PostToolUse", "tool_name": name, "tool_input": {"title": "x"},
+                         "transcript_path": t, "session_id": "s4", "tool_use_id": "t1"})
+        self.assertIn("narration-while-working", out["hookSpecificOutput"]["additionalContext"])
 
     def test_no_narration_quiet(self):
         t = self.transcript([prompt("build it"), tool_call("m1", "t1", "Bash", {"command": "ls"})])
