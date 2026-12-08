@@ -13,7 +13,7 @@ Why: every turn re-reads the whole chat, so cost ~ turns x context size. Levers:
 
 ## Session size
 - Token discipline is HOW work is done, never WHETHER: context size is never a reason to defer, descope or skip. Never tell the founder you're "keeping the session small" ✓.
-- Never a new chat per small task (founder 2026-11-22: laptop freezes); group work, heavy work to the cloud; keep each lean. Unattended work runs through auto-compactions; never stop or ask for a new chat because context is big (the 4-compaction hook means "fresh chat for the next job", not stop). Start the NEXT job in a fresh chat (handoff + paste-in starter) once this one is done or blocked on the founder.
+- No new chat per small task (founder 2026-11-22: laptop freezes); group work, keep chats lean. Unattended work runs through auto-compactions; never stop or ask for a new chat because context is big (the 4-compaction hook means "fresh chat for the next job", not stop). Start the NEXT job in a fresh chat (handoff + paste-in starter) once this one is done or blocked on the founder.
 - autoCompactWindow is 300000; don't raise it, and never commit a different number in a repo's `.claude/settings.json` ✓.
 
 ## Models and delegation (the one model table)
