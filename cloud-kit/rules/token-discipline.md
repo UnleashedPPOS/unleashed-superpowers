@@ -1,4 +1,4 @@
-# Token discipline (HARD RULE; rewritten 2026-11-16)
+# Token discipline (rewritten 2026-11-16)
 
 Why: every turn re-reads the whole chat, so cost ~ turns x context size. Levers: fewer turns, smaller context, cheaper model. Where work runs (cloud, Netcup, laptop), overload fallbacks, routines, merge trains and disk hygiene: skill `where-work-runs`, loaded before heavy work, CI waits or routines.
 
@@ -29,7 +29,7 @@ Why: every turn re-reads the whole chat, so cost ~ turns x context size. Levers:
 - Main chat defaults to Sonnet; Opus only for planning, review or a hard stretch, then back. A main chat not on Opus orchestrates and sends hard thinking to `opus-thinker`.
 - Unsure which tier: pick the cheaper one and escalate one tier only when the result is weak or the agent says it's unsure. Briefs give goal, constraints (money, safety, model policy) and the success check, not steps (skill `where-work-runs`).
 - Effort medium by default; `high` only when hard (unclear root cause, security/money/prod data); `xhigh` for the hardest only. Never raise by habit.
-- Sub-agents work silently and return ONE result under 300 words; not for a 1-3 call lookup. Ad-hoc agents must pass `model:`. Fork only when the task needs this chat's context and context < ~60k.
+- Sub-agents work silently and return ONE result, as short as the evidence allows; not for a 1-3 call lookup. Ad-hoc agents must pass `model:`. Fork only when the task needs this chat's context and context < ~60k.
 - Cloud first: work that can run in the cloud runs as a one-shot cloud routine; stay local only for vault secrets, DB/deploy CLIs, ssh and the built-in browser; at most ONE local sub-agent at a time (8GB laptop).
 
 ## Keep context lean

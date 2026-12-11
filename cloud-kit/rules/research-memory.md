@@ -1,4 +1,4 @@
-# Research is saved once, then updated, never redone (HARD RULE, 2026-10-02)
+# Research is saved once, then updated, never redone (2026-10-02)
 
 Founder: "get it saved in the Unleashed memory so you don't need to research again, or you just need to update the research."
 

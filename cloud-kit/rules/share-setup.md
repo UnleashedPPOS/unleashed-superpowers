@@ -1,4 +1,4 @@
-# Share every setup change through unleashed-superpowers (HARD RULE, 2026-10-02)
+# Share every setup change through unleashed-superpowers (2026-10-02)
 
 Founder: other people should be able to have the same setup, "and the same goes for any and all things we do to our setup".
 
