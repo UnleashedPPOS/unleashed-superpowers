@@ -15,14 +15,14 @@ description: One paragraph. Must include every phrase that should auto-trigger t
 
 Body sections, in this order:
 
-1. **Announce at start** — one-liner Claude says before doing anything ("I'm using the X skill to Y.").
+1. **Announce at start** (optional) — a one-liner ("I'm using the X skill to Y."), only where the founder needs to know the skill is running.
 2. **Four principles / thesis / hook** — 3–5 sentences on the core insight.
 3. **When this fires** — explicit trigger scenarios.
 4. **Mandatory checklist** — numbered passes. Each pass has: 1–2 sentences of purpose, then a numbered list of concrete steps.
 5. **Pattern catalogue(s)** — reference material the AI cites.
 6. **Anti-pattern flags** — phrases or situations that should re-trigger the skill or escalate.
 7. **Integration with other skills** — how this composes with the rest of the library.
-8. **Red flags** — a table of "thought" → "reality" pairs for rationalisation detection.
+8. **Red flags** (optional) — only for a failure that has actually happened: say what happened and what to do instead. No generic "thought" → "reality" tables.
 9. **Reference** — link to the full design spec if one exists.
 
 ## Anatomy of a command
