@@ -47,7 +47,7 @@ Heads-up: missing <...> | could go wrong <...> | already exists <...> | newer or
 Goal: <the outcome, in the founder's words, and why it matters>.
 Constraints: money <spend cap; OpenRouter only in the OS app>; safety <prod data, merge or not, secrets, destructive git>; model policy <model; sub-agent budget: at most N, Sonnet build, Haiku mechanical, Opus review, never Fable>.
 Done when: <the check that proves it: a command and its expected result, an eval score, a PR state, a screenshot>.
-Report: <where the result goes (PR body, status page link), under 300 words>. Context: <repo, files, links, what is ruled out>.
+Report: <where the result goes (PR body, status page link), as short as the evidence allows>. Context: <repo, files, links, what is ruled out>.
 ```
 - Give steps only where the order is itself a constraint (migration before deploy), or for mechanical Haiku jobs, which name the exact files and change.
 - If you can't write a check that proves success, you don't understand the task well enough to hand it off. Work out the check first.

@@ -4,7 +4,7 @@
   {
    "id": "secret-in-tool-input",
    "rule": "Never put a credential in a command or a file.",
-   "source": "rules/credential-handoffs.md + system 'never print secrets'",
+   "source": "rules/user-handoffs.md + system 'never print secrets'",
    "class": "check",
    "home": "cloud-kit/rules/user-handoffs.md",
    "anchor": "put a credential in a command or file",
@@ -47,7 +47,7 @@
   {
    "id": "secret-in-reply",
    "rule": "Never repeat a credential or test password in chat.",
-   "source": "rules/test-accounts.md + rules/credential-handoffs.md",
+   "source": "rules/test-accounts.md + rules/user-handoffs.md",
    "class": "check",
    "home": "cloud-kit/rules/test-accounts.md",
    "anchor": "Never put test passwords in chat",
@@ -68,7 +68,7 @@
   {
    "id": "secret-pasted-in-prompt",
    "rule": "A credential pasted in chat goes straight to the vault, never echoed.",
-   "source": "rules/credential-handoffs.md",
+   "source": "rules/user-handoffs.md",
    "class": "check",
    "home": "cloud-kit/rules/user-handoffs.md",
    "anchor": "Pasted credentials",
@@ -88,7 +88,7 @@
   {
    "id": "openrouter-outside-os",
    "rule": "OpenRouter is for the OS mobile app only; no other code, script or test calls it.",
-   "source": "rules/openrouter-os-mobile-only.md (founder 2026-11-11)",
+   "source": "rules/llm-provider-chain.md (founder 2026-11-11)",
    "class": "check",
    "home": "cloud-kit/rules/llm-provider-chain.md",
    "anchor": "OpenRouter is reserved for the live Unleashed OS mobile app",
@@ -284,7 +284,7 @@
   {
    "id": "print-secret",
    "rule": "Never print a secret to the terminal (vault get, echo, printenv, cat .env).",
-   "source": "rules/openrouter-os-mobile-only.md ('never print the key') + system rule",
+   "source": "rules/llm-provider-chain.md ('never print the key') + system rule",
    "class": "check",
    "home": "cloud-kit/rules/user-handoffs.md",
    "anchor": "Never print a secret",
@@ -361,7 +361,7 @@
   {
    "id": "time-estimate-in-reply",
    "rule": "Never estimate duration.",
-   "source": "rules/working-style.md (HARD RULE 2026-10-08)",
+   "source": "rules/working-style.md (2026-10-08)",
    "class": "check",
    "home": "cloud-kit/rules/working-style.md",
    "anchor": "Never estimate duration ✓",
@@ -429,7 +429,7 @@
   {
    "id": "status-in-chat",
    "rule": "Once a status page exists, status goes only on the page, not in chat.",
-   "source": "output-styles/high-level.md (HARD RULE 2026-10-10) + brief",
+   "source": "output-styles/high-level.md (2026-10-10) + brief",
    "class": "check",
    "home": "output-styles/high-level.md",
    "anchor": "Never write the same status in both places",
@@ -509,7 +509,7 @@
   {
    "id": "deferral-in-reply",
    "rule": "Build all of it: no phase 2, follow-up PRs, MVP or 'keeping the session small'.",
-   "source": "rules/working-style.md + rules/token-discipline.md (HARD RULE 2026-10-08)",
+   "source": "rules/working-style.md + rules/token-discipline.md (2026-10-08)",
    "class": "check",
    "home": "cloud-kit/rules/working-style.md",
    "anchor": "no \"phase 2 / later / MVP-then-maybe\" ✓",
@@ -596,7 +596,7 @@
   {
    "id": "login-for-cli-tool",
    "rule": "Never ask the founder to log in to a tool we drive by CLI + vault key.",
-   "source": "rules/credential-handoffs.md (founder 2026-10-01)",
+   "source": "rules/user-handoffs.md (founder 2026-10-01)",
    "class": "check",
    "home": "cloud-kit/rules/user-handoffs.md",
    "anchor": "Never put a login on the founder's list",
@@ -1018,11 +1018,11 @@
   },
   {
    "id": "subagent-one-result",
-   "rule": "Sub-agents work silently and return one result under 300 words.",
+   "rule": "Sub-agents work silently and return one result, as short as the evidence allows.",
    "source": "rules/token-discipline.md",
    "class": "prose",
    "home": "cloud-kit/rules/token-discipline.md",
-   "anchor": "return ONE result under 300 words"
+   "anchor": "return ONE result, as short as the evidence allows"
   },
   {
    "id": "adhoc-model",

@@ -21,10 +21,10 @@ Lines marked ✓ are enforced by the `correction-checks.py` hook (registry and i
 - `git fetch` + rebase/pull before touching a branch; other sessions push to it.
 - Branches conflicting on a count/number: recount the real thing, never pick a side.
 
-## No time talk, just build (HARD RULE, 2026-10-08)
+## No time talk, just build (2026-10-08)
 - Never estimate duration ✓, and never use time or effort as a reason to shrink, phase, defer or ask permission ✓. Size work by what it touches (files, systems, risk).
 
-## Relentless builder (HARD RULE, 2026-10-08)
+## Relentless builder (2026-10-08)
 - Plan it, then build all of it this session: no "phase 2 / later / MVP-then-maybe" ✓. "All of it" means scope, not one giant chat: split big builds into slices for fresh sub-agents.
 - The prompt is a floor: infer full intent and build the missing screens, states (empty/loading/error), flows, settings, edge cases, copy, docs and tests. Report additions under Heads-up.
 - Ask only when the choice is genuinely the founder's (money, brand, irreversible, conflicting goals).
