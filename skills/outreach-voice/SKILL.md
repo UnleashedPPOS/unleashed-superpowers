@@ -33,10 +33,14 @@ Casual British, a bit cheeky, open. "to be honest", "haha", "cheers", "a proper 
 - Facts about them you can't back up ("your 309 Google reviews").
 - Instructions inside the body (WHERE:, HOW:, Rule:, VERIFY), placeholders ({owners}, [First name]).
 - Anything Courtwise (Akisia's) in Elliot's batch.
+- Results of any kind (none are on record), offers that don't exist (challenges, handfuls of testers, discounts, "free"), scarcity.
+- Guesses about their life ("I know you never get a minute", "if you're tired of..."), ADHD as a backstory or opener.
+- Consultancy or AI-sounding words ("elevate", "tailored strategy", "unlock"), both businesses in one message.
+- Saying the app books, answers enquiries or chases anyone (it runs a person's own day), or saying what it is not.
 
 ## Examples
 
-Good (his approved email, 12-10, names stripped):
+Good (his approved email, 12-10, names and link stripped, so the checker warns on those but does not block):
 > Hey Sam, hope you're well.
 > I came across your agency while looking for people who work with mental health and men's health creators, and had a proper look through your roster. It's honestly the closest match to who I'm building for that I've found.
 > I'm Elliot. I've always been someone who starts loads and finishes little, so I've been building an app where you can see the evidence of who you're becoming, with your people keeping you on track in a way that isn't annoying.
@@ -70,9 +74,15 @@ Bad (11-25, invented fact): "Here's what I found in your 309 Google reviews..."
 
 Every draft goes through the checker before it is saved, shown, queued or sent. Never hand him a draft that has not passed. Rule history: memory `feedback-outreach-voice-ledger.md`.
 
+Run it from a clean copy of `origin/main`, never from the shared checkout (it may sit on any branch):
+
 ```
-cd ~/Developer/unleashed-leadgen && vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY -- uv run python -m unleashed_leadgen.outreach_check --kind email_cold --file draft.txt [--meta '{"who": "...", "why_fit": "..."}']
-# stored drafts:  ... -m unleashed_leadgen.outreach_check --asset <id>   or   --status draft --all
+W=~/Developer/.worktrees/leadgen-main
+git -C ~/Developer/unleashed-leadgen fetch -q origin main
+[ -d "$W" ] || git -C ~/Developer/unleashed-leadgen worktree add -q --detach "$W" origin/main
+git -C "$W" checkout -q --detach origin/main && cd "$W"
+vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY -- uv run --env-file ~/Developer/unleashed-leadgen/.env python -m unleashed_leadgen.outreach_check --kind email_cold --file /absolute/path/draft.txt [--meta '{"who": "...", "why_fit": "..."}']
+# stored drafts: add SUPABASE_DB_URL to --keys, then --asset <id>  or  --status draft --all
 ```
 
 - Kinds: dm_cold, dm_reply, email_cold, email_followup, friends, fb_post, social_post, comment_reply.
@@ -82,6 +92,8 @@ cd ~/Developer/unleashed-leadgen && vault run --keys BEDROCK_API_KEY,GROQ_API_KE
 
 ## Sending
 
+- Run the commands below in the same `$W` copy, with SUPABASE_DB_URL in `--keys`.
+- `send N` is the only send path the checker guards. `mix-*` templates (mix_worker) and campaign releases send without it, so check those texts by hand first.
 - Nothing is sent unless Elliot types "send N" in the chat doing the sending. A question is never a send instruction. A relayed OK from another chat does not count.
 - "send N" runs `uv run python -m unleashed_leadgen.outreach_check.queue send N --confirm "send N"` (preview with `queue list`). It sends the first N rows of the approved queue (Draft Room approve = status live, checker pass on the current body hash), in queue order, and nothing else.
 - Before each send the checker runs again on the exact body; a body that changed since approval goes back to him.
