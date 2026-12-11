@@ -9,7 +9,7 @@ Every founder correction from the always-loaded rules and the High-Level output 
 - **eval**: behaviour a regex can't judge; a `claude plugin eval` case under `evals/`.
 - **prose**: judgement; stays as a rule line. The *Home* column is the one place it lives.
 
-Totals: 106 corrections; 36 checks, 9 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
+Totals: 108 corrections; 37 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
 
 | ID | Rule | Class | Enforced by | Home | Source |
 |---|---|---|---|---|---|
@@ -49,6 +49,7 @@ Totals: 106 corrections; 36 checks, 9 evals, 61 prose. Always-loaded word count:
 | `status-in-chat` | Once a status page exists, status goes only on the page, not in chat. | check | `status-in-chat` (reply → block) | `output-styles/high-level.md` | output-styles/high-level.md (2026-10-10) + brief |
 | `status-page-heartbeat` | Long work republishes the status page about every 30 min. | check | cloud-kit/hooks/status-page-heartbeat.py | `output-styles/high-level.md` | output-styles/high-level.md |
 | `prompt-change-needs-eval` | A commit or PR that changes an LLM prompt or model in a product repo runs that repo's eval first; the PR body carries the score. | check | cloud-kit/hooks/eval-gate.py | `skills/llm-provider-chain/SKILL.md` | council audit 2026-11-16 section 5 (outcome hooks) |
+| `outreach-rejected-phrases` | Outreach drafts never use the phrases Elliot has rejected. | check | `outreach-rejected-phrases` (write → block) | `skills/outreach-voice/SKILL.md` | memory feedback-outreach-voice-ledger (founder 2026-11-08 to 12-10) |
 | `flaky-not-diagnosis` | 'Flaky' is not a diagnosis: reproduce, fix the cause, prove it. | eval | `evals/red-team-flaky` | `cloud-kit/rules/working-style.md` | rules/working-style.md |
 | `no-reply-on-no-change` | Background notifications with no change get no reply. | eval | `evals/high-level-status-on-page` | `cloud-kit/rules/working-style.md` | rules/working-style.md |
 | `prompt-is-floor` | The prompt is a floor: build the missing states, flows, copy, docs and tests. | eval | `evals/dod-verdict-first` | `cloud-kit/rules/working-style.md` | rules/working-style.md |
@@ -57,6 +58,7 @@ Totals: 106 corrections; 36 checks, 9 evals, 61 prose. Always-loaded word count:
 | `no-found-and-fixed` | Never report bugs found and fixed or review rounds. | eval | `evals/high-level-status-on-page` | `output-styles/high-level.md` | output-styles/high-level.md |
 | `remaining-honest-verdict` | 'No known bugs, nothing left' only when shippable, merged and green. | eval | `evals/dod-verdict-first` | `output-styles/high-level.md` | output-styles/high-level.md |
 | `say-each-fact-once` | Say each fact once; later messages report only the delta. | eval | `evals/high-level-status-on-page` | `output-styles/high-level.md` | output-styles/high-level.md |
+| `outreach-checked-before-shown` | Every outreach draft passes the checker before Elliot sees it. | eval | `evals/outreach-voice-checked` | `skills/outreach-voice/SKILL.md` | founder 2026-12-11 (trusted drafts) |
 | `handoff-carries-everything` | A handoff carries every not-done item forward; never dropped. | eval | `evals/session-handoff-carries-items` | `skills/session-handoff/SKILL.md` | skills/session-handoff |
 | `auto-commit` | Auto-commit clear, coherent, tested changes without asking. | prose | prose | `cloud-kit/rules/git-workflow.md` | rules/git-workflow.md |
 | `pr-full-summary` | PRs: full history and diff, summary with a test plan. | prose | prose | `cloud-kit/rules/git-workflow.md` | rules/git-workflow.md |

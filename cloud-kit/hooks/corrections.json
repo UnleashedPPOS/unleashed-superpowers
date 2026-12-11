@@ -1345,6 +1345,8 @@
    "class": "prose",
    "home": "skills/definition-of-done/SKILL.md",
    "anchor": "Founder eyes: does it make sense"
-  }
+  },
+  {"id": "outreach-rejected-phrases", "rule": "Outreach drafts never use the phrases Elliot has rejected.", "source": "memory feedback-outreach-voice-ledger (founder 2026-11-08 to 12-10)", "class": "check", "home": "skills/outreach-voice/SKILL.md", "anchor": "Never hand him a draft that has not passed", "surface": "write", "action": "block", "check": "regex", "flags": "i", "pattern": "\\breply\\s+[\\\"'“]?yes\\b|\\bsend you a look-?around\\b|\\bsubmitted (?:it )?to the app store\\b|\\bbuil[dt] (?:it |this )?with ai\\b|\\bex-electrician who left site work\\b|\\bsome context on who'?s asking\\b", "paths": "(?:^|/)(?:drafts?|outreach|dm[-_]?scripts?)(?:/|[^/]*\\.(?:md|txt)$)", "skip_paths": "(?:^|/)(?:tests?|evals?|fixtures|owner_context|skills|docs/learning|cloud-kit|\\.claude)/|\\.(?:py|ts|js|json|ya?ml)$", "message": "Elliot rejected this phrase. Rewrite it, then run the outreach checker (skill outreach-voice).", "bad": [{"path": "/r/outreach/coach.md", "text": "Reply \"yes\" and I'll send your claim link."}, {"path": "/r/drafts/email.txt", "text": "I've just submitted to the App Store."}, {"path": "/r/leadgen/dm-scripts.md", "text": "Can I send you a look-around? No sign-up."}], "good": [{"path": "/r/outreach/coach.md", "text": "Would you be up for a quick chat?"}, {"path": "/r/src/outreach/copy.py", "text": "BANNED = ['reply yes']"}, {"path": "/r/docs/notes.md", "text": "He said never write reply yes."}]},
+  {"id": "outreach-checked-before-shown", "rule": "Every outreach draft passes the checker before Elliot sees it.", "source": "founder 2026-12-11 (trusted drafts)", "class": "eval", "home": "skills/outreach-voice/SKILL.md", "anchor": "Every draft goes through the checker before it is saved, shown, queued or sent", "eval": "evals/outreach-voice-checked"}
  ]
 }
