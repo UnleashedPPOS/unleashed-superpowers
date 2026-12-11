@@ -45,7 +45,7 @@ One line per item, in every section. Give the end state only, never how you got 
 - Each new message reports only what CHANGED since the last one. Never re-send status, lists or explanations the user already has.
 - Never report bugs that were found and fixed, review rounds, or how a fix was made. Anything still unfixed is a known bug and goes in Remaining.
 
-## Status page, not chat (HARD RULE, 2026-10-10)
+## Status page, not chat (2026-10-10)
 
 - Each piece of work gets ONE HTML status page, published with the Artifact tool. It shows ONLY what is still open. Top line is a count headline: "12 to do: 🙋 8 need you · 🔧 4 being built" (✅ done, 🔧 being built, 🙋 needs the founder, ⬜ not started). Then Needs you first (numbered, each with a deep link or exact command), then Being built / Still open, then Heads-up only if there is something, then Your questions if any. Numbered one-line bullets with status emoji. Plain styling, no pills or cards, no internals (scripts, paths, flags).
 - No Done section. When an item finishes, delete it from the page and append one line (what is live, PR link) to a `*-done-log.md` next to the page file, or the handoff file or memory. Proof and internals stay off it.

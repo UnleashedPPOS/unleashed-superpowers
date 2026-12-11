@@ -14,7 +14,7 @@ Each chat used to invent its council, so seats drifted. This skill is the one ro
 The founder names a council or panel, asks for several viewpoints, or a legal, pricing, pay, UI or AI-design call needs a second opinion.
 
 ## How to run
-1. **Default: ONE Opus agent plays every seat** of the chosen panel (`opus-thinker`, `model: opus`, never Fable). Each seat answers in 2 to 4 lines: position, what it checks, veto yes/no. Then a **Dissent** block, separate from the verdict. Under 300 words back to the parent.
+1. **Default: ONE Opus agent plays every seat** of the chosen panel (`opus-thinker`, `model: opus`, never Fable). Each seat answers in 2 to 4 lines: position, what it checks, veto yes/no. Then a **Dissent** block, separate from the verdict. Back to the parent as short as the evidence allows.
 2. **One agent per seat ONLY for legal, money or irreversible calls** (agreements, privacy, terms, pay and commission, pricing sent to customers, deletes, sends, deploys that cannot be undone). Each seat is its own Opus sub-agent, runs read-only and returns a graded finding list.
 3. **Any legal change** (agreement, policy, privacy, terms, recording, minors, data): run the **4-lawyer panel** below, one agent per lawyer, BEFORE merge or deploy. This is the rule `feedback-legal-changes-need-lawyer-panel` points to.
 4. State the question in one line, give each seat the same facts, no leading. A seat may veto only inside its own "vetoes" list.
@@ -85,7 +85,7 @@ Three read-only Opus seats (20 Nov, jsonl `3ea4c28f`): **Functionality** (flow c
 Personas who judge how Unleashed OS is described (15 to 16 Nov, jsonl `b7ba35cf`, PR #868): five founders who have raised money and built consumer apps; a 22-year-old with ADHD who has never heard of it; an ordinary 30-year-old; a men's/life coach; a gym owner; a charity or shelter worker; a grant reviewer. Each says what they think it is, what makes them download, use or fund it, and what confuses them. Gate: the Slop Monster check must score 5. Approved wording lives in memory `reference-unleashed-positioning`; no "X for Y" lines.
 
 ### 8. Lighthouse and ops council
-Systems and logins calls (22 Nov, jsonl `840ac9ce`): **AI-native systems architect** (one source of truth, build on existing), **Reliability / ops engineer** (alerts, failure modes), **Facebook/Meta account-safety specialist** (no logins from servers, avoid flags), **ADHD solo-founder advocate** (fewest steps), **CFO** (cost, Lighthouse session only). One agent, under 300 words: per-question recommendation, dissent, build.
+Systems and logins calls (22 Nov, jsonl `840ac9ce`): **AI-native systems architect** (one source of truth, build on existing), **Reliability / ops engineer** (alerts, failure modes), **Facebook/Meta account-safety specialist** (no logins from servers, avoid flags), **ADHD solo-founder advocate** (fewest steps), **CFO** (cost, Lighthouse session only). One agent, as short as the evidence allows: per-question recommendation, dissent, build.
 
 ### 9. Founder-story and video council
 For scripts and bios (18 Nov, jsonl `fa8d1ecb`; brief `scratchpad/video/brief.md`). Seats were "the council" on the 60 s, 3 min and 5 min scripts: use the Business council plus story coaches. Exact roster not recorded. Facts: memory `user-founder-story`; pick facts that position him, first person, never invented testimonials.

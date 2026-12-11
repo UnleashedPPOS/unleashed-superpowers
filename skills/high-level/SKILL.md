@@ -34,7 +34,7 @@ A busy person reads only the end of what the agent says. Narration between tool 
 7. **No line cap.** Leaving out something important is worse than a long message.
 8. **Questions get answered directly.** Lead with the answer and give full detail when it is asked for. Ask at most one question per turn; otherwise take the sensible default and note it under Heads-up.
 
-## Status page, not chat (HARD RULE, 2026-10-10)
+## Status page, not chat (2026-10-10)
 
 - Each piece of work gets ONE HTML status page (Artifact tool) showing ONLY what is still open. Top line is a count headline, e.g. "12 to do: 🙋 8 need you · 🔧 4 being built" (✅ done, 🔧 being built, 🙋 needs the founder, ⬜ not started). Then Needs you (numbered, each with a deep link or exact command), Being built / Still open, Heads-up only if any, and Your questions. Numbered one-line bullets starting with the status emoji. Plain styling.
 - No Done section. A finished item is deleted from the page and one line is appended to a `*-done-log.md` next to it (or the handoff file or memory). Proof and the change log stay off the page. Republish only on changes the founder would notice.

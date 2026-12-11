@@ -209,7 +209,15 @@ def fn_commit_format(entry, text, ctx):
 
 
 # ---------------------------------------------------------------- narration while working
+# The app requires a bold title line and one sentence right before a session start or hand-off
+# (system prompt "Starting other sessions"), so that text is not narration (2026-12-08).
+SESSION_TOOLS = {"mcp__ccd_session__start_session", "mcp__ccd_session__hand_off_to_session"}
+SESSION_TITLE = re.compile(r"\A\*\*[^*\n]{1,80}\*\*[ \t]*\n[^\n.!?]{1,200}[.!?]?\Z")
+
+
 def fn_narration(entry, text, ctx):
+    if (ctx or {}).get("tool") in SESSION_TOOLS and SESSION_TITLE.match(text.strip()):
+        return None
     words = re.findall(r"\w+", prose(text))
     return f"{len(words)} words" if words else None
 

@@ -210,7 +210,7 @@ def post_tool(payload):
             except Exception:
                 last = None
             if last != marker:
-                hits = lib.evaluate("turn", text, {})
+                hits = lib.evaluate("turn", text, {"tool": payload.get("tool_name")})
                 lib.log_hits(hits, "turn")
                 if hits:
                     try:
