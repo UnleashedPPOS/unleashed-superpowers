@@ -28,7 +28,7 @@ Use verbatim structure. Every applicable Automated Passes row MUST cite agent id
 | code-review (superpowers) | `superpowers:code-reviewer` (sonnet) | <agent id + N findings> | <SHA / none> |
 | code-review (ecc/lang) | `everything-claude-code:code-reviewer` (sonnet) | <agent id + N findings, or N/A + trigger check> | <SHA / none> |
 | security-review | `everything-claude-code:security-reviewer` (sonnet/opus) | <agent id + verdict> | <SHA / none> |
-| dead-code/dup | `everything-claude-code:refactor-cleaner` (sonnet), or the code reviewer's dead-code lens | <agent id + N findings> | refactor SHA |
+| dead-code/dup | `everything-claude-code:refactor-cleaner` (sonnet), or the code reviewer's dead-code lens | <agent id + N findings, or N/A + trigger check> | refactor SHA |
 | simplify | `/simplify` | <diff applied?> | <SHA / none> |
 | code-review apply | `/code-review --fix` | <findings applied?> | <SHA / none> |
 | UX friction | repo UX skill / manual | <top issues> | parked / none |
