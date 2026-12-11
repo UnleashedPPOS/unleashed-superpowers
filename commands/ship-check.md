@@ -157,15 +157,15 @@ A session's worst blind spot is treating "merge it" as trivial when the branch i
 
 **Run EVERY applicable pass below — running the full review chain is a primary reason this command exists.** Skipping the review fan-out and self-asserting "looks good" is the exact failure that shipped a real bug past a "passed" audit. Reviewers are read-only and run in parallel; cleanup/fix skills mutate the tree and run sequentially, each its own commit.
 
-### 2.A — Reviewer fan-out (READ-ONLY, run IN PARALLEL — one message, multiple Agent calls)
+### 2.A — Reviewer fan-out (READ-ONLY, run IN PARALLEL — one message, multiple Agent calls; the Blocker-triggered second lens is a follow-up wave)
 These don't touch the tree, so dispatch them concurrently and collect structured findings. Give each a tight, scope-fenced brief: the goal of the change, the constraints it must hold, the exact file list and the diff. Require findings ranked Blocker / Important / Nit with `file:line` evidence. Run **all that apply**:
 
-1. **Code review (two independent lenses — run both):**
-   - `superpowers:code-reviewer` agent (the superpowers reviewer — the user explicitly wants superpowers in the chain), AND
-   - `everything-claude-code:code-reviewer` agent (or the language-specific reviewer when the diff is mostly one language: `everything-claude-code:python-reviewer`, `everything-claude-code:go-reviewer`).
-   Two independent reviewers catch what one rationalises past. Diff/merge their findings.
+1. **Code review (every lens every time; a second agent where bugs cluster):**
+   - Always: `superpowers:code-reviewer` agent (the superpowers reviewer — the user explicitly wants superpowers in the chain). Its brief names every lens it must report on, one heading each: correctness against the intent, the constraints the change must hold, failure paths, language idioms, and dead code / duplication the diff creates, including callers, exports or files elsewhere it orphans. A lens with no findings is reported as "checked, none", never left out. The brief also asks it to state whether each second-lens trigger below holds.
+   - Add the second lens — `everything-claude-code:code-reviewer` (or the language-specific reviewer when the diff is mostly one language: `everything-claude-code:python-reviewer`, `everything-claude-code:go-reviewer`) — when ANY of these holds: the diff crosses more than one system or is too big for one reviewer to hold in full; it touches money, auth, prod data, migrations or LLM prompts; or the first reviewer returned a Blocker (a Blocker means more are likely nearby; this trigger runs as a follow-up read-only wave before 2.B starts). Whether a trigger holds is not your call alone: if the first reviewer says one holds, or is unsure, the second lens runs. A missing or partial trigger statement counts as unsure. Diff/merge the two sets of findings.
+   - Otherwise the independent second look is Stage 2 red-team, which attacks the same change from a fresh angle; the second-lens row reads `N/A (contained diff, no trigger)` with the trigger check written out. Coverage comes from the lenses, not from the number of agents.
 2. **Security review** — `everything-claude-code:security-reviewer` agent. MANDATORY if the session touched auth, user input, API endpoints, secrets, payments, edge functions, or LLM prompts. Blockers fixed before merge, no exceptions.
-3. **Dead-code / duplication analysis** — `everything-claude-code:refactor-cleaner` agent in REPORT mode (identify only) so its findings feed the sequential apply step below without racing the other reviewers.
+3. **Dead-code / duplication analysis** — `everything-claude-code:refactor-cleaner` agent in REPORT mode (identify only) so its findings feed the sequential apply step below without racing the other reviewers. A separate agent under the same triggers as the second lens; on a contained diff the code reviewer's dead-code lens plus `/simplify` in 2.B cover it.
 4. **Voice coverage (repo-doc check)** — `voice-coverage-audit` skill scoped to the touched module if any voice/Stream surface changed. This is a doc/matrix check; Stage 2's voice-coverage attack lane re-verifies it end-to-end against the real navigate allowlist / tool catalogue / router, not just the matrix file.
 
 Anti-watchdog (per `feedback_subagent_completion_verification.md`): **cap concurrency at ≤3 reviewers per wave** — 4+ parallel agents reliably trips the harness watchdog. If more than 3 reviewers apply, run them in two waves (e.g. code+security+refactor, then voice-coverage+lang-specific) rather than all at once; keep background subagents ≤2. Every brief carries the scope-fence file list and a "return findings as a ranked list with file:line, do not fix" instruction. After each returns, verify by quoting its actual findings — never the return string alone.
@@ -173,7 +173,7 @@ Anti-watchdog (per `feedback_subagent_completion_verification.md`): **cap concur
 ### 2.B — Cleanup + fix skills (MUTATING, run SEQUENTIALLY, each its own commit)
 After the reviewers report, apply fixes. These edit the working tree, so they run one at a time, each committed separately (never smuggle a review fix into an unrelated commit):
 
-5. **Simplify / refactor** — invoke the `simplify` skill (`/simplify`) on the changed files: reuse, simplification, efficiency, and altitude cleanups, applied. Then action the `refactor-cleaner` dead-code findings from 2.A (remove if cheap; park large consolidations in `future.md` with a reason). Commit: `refactor(...): ...`.
+5. **Simplify / refactor** — invoke the `simplify` skill (`/simplify`) on the changed files: reuse, simplification, efficiency, and altitude cleanups, applied. Then action the dead-code findings from 2.A (from refactor-cleaner or the code reviewer's dead-code lens): remove if cheap, or park large consolidations in `future.md` with a reason. Commit: `refactor(...): ...`.
 6. **Correctness review-and-fix** — invoke the `code-review` skill (`/code-review --fix`) to apply the correctness/cleanup findings the reviewers in 2.A surfaced. Every Blocker and every real-impact Important is fixed; Nits batched into one follow-up commit or deferred with a one-liner. Re-run the relevant tests after. Commit: `fix(...): ...`.
 7. **UX simplify** — `ux-simplify` skill (`/ux-simplify`) on the primary page(s) touched. Advisory only (never auto-applies) — surface the top 1–2, park the rest in `future.md`.
 8. **Docs sync** — `doc-updater` agent (or `/update-docs` / `/document-feature-module <module>`) so every touched module's docs + Voice Coverage Matrix reflect the change (CLAUDE.md rule #7). Commit: `docs(...): ...`.
@@ -185,7 +185,7 @@ Wrap the whole pass in the superpowers review discipline:
 This is the structured "I finished — now prove it's good" loop; it is part of the chain, not optional decoration.
 
 ### 2.D — Synthesis gate
-Merge all findings into one list, dedupe, and resolve: every Blocker fixed + re-tested, every Important and every Nit fixed + re-tested (Zero Residuals — only the three directive exceptions may remain, each listed). Open residual count = 0. The Phase 7 Automated-Passes table gets one row per pass above with a **cited artefact** (agent id, quoted finding count, or fix commit SHA). **A pass with no cited evidence did not run — and Stage 1 cannot be marked clean until it does.**
+Merge all findings into one list, dedupe, and resolve: every Blocker fixed + re-tested, every Important and every Nit fixed + re-tested (Zero Residuals — only the three directive exceptions may remain, each listed). Open residual count = 0. The Phase 7 Automated-Passes table gets one row per pass above with a **cited artefact** (agent id, quoted finding count, or fix commit SHA), or `N/A` with its trigger check. **A pass with no cited evidence did not run — and Stage 1 cannot be marked clean until it does.**
 
 ### 2.E — Fix verification (who checks the fixes)
 Fixes are new code and get the same scrutiny as the original work — the author re-running tests is not enough.
@@ -365,9 +365,9 @@ Full-report format (file only):
 | Pass | Agent/Skill | Ran (evidence) | Outcome / Commit |
 |------|-------------|----------------|------------------|
 | code-review (superpowers) | `superpowers:code-reviewer` | <agent id + N findings> | <fix SHA / none> |
-| code-review (ecc/lang) | `everything-claude-code:code-reviewer` | <agent id + N findings> | <fix SHA / none> |
+| code-review (ecc/lang) | `everything-claude-code:code-reviewer` | <agent id + N findings, or N/A + trigger check> | <fix SHA / none> |
 | security-review | `everything-claude-code:security-reviewer` | <agent id + verdict> | <fix SHA / none> |
-| dead-code/dup analysis | `everything-claude-code:refactor-cleaner` | <agent id + N findings> | applied in refactor SHA |
+| dead-code/dup analysis | `everything-claude-code:refactor-cleaner` (or the code reviewer's dead-code lens) | <agent id + N findings, or N/A + trigger check> | applied in refactor SHA |
 | simplify | `/simplify` skill | <ran? diff applied> | <refactor SHA / none> |
 | code-review apply | `/code-review --fix` | <ran? findings applied> | <fix SHA / none> |
 | ux-simplify | `/ux-simplify` | <ran? top issues> | parked in future.md / none |
@@ -423,7 +423,7 @@ Drift / Deploy Migrations / Supabase Drift / Sentinel Health: **all GREEN** on `
 - **One concern per commit.** Review fixes, refactors, doc updates — separate commits.
 - **Auto-merge is default — but ONLY for ISOLATED work, and ONLY after all three prior stages are clean.** When Stage 1 is CLEAN, Stage 2 is SURVIVED, Stage 3 has `NOT DONE = 0`, `--no-merge` not passed, AND the Phase 1.11 isolation verdict is ISOLATED, you merge yourself. Verify via `git merge-base --is-ancestor` + content proof, NEVER `gh pr view --json mergeable`. If ENTANGLED (multi-author / no dedicated PR / concurrent pushes), auto-merge is OFF — escalate the scope decision, never squash a shared track to main as a side effect.
 - **Review passes are not skippable by assertion.** Code-review and security-review must actually execute this session with quoted findings before Stage 1 is CLEAN. "Tests pass + I read the diff" is not a review.
-- **Run the WHOLE review chain, every time.** The parallel reviewer fan-out (superpowers:code-reviewer + ecc code/security reviewers + refactor-cleaner) AND the mutating cleanup skills (/simplify, /code-review --fix, /ux-simplify, voice-coverage-audit, doc-updater), wrapped in the superpowers requesting-/receiving-code-review loop. Running this chain is a primary reason this command exists — never collapse it into a self-review.
+- **Run the whole review chain every time, sized to the diff.** Every lens runs on every change: correctness, security where the surface applies, dead code, docs, voice where the surface applies, then the mutating cleanup skills (/simplify, /code-review --fix, /ux-simplify, voice-coverage-audit, doc-updater), wrapped in the superpowers requesting-/receiving-code-review loop. What scales with the diff is the number of agents, never the lenses: the second code reviewer and the separate refactor-cleaner join on the 2.A triggers. A pass may read `N/A` only with its reason in the table. Running this chain is a primary reason this command exists — never collapse it into a self-review.
 - **Red-team is mandatory, not optional, and includes both new coverage lanes.** Stage 2 always runs the AI-native-coverage lane; it runs the voice-coverage lane unless the repo genuinely has no voice surface, and that omission must be stated explicitly, never silent.
 - **Definition of Done never says "deferred."** Every row is `DONE`, `N/A (why)`, `OWNER (who, what)`, or `NOT DONE`. `NOT DONE > 0` blocks Stage 4.
 - **Always compute branch topology before merging.** `git rev-list --count origin/main..HEAD` + authorship + PR existence + live-push check. Never assume "merge" means your fix alone.
