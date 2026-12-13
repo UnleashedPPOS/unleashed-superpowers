@@ -107,6 +107,8 @@ Outcome gate: [`cloud-kit/hooks/eval-gate.py`](cloud-kit/hooks/eval-gate.py) blo
 
 Chief reporting: [`cloud-kit/hooks/chief-cloud-report.py`](cloud-kit/hooks/chief-cloud-report.py) makes a cloud chat report in to Chief (session start, prompt, stop, waiting-on-you, end) when `CHIEF_INGEST_CLOUD_TOKEN` is set; unset, it does nothing. Each heartbeat carries the chat register fields: state (working / waiting on you / done) and the chat's last line (200 characters, secrets scrubbed, never your messages). Write-only token, 2 s timeout, never blocks or prints the token.
 
+Reply truth: [`cloud-kit/bin/replies`](cloud-kit/bin/replies) reads the one inbox across every channel (Mac only, read-only, needs the vault) and lists who wrote, who is waiting and which channels it can't confirm. Checks `no-replies-claim-unchecked` and `reply-question-check-inbox` make a chat run it before saying who replied. Link it once: `ln -s <checkout>/cloud-kit/bin/replies ~/.claude/bin/replies`.
+
 Heavy-job gate: [`cloud-kit/bin/heavy-run`](cloud-kit/bin/heavy-run) makes jest/tsc/eslint/builds wait their turn (2 slots, memory-aware) on the 8 GB Mac; [`heavy-gate.py`](cloud-kit/hooks/heavy-gate.py) routes bare heavy commands through it, and [`heavy-ledger-hook.py`](cloud-kit/hooks/heavy-ledger-hook.py) makes sure a job the memory brake killed is re-run before a chat claims tests pass. Details in `skills/mac-tuneup/REFERENCE.md`.
 
 Tests: `python3 -m unittest discover -s tests/hooks && python3 -m unittest discover -s tests/learning`.

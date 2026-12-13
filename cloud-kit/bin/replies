@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Who has replied, and who is still waiting, from the one unified inbox (every channel).
 
-  replies             people who wrote in the last 30 days, and everyone still waiting
+  replies             who wrote in the last 30 days, and everyone still waiting
   replies --days 7    a different window
 
 Why: on 2026-11-25 a chat told the founder "no replies yet" while four WhatsApp leads were
 waiting, because it read one table and the replies were in another. This is the only source a
-chat may use before saying how many people replied. A successful run leaves a 30 minute stamp
-that the `no-replies-claim-unchecked` check looks for (cloud-kit/hooks/corrections_lib.py).
+chat may use before saying how many people replied. A successful run leaves a 30 minute stamp,
+naming the channels it could not confirm, that the `no-replies-claim-unchecked` check looks for (cloud-kit/hooks/corrections_lib.py).
 
 Read only. Needs the vault (Mac). If it cannot read the inbox it says so, exits 1 and leaves no
 stamp: "could not check" is never "no replies".
 """
-import argparse, json, os, subprocess, sys, tempfile, time
+import argparse, json, os, subprocess, sys, tempfile, time, urllib.parse
 
 STAMP = os.path.join("~", ".claude", "state", "replies-checked.json")
 PERSON_LANES = "('reply_to_you', 'new_person')"
@@ -36,23 +36,46 @@ select jsonb_build_object(
        where v.last_inbound_at > now() - make_interval(days => :days)
          and coalesce(t.triage_lane, 'reply_to_you') in """ + PERSON_LANES + r"""
        group by 1 order by 2 desc, 1) x),
+  'other', (select jsonb_build_object(
+        'opted_out', count(*) filter (where t.triage_lane = 'opt_out'),
+        'automatic', count(*) filter (where t.triage_lane = 'auto_reply'),
+        'snoozed', count(*) filter (where v.snoozed_until > now()))
+        from leadgen.inbox_threads_v v join leadgen.inbox_threads t on t.id = v.id
+       where v.last_inbound_at > now() - make_interval(days => :days)),
   'waiting', (select coalesce(jsonb_agg(x order by x.tier, x.since desc), '[]') from (
       select i.channel, i.tier, i.since, coalesce(n.name || ' (' || i.who || ')', i.who) as who, i.said
         from i left join named n on n.phone = i.who) x),
   'blind', (select coalesce(jsonb_agg(x), '[]') from (
       select channel, state, last_ok_at::date as last_ok from leadgen.inbox_channel_state
-       where state <> 'ok' or last_ok_at is null or last_ok_at < now() - interval '3 days'
+       where blind or not alarmable or state <> 'ok' or last_ok_at is null or last_ok_at < now() - interval '3 days'
        order by 1) x));
 """
+
+
+def connection_env(url):
+    """psql settings as environment variables: a URL on the command line would show the password in `ps`."""
+    p = urllib.parse.urlsplit(url)
+    query = dict(urllib.parse.parse_qsl(p.query))
+    return {"PGHOST": p.hostname or "", "PGPORT": str(p.port or 5432),
+            "PGUSER": urllib.parse.unquote(p.username or ""), "PGPASSWORD": urllib.parse.unquote(p.password or ""),
+            "PGDATABASE": urllib.parse.unquote(p.path.lstrip("/")) or "postgres",
+            "PGSSLMODE": query.get("sslmode", "require"), "PGOPTIONS": "-c default_transaction_read_only=on"}
+
+
+def run_psql(sql_file, days):
+    """The half that runs inside `vault run`, where the database URL is in the environment."""
+    env = dict(os.environ, **connection_env(os.environ["SUPABASE_DB_URL"]))
+    env.pop("SUPABASE_DB_URL")
+    return subprocess.run(["psql", "-qAtX", "-v", f"days={days}", "-f", sql_file], env=env).returncode
 
 
 def read_inbox(days):
     with tempfile.NamedTemporaryFile("w", suffix=".sql") as f:
         f.write(SQL)
         f.flush()
-        psql = f'PGOPTIONS="-c default_transaction_read_only=on" psql "$SUPABASE_DB_URL" -qAtX -v days={int(days)} -f "{f.name}"'
         env = dict(os.environ, VAULT_ALLOW_HIGH="1")
-        r = subprocess.run(["vault", "run", "--keys", "SUPABASE_DB_URL", "--", "sh", "-c", psql],
+        r = subprocess.run(["vault", "run", "--keys", "SUPABASE_DB_URL", "--", sys.executable,
+                            os.path.abspath(__file__), "--psql", f.name, "--days", str(int(days))],
                            capture_output=True, text=True, timeout=60, env=env)
     line = next((l for l in r.stdout.splitlines() if l.startswith("{")), None)
     if r.returncode != 0 or line is None:
@@ -64,37 +87,49 @@ def report(data, days):
     out = []
     total = sum(w["people"] for w in data["wrote"])
     split = ", ".join(f"{w['people']} {w['channel']}" for w in data["wrote"])
-    out.append(f"{total} people wrote in the last {days} days" + (f": {split}" if split else ""))
+    out.append(f"{total} conversations where a person wrote in the last {days} days" + (f": {split}" if split else ""))
     live = [w for w in data["waiting"] if w["tier"] <= 3]
     out.append(f"{len(live)} waiting for an answer, best first:")
     out += [f"  {WORTH[w['tier']]} | {w['who']} | {w['channel']} | since {w['since']} | {w['said']}" for w in live]
     closed = len(data["waiting"]) - len(live)
     if closed:
         out.append(f"{closed} more said no or are very old")
+    other = [f"{n} {label}" for key, label in (("opted_out", "asked to stop"), ("automatic", "automatic replies"),
+                                               ("snoozed", "snoozed")) for n in [data["other"][key]] if n]
+    if other:
+        out.append("Also: " + ", ".join(other))
     if data["blind"]:
         out.append("NOT CONFIRMED AS BEING READ, so a reply there may not show: " +
                    ", ".join(f"{b['channel']} (last read {b['last_ok'] or 'never'})" for b in data["blind"]))
     return "\n".join(out)
 
 
-def stamp():
+def stamp(data, days):
     path = os.path.expanduser(STAMP)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump({"ts": int(time.time())}, f)
+        json.dump({"ts": int(time.time()), "days": days,
+                   "unconfirmed": [b["channel"] for b in data["blind"]]}, f)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Who replied and who is waiting, on every channel.")
     ap.add_argument("--days", type=int, default=30)
-    days = ap.parse_args(argv).days
+    ap.add_argument("--psql", help=argparse.SUPPRESS)
+    args = ap.parse_args(argv)
+    days = args.days
+    if days < 1:
+        ap.error("--days must be 1 or more")
+    if args.psql:
+        return run_psql(args.psql, days)
     try:
-        text = report(read_inbox(days), days)
+        data = read_inbox(days)
+        text = report(data, days)
     except Exception as e:
         print(f"COULD NOT CHECK THE INBOX ({type(e).__name__}: {e}). This is not 'no replies': say you could not check.")
         return 1
     print(text)
-    stamp()
+    stamp(data, days)
     return 0
 
 

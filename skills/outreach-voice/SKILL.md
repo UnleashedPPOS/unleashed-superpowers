@@ -105,5 +105,5 @@ On 25 November Elliot asked whether anyone had replied and was told no. Four lea
 
 1. Whenever he asks about replies, or you report on a send, run `~/.claude/bin/replies` before you answer. It reads the unified inbox: every channel, names, what each person wants.
 2. Never say "no replies" from one table or one channel. If the command fails or isn't there (cloud), say you could not check.
-3. Say which channels it lists as not confirmed, because a reply there may not show.
+3. Name the channels it lists as not confirmed next to any "no replies", because a reply there may not show. The check keeps firing until you do.
 4. After any batch, check the same evening and the next morning, and give him names and numbers to ring, never just a count.

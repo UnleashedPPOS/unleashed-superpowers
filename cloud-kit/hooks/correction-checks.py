@@ -271,8 +271,8 @@ def prompt(payload):
     notes = [lib.describe(hits)] if hits else []
     last = "" if payload.get("agent_id") else pending_reply_hits(payload)
     if last:
-        notes.append("Your last reply broke these founder corrections. Don't redo it; just avoid them from "
-                     "this reply on (a link is fine once opened this session or a known dashboard deep link):\n" + last)
+        notes.append("Your last reply broke these founder corrections. Don't redo it unless a line says to correct it now; "
+                     "avoid them from this reply on (a link is fine once opened this session or a known dashboard deep link):\n" + last)
     if not notes:
         return None
     return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",

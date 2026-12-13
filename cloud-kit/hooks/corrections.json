@@ -1413,7 +1413,7 @@
    "action": "block",
    "check": "fn:no_replies_claim",
    "paths": "(?i)status[^/]*\\.html$|/handoffs?/[^/]*\\.md$",
-   "message": "Said nobody replied without checking every channel. Run `~/.claude/bin/replies` first (it reads the unified inbox). If it can't run here, say you could not check; if you already told Elliot, check now and correct it.",
+   "message": "Said nobody replied without proof. Run `~/.claude/bin/replies` first (it reads every channel), then name the channels it lists as not confirmed next to the claim. If it can't run here, say you could not check. If Elliot has already read it, check now and correct it.",
    "bad": [
     "100 WhatsApps are out today (35 read, 17 failed, no replies yet).",
     "No sales replies yet. Further WhatsApps are paused.",
@@ -1422,6 +1422,20 @@
     {
      "path": "/r/overnight-status.html",
      "text": "<li>360 emails sent, zero replies so far</li>"
+    },
+    "There haven't been any replies so far.",
+    "You haven't had a reply yet.",
+    "No new replies since this morning.",
+    "No leads have replied.",
+    "None of the 40 people we messaged have replied.",
+    "0 of 100 replied.",
+    "Replies: 0",
+    "Nothing back yet.",
+    "No messages back yet.",
+    "**No** replies yet.",
+    {
+     "path": "/r/day-status.html",
+     "text": "<tr><td>Replies</td><td>0</td></tr>"
     }
    ],
    "good": [
@@ -1436,7 +1450,16 @@
     {
      "path": "/r/overnight-status.html",
      "text": "<li>9 replied, 4 worth ringing</li>"
-    }
+    },
+    "No response from the server, so I restarted it.",
+    "Nobody replied to the GitHub issue.",
+    "No replies will be sent without your OK.",
+    "No replies have been sent.",
+    "I haven't sent any replies.",
+    "A chat told you there were no replies on 25 November, which was wrong.",
+    "The check blocks \"no replies yet\" until the inbox was read.",
+    "100 replied.",
+    "No problem with replies now."
    ]
   },
   {
@@ -1449,20 +1472,30 @@
    "surface": "prompt",
    "action": "context",
    "check": "regex",
-   "pattern": "\\b(?:any(?: \\w+){0,3} (?:replies|reply|responses|messages back)|(?:who|anyone|anybody|someone|did they|have they|has \\w+)(?:'s| has| have| all)?(?: \\w+)? (?:repl(?:ied|y)|responded|got(?:ten)? back|messaged back|wrote back)|how many(?: \\w+){0,3} (?:replies|replied|responded)|replies or messages|(?:see|check|read|get)(?: \\w+){0,3} replies)\\b",
+   "pattern": "\\b(?:any(?: \\w+){0,3} (?:replies|reply|responses?|messages back)\\b|(?:who|who's|anyone|anybody|any of (?:them|the \\w+)|nobody|no one)(?: has| have|'s)?(?: \\w+)? (?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|(?:did|has|have) (?:\\w+ ){1,4}?(?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|who(?:'s| has)? (?:messaged|emailed|texted|contacted|written to) (?:me|us)\\b|how many(?: \\w+){0,3} (?:replies|replied|responded|responses)\\b|replies or messages|(?:where|how)(?: \\w+){0,4} (?:see|check|read|find|get)(?: \\w+){0,3} replies\\b|(?:check|see) (?:my|our|the|for) replies\\b(?! for))",
    "message": "Elliot is asking about replies. Run `~/.claude/bin/replies` before you answer: it reads every channel. Name the people, say what they want, and say which channels can't be confirmed.",
    "bad": [
     "Also, have there been any replies of any sort?",
     "who has replied so far",
     "did anyone reply to the whatsapps",
     "how many people replied",
-    "Where can I see my replies or messages on WhatsApp Business?"
+    "Where can I see my replies or messages on WhatsApp Business?",
+    "did anyone get back to us",
+    "any response from the coaches",
+    "have any of them replied",
+    "did Mehai reply",
+    "who messaged me",
+    "have people replied"
    ],
    "good": [
     "reply to her for me",
     "send the replies",
     "merge it and carry on",
-    "replied to her so dont worry"
+    "replied to her so dont worry",
+    "someone replied on the PR, fix it",
+    "read my replies before you write",
+    "the AI should check replies for tone",
+    "did you build it"
    ]
   }
  ]
