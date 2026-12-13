@@ -1436,7 +1436,9 @@
     {
      "path": "/r/day-status.html",
      "text": "<tr><td>Replies</td><td>0</td></tr>"
-    }
+    },
+    "We haven't heard back from any of the plumbers.",
+    "Replies so far: none."
    ],
    "good": [
     "Nine people replied on WhatsApp.",
@@ -1459,7 +1461,13 @@
     "A chat told you there were no replies on 25 November, which was wrong.",
     "The check blocks \"no replies yet\" until the inbox was read.",
     "100 replied.",
-    "No problem with replies now."
+    "No problem with replies now.",
+    "There were no replies in the test fixture, so the parser returned empty.",
+    "No replies from the API when the token expired.",
+    "I have no replies drafted yet.",
+    "No reply from Stripe support about the refund.",
+    "No answer back from the DB.",
+    "We have heard back from two plumbers."
    ]
   },
   {
@@ -1472,7 +1480,7 @@
    "surface": "prompt",
    "action": "context",
    "check": "regex",
-   "pattern": "\\b(?:any(?: \\w+){0,3} (?:replies|reply|responses?|messages back)\\b|(?:who|who's|anyone|anybody|any of (?:them|the \\w+)|nobody|no one)(?: has| have|'s)?(?: \\w+)? (?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|(?:did|has|have) (?:\\w+ ){1,4}?(?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|who(?:'s| has)? (?:messaged|emailed|texted|contacted|written to) (?:me|us)\\b|how many(?: \\w+){0,3} (?:replies|replied|responded|responses)\\b|replies or messages|(?:where|how)(?: \\w+){0,4} (?:see|check|read|find|get)(?: \\w+){0,3} replies\\b|(?:check|see) (?:my|our|the|for) replies\\b(?! for))",
+   "pattern": "\\b(?:any(?: \\w+){0,3} (?:replies|reply|responses?|messages back)\\b|(?:who|who's|anyone|anybody|any of (?:them|the \\w+)|nobody|no one)(?: has| have|'s)?(?: \\w+)? (?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|(?:did|has|have) (?:\\w+ ){1,4}?(?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|who(?:'s| has)? (?:messaged|emailed|texted|contacted|written to) (?:me|us)\\b|how many(?: \\w+){0,3} (?:replies|replied|responded|responses)\\b|replies or messages|(?:have|did|are|were) (?:we|i|there|you)(?: \\w+){0,3} replies\\b|(?:where|how)(?: \\w+){0,4} (?:see|check|read|find|get)(?: \\w+){0,3} replies\\b|(?:check|see) (?:my|our|the|for) replies\\b(?! for))",
    "message": "Elliot is asking about replies. Run `~/.claude/bin/replies` before you answer: it reads every channel. Name the people, say what they want, and say which channels can't be confirmed.",
    "bad": [
     "Also, have there been any replies of any sort?",
@@ -1485,7 +1493,8 @@
     "have any of them replied",
     "did Mehai reply",
     "who messaged me",
-    "have people replied"
+    "have people replied",
+    "have we had replies"
    ],
    "good": [
     "reply to her for me",

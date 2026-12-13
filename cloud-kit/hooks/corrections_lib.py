@@ -244,12 +244,13 @@ NO_REPLIES = re.compile(
     r"(?:\s+(?:has|have|had)|'s)?\s+(?:ever\s+|actually\s+|yet\s+)?" + _REPLIED + r"\b"
     r"|no\s+" + _FILL + r"{1,3}?" + _REPLIED + r"\b"
     r"|(?<![\d.,])(?:0|zero|none)\s*(?:(?:of|out of|/)\s*(?:the\s+)?\d+\s+(?:\w+\s+){0,3}?)?(?:have\s+|has\s+)?replied\b"
-    r"|repl(?:ies|ied)\s*[:=]\s*(?:none|zero|nil|0(?![\d.,-]*\d))\b"
+    r"|repl(?:ies|ied)(?:\s+(?:so far|yet|today|received|in))?\s*[:=]\s*(?:none|zero|nil|0(?![\d.,-]*\d))\b"
+    r"|(?:(?:have|has|had|did)(?:n't| not)|never)\s+(?:yet\s+)?(?:heard?\s+(?:anything\s+)?back|had\s+anything\s+back)\b"
     r"|(?:nothing|no\s+(?:messages?|word))\s+(?:(?:has\s+|have\s+)?(?:come|came)\s+)?back\b(?=\s+(?:yet|so far|from)\b|\s*[.,;!]|\s*$)"
     r")", re.I)
 # Not about leads, or a sentence about the mistake itself ("a chat told you no replies, which was wrong").
 NOT_LEADS = re.compile(
-    r"\b(?:servers?|endpoint|database|webhook|simulator|github|issue|pull request|PRs?|reviewers?|sub-?agents?|side sessions?|curl|ping"
+    r"\b(?:servers?|endpoint|database|db|api|webhook|fixtures?|parser|unit tests?|tokens?|stripe|apple|drafted|simulator|github|issue|pull request|PRs?|reviewers?|sub-?agents?|side sessions?|curl|ping"
     r"|told|said|says|saying|claim\w*|wrong(?:ly)?|never say)\b", re.I)
 CHANNELS = {"whatsapp_business": r"whatsapps?|wa\b", "whatsapp": r"personal whatsapp", "instagram": r"instagram|insta\b|ig\b",
             "threads": r"threads", "messenger": r"messenger|facebook messages?", "messenger_page": r"page messages?|page inbox",
