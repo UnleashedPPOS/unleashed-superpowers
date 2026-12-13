@@ -222,7 +222,34 @@ def fn_narration(entry, text, ctx):
     return f"{len(words)} words" if words else None
 
 
+# ---------------------------------------------------------------- "no replies" said without looking
+# 2026-11-25: a chat said "no replies yet" while four WhatsApp leads were waiting in another table.
+# `replies` (cloud-kit/bin) reads every channel and leaves a stamp; without a fresh one the claim is unproven.
+REPLIES_STAMP = os.path.join("~", ".claude", "state", "replies-checked.json")
+REPLIES_FRESH = 30 * 60
+NO_REPLIES = re.compile(
+    r"(?<!send )(?<!sent )(?<!sends )(?<!sending )(?<!write )(?<!wrote )\b(?:"
+    r"(?:no|zero|0)\s+(?:(?!new\b)[\w-]+\s+){0,2}replies\b(?!\s+(?:were |was |are |is )?(?:needed|required|sent|necessary|to send|went|go|gone|going)\b)"
+    r"|(?:no|zero|0)\s+(?:reply|response|responses)\s+(?:yet|so far|from)\b"
+    r"|(?:nobody|no[ -]one|none(?:\s+of(?:\s+[\w-]+){1,3}?)?)(?:\s+(?:has|have|had)|'s)?\s+(?:ever\s+|actually\s+)?"
+    r"(?:replied|responded|written back|wrote back|messaged back|got back|gotten back)\b)", re.I)
+
+
+def fn_no_replies_claim(entry, text, ctx):
+    m = NO_REPLIES.search(prose(text))
+    if not m:
+        return None
+    try:
+        with open(os.path.expanduser(REPLIES_STAMP)) as f:
+            if 0 <= time.time() - json.load(f)["ts"] < REPLIES_FRESH:
+                return None
+    except Exception:
+        pass
+    return m.group(0).strip()[:80]
+
+
 FUNCTIONS = {
+    "no_replies_claim": fn_no_replies_claim,
     "secret": fn_secret,
     "openrouter_outside_os": fn_openrouter_outside_os,
     "unverified_url": fn_unverified_url,

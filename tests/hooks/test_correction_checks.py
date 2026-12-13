@@ -4,7 +4,7 @@ Every check in corrections.json carries bad examples (must fire) and good exampl
 this file runs all of them, then tests the four hook events end to end. Credential examples are
 written as {{fake:<kind>}} and expanded at runtime, so no secret-shaped string is committed.
 """
-import importlib.util, io, json, os, sys, tempfile, unittest
+import importlib.machinery, importlib.util, io, json, os, sys, tempfile, time, unittest
 from contextlib import redirect_stdout
 from unittest import mock
 
@@ -79,6 +79,63 @@ class ExamplesTest(TempHome):
         for need in ("unverified-url-in-reply", "openrouter-outside-os", "brand-x-for-y-copy",
                      "time-estimate-in-reply", "secret-pasted-in-prompt", "secret-in-tool-input", "status-in-chat"):
             self.assertIn(need, ids)
+
+
+class NoRepliesClaimTest(TempHome):
+    """A claim that nobody replied needs a fresh `replies` run (founder told wrong on 2026-11-25)."""
+    def fires(self, text="No sales replies yet."):
+        entry = next(e for e in REG if e["id"] == "no-replies-claim-unchecked")
+        return bool(lib.evaluate("reply", text, {}, registry=[entry]))
+
+    def stamp(self, body):
+        path = os.path.expanduser(lib.REPLIES_STAMP)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(body)
+
+    def test_fires_until_the_inbox_was_really_checked(self):
+        self.assertTrue(self.fires())
+        self.stamp(json.dumps({"ts": time.time()}))
+        self.assertFalse(self.fires())
+
+    def test_old_future_or_corrupt_stamp_does_not_count(self):
+        for body in (json.dumps({"ts": time.time() - lib.REPLIES_FRESH - 5}), json.dumps({"ts": time.time() + 999}), "{", "[]"):
+            with self.subTest(body):
+                self.stamp(body)
+                self.assertTrue(self.fires())
+
+
+class RepliesCommandTest(TempHome):
+    @classmethod
+    def setUpClass(cls):
+        loader = importlib.machinery.SourceFileLoader("replies_cmd", os.path.join(ROOT, "cloud-kit", "bin", "replies"))
+        cls.cmd = importlib.util.module_from_spec(importlib.util.spec_from_loader("replies_cmd", loader))
+        loader.exec_module(cls.cmd)
+
+    def run_with(self, **kw):
+        out = io.StringIO()
+        with mock.patch.object(self.cmd, "read_inbox", **kw), redirect_stdout(out):
+            code = self.cmd.main([])
+        return code, out.getvalue(), os.path.exists(os.path.expanduser(self.cmd.STAMP))
+
+    def test_failure_says_could_not_check_and_leaves_no_stamp(self):
+        code, out, stamped = self.run_with(side_effect=RuntimeError("down"))
+        self.assertEqual((code, stamped), (1, False))
+        self.assertIn("COULD NOT CHECK", out)
+
+    def test_success_names_people_and_unread_channels_and_stamps(self):
+        data = {"wrote": [{"channel": "whatsapp_business", "people": 2}],
+                "waiting": [{"channel": "whatsapp_business", "tier": 1, "since": "2026-11-25", "who": "Acme", "said": "how much?"},
+                            {"channel": "email", "tier": 4, "since": "2026-11-25", "who": "Bee", "said": "no thanks"}],
+                "blind": [{"channel": "instagram", "state": "not_logged_in", "last_ok": None}]}
+        code, out, stamped = self.run_with(return_value=data)
+        self.assertEqual((code, stamped), (0, True))
+        self.assertIn("asked the price | Acme", out)
+        self.assertNotIn("Bee", out)
+        self.assertIn("instagram (last read never)", out)
+
+    def test_stamp_path_is_the_one_the_check_reads(self):
+        self.assertEqual(self.cmd.STAMP, lib.REPLIES_STAMP)
 
 
 class EngineTest(TempHome):

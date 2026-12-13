@@ -98,3 +98,12 @@ vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY -- uv run --env-
 - "send N" runs `uv run python -m unleashed_leadgen.outreach_check.queue send N --confirm "send N"` (preview with `queue list`). It sends the first N rows of the approved queue (Draft Room approve = status live, checker pass on the current body hash), in queue order, and nothing else.
 - Before each send the checker runs again on the exact body; a body that changed since approval goes back to him.
 - Report what went: count, channel, and any that were held and why.
+
+## Before you say who replied
+
+On 25 November Elliot asked whether anyone had replied and was told no. Four leads were waiting on WhatsApp, in a table the chat never read, and he found out 18 days on.
+
+1. Whenever he asks about replies, or you report on a send, run `~/.claude/bin/replies` before you answer. It reads the unified inbox: every channel, names, what each person wants.
+2. Never say "no replies" from one table or one channel. If the command fails or isn't there (cloud), say you could not check.
+3. Say which channels it lists as not confirmed, because a reply there may not show.
+4. After any batch, check the same evening and the next morning, and give him names and numbers to ring, never just a count.
