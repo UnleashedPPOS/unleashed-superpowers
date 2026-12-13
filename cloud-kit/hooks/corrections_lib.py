@@ -222,7 +222,85 @@ def fn_narration(entry, text, ctx):
     return f"{len(words)} words" if words else None
 
 
+# ---------------------------------------------------------------- "no replies" said without looking
+# 2026-11-25: a chat said "no replies yet" while four WhatsApp leads were waiting in another table.
+# `replies` (cloud-kit/bin) reads every channel and leaves a stamp; without a fresh one the claim is unproven.
+REPLIES_CMD = os.path.join("~", ".claude", "bin", "replies")
+REPLIES_STAMP = os.path.join("~", ".claude", "state", "replies-checked.json")
+REPLIES_FRESH = 30 * 60
+_REPLY = r"(?:repl(?:y|ies)|responses?)"
+_REPLIED = r"(?:replied|responded|written back|wrote back|messaged back|got back|gotten back|come back to)"
+_FILL = r"(?:(?!(?:with|for|in|to|the|of|on|about|matter|sent|send|write|longer|doubt|idea|need|problem|worries)\b)[\w-]+\s+)"
+_NOT_A_COUNT = (r"(?!\s+(?:(?:were|was|are|is|have been|has been|had been|will be|can be|should be|get|gets)\s+)?"
+                r"(?:needed|required|sent|necessary|to send|went|goes?|gone|going|allowed|queued)\b)")
+NO_REPLIES = re.compile(
+    r"(?<!send )(?<!sent )(?<!sends )(?<!sending )(?<!write )(?<!wrote )\b(?:"
+    r"(?:no|zero|(?<![\d.,])0)\s+" + _FILL + r"{0,3}replies\b" + _NOT_A_COUNT +
+    r"|(?:no|zero)\s+(?:" + _REPLY + r"|answer)\s+(?:yet|so far|back|from)\b"
+    r"|(?:(?:have|has|had|did|do|does)(?:n't| not)|never)\s+(?:there\s+|been\s+|had\s+|got\s+|gotten\s+|received\s+|seen\s+|get\s+){0,2}"
+    r"(?:any|an?|a single|one)\s+" + _FILL + r"{0,2}" + _REPLY + r"\b" + _NOT_A_COUNT +
+    r"|there\s+(?:are|were|is|was)(?:n't| not)\s+(?:any|a single|an?)\s+" + _FILL + r"{0,2}" + _REPLY + r"\b" + _NOT_A_COUNT +
+    r"|(?:nobody|no[ -]one|none(?:\s+of(?:\s+[\w'-]+){1,8}?)?|not\s+(?:one|a single)(?:\s+\w+){0,2}?)(?:\s+else)?"
+    r"(?:\s+(?:has|have|had)|'s)?\s+(?:ever\s+|actually\s+|yet\s+)?" + _REPLIED + r"\b"
+    r"|no\s+" + _FILL + r"{1,3}?" + _REPLIED + r"\b"
+    r"|(?<![\d.,])(?:0|zero|none)\s*(?:(?:of|out of|/)\s*(?:the\s+)?\d+\s+(?:\w+\s+){0,3}?)?(?:have\s+|has\s+)?replied\b"
+    r"|repl(?:ies|ied)(?:\s+(?:so far|yet|today|received|in))?\s*[:=]\s*(?:none|zero|nil|0(?![\d.,-]*\d))\b"
+    r"|(?:(?:have|has|had|did)(?:n't| not)|never)\s+(?:yet\s+)?(?:heard?\s+(?:anything\s+)?back|had\s+anything\s+back)\b"
+    r"|(?:nothing|no\s+(?:messages?|word))\s+(?:(?:has\s+|have\s+)?(?:come|came)\s+)?back\b(?=\s+(?:yet|so far|from)\b|\s*[.,;!]|\s*$)"
+    r")", re.I)
+# Not about leads, or a sentence about the mistake itself ("a chat told you no replies, which was wrong").
+NOT_LEADS = re.compile(
+    r"\b(?:servers?|endpoint|database|db|api|webhook|fixtures?|parser|unit tests?|tokens?|stripe|apple|drafted|simulator|github|issue|pull request|PRs?|reviewers?|sub-?agents?|side sessions?|curl|ping"
+    r"|told|said|says|saying|claim\w*|wrong(?:ly)?|never say)\b", re.I)
+CHANNELS = {"whatsapp_business": r"whatsapps?|wa\b", "whatsapp": r"personal whatsapp", "instagram": r"instagram|insta\b|ig\b",
+            "threads": r"threads", "messenger": r"messenger|facebook messages?", "messenger_page": r"page messages?|page inbox",
+            "facebook_comment": r"facebook comments?", "tiktok": r"tiktok", "linkedin": r"linkedin", "email": r"e-?mails?|cold email",
+            "gmail": r"gmail", "x": r"twitter"}
+CAVEAT = re.compile(
+    r"\b(?:(?:can't|cannot|can not|couldn't|could not|not|isn't|aren't|wasn't|weren't)\s+(?:be\s+|being\s+|been\s+)?"
+    r"(?:confirm(?:ed)?|check(?:ed)?|read|see)|unconfirmed|not (?:logged|signed) in|logged out|may not show)\b", re.I)
+_CELL = re.compile(r"</t[dh]>\s*<t[dh][^>]*>", re.I)
+_TAG = re.compile(r"</?[a-z][^<>]{0,400}>", re.I)
+_QUOTED = re.compile("\"[^\"\\n]{1,160}\"|\u201c[^\u201d\\n]{1,160}\u201d")
+
+
+def replies_stamp():
+    """Channels the last `replies` run could not confirm, or None when there was no run in the last 30 minutes."""
+    try:
+        with open(os.path.expanduser(REPLIES_STAMP)) as f:
+            stamp = json.load(f)
+        if 0 <= time.time() - stamp["ts"] < REPLIES_FRESH:
+            return list(stamp["unconfirmed"])
+    except Exception:
+        pass
+    return None
+
+
+def fn_no_replies_claim(entry, text, ctx):
+    """Fires unless the inbox was just read AND the claim owns up to the channels that could not be."""
+    plain = re.sub(r"[*_]{1,3}", "", _TAG.sub(" ", _CELL.sub(": ", prose(text)))).replace("\u2019", "'")
+    plain = _QUOTED.sub(" ", plain)
+    claims = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", plain):
+        m = NO_REPLIES.search(sentence)
+        if m and not NOT_LEADS.search(sentence):
+            claims.append((sentence, m.group(0).strip()[:80]))
+    if not claims:
+        return None
+    unconfirmed = replies_stamp()
+    if unconfirmed is None:
+        return claims[0][1]
+    if not unconfirmed or CAVEAT.search(plain):
+        return None
+    for sentence, found in claims:
+        named = {c for c, words in CHANNELS.items() if re.search(r"\b(?:" + words + r")", sentence, re.I)}
+        if not named or named & set(unconfirmed):
+            return f"{found}; not confirmed as read: {', '.join(unconfirmed)}"
+    return None
+
+
 FUNCTIONS = {
+    "no_replies_claim": fn_no_replies_claim,
     "secret": fn_secret,
     "openrouter_outside_os": fn_openrouter_outside_os,
     "unverified_url": fn_unverified_url,
@@ -318,7 +396,10 @@ def describe(hits):
     """One line per hit. fn:secret details are credential kinds only, never the value; URL query strings are masked."""
     def mask(detail):
         return _QUERY.sub(lambda m: m.group(1) + "?…", str(detail))
-    return "\n".join(f"- {entry['id']}: {entry['message']} (found: {mask(detail)})" for entry, detail in hits)
+    out = "\n".join(f"- {entry['id']}: {entry['message']} (found: {mask(detail)})" for entry, detail in hits)
+    if REPLIES_CMD in out and not os.path.exists(os.path.expanduser(REPLIES_CMD)):  # no link here: use this copy
+        out = out.replace(REPLIES_CMD, os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "bin", "replies"))
+    return out
 
 
 # ---------------------------------------------------------------- test helpers

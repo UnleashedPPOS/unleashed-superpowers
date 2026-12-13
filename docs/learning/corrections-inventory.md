@@ -9,7 +9,7 @@ Every founder correction from the always-loaded rules and the High-Level output 
 - **eval**: behaviour a regex can't judge; a `claude plugin eval` case under `evals/`.
 - **prose**: judgement; stays as a rule line. The *Home* column is the one place it lives.
 
-Totals: 108 corrections; 37 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
+Totals: 110 corrections; 39 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
 
 | ID | Rule | Class | Enforced by | Home | Source |
 |---|---|---|---|---|---|
@@ -49,7 +49,9 @@ Totals: 108 corrections; 37 checks, 10 evals, 61 prose. Always-loaded word count
 | `status-in-chat` | Once a status page exists, status goes only on the page, not in chat. | check | `status-in-chat` (reply → block) | `output-styles/high-level.md` | output-styles/high-level.md (2026-10-10) + brief |
 | `status-page-heartbeat` | Long work republishes the status page about every 30 min. | check | cloud-kit/hooks/status-page-heartbeat.py | `output-styles/high-level.md` | output-styles/high-level.md |
 | `prompt-change-needs-eval` | A commit or PR that changes an LLM prompt or model in a product repo runs that repo's eval first; the PR body carries the score. | check | cloud-kit/hooks/eval-gate.py | `skills/llm-provider-chain/SKILL.md` | council audit 2026-11-16 section 5 (outcome hooks) |
+| `no-replies-claim-unchecked` | Never say nobody replied without checking every channel with `replies` first. | check | `no-replies-claim-unchecked` (reply, write → block) | `skills/outreach-voice/SKILL.md` | founder 2026-12-13 (told "no replies" on 2026-11-25 while WhatsApp leads were waiting) |
 | `outreach-rejected-phrases` | Outreach drafts never use the phrases Elliot has rejected. | check | `outreach-rejected-phrases` (write → block) | `skills/outreach-voice/SKILL.md` | memory feedback-outreach-voice-ledger (founder 2026-11-08 to 12-10) |
+| `reply-question-check-inbox` | When Elliot asks who replied, run `replies` before answering. | check | `reply-question-check-inbox` (prompt → context) | `skills/outreach-voice/SKILL.md` | founder 2026-12-13 (told "no replies" on 2026-11-25 while WhatsApp leads were waiting) |
 | `flaky-not-diagnosis` | 'Flaky' is not a diagnosis: reproduce, fix the cause, prove it. | eval | `evals/red-team-flaky` | `cloud-kit/rules/working-style.md` | rules/working-style.md |
 | `no-reply-on-no-change` | Background notifications with no change get no reply. | eval | `evals/high-level-status-on-page` | `cloud-kit/rules/working-style.md` | rules/working-style.md |
 | `prompt-is-floor` | The prompt is a floor: build the missing states, flows, copy, docs and tests. | eval | `evals/dod-verdict-first` | `cloud-kit/rules/working-style.md` | rules/working-style.md |

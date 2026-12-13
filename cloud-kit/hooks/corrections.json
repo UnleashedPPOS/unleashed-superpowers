@@ -1346,7 +1346,166 @@
    "home": "skills/definition-of-done/SKILL.md",
    "anchor": "Founder eyes: does it make sense"
   },
-  {"id": "outreach-rejected-phrases", "rule": "Outreach drafts never use the phrases Elliot has rejected.", "source": "memory feedback-outreach-voice-ledger (founder 2026-11-08 to 12-10)", "class": "check", "home": "skills/outreach-voice/SKILL.md", "anchor": "Never hand him a draft that has not passed", "surface": "write", "action": "block", "check": "regex", "flags": "i", "pattern": "\\breply\\s+[\\\"'“]?yes\\b|\\bsend you a look-?around\\b|\\bsubmitted (?:it )?to the app store\\b|\\bbuil[dt] (?:it |this )?with ai\\b|\\bex-electrician who left site work\\b|\\bsome context on who'?s asking\\b", "paths": "(?:^|/)(?:drafts?|outreach|dm[-_]?scripts?)(?:/|[^/]*\\.(?:md|txt)$)", "skip_paths": "(?:^|/)(?:tests?|evals?|fixtures|owner_context|skills|docs/learning|cloud-kit|\\.claude)/|\\.(?:py|ts|js|json|ya?ml)$", "message": "Elliot rejected this phrase. Rewrite it, then run the outreach checker (skill outreach-voice).", "bad": [{"path": "/r/outreach/coach.md", "text": "Reply \"yes\" and I'll send your claim link."}, {"path": "/r/drafts/email.txt", "text": "I've just submitted to the App Store."}, {"path": "/r/leadgen/dm-scripts.md", "text": "Can I send you a look-around? No sign-up."}], "good": [{"path": "/r/outreach/coach.md", "text": "Would you be up for a quick chat?"}, {"path": "/r/src/outreach/copy.py", "text": "BANNED = ['reply yes']"}, {"path": "/r/docs/notes.md", "text": "He said never write reply yes."}]},
-  {"id": "outreach-checked-before-shown", "rule": "Every outreach draft passes the checker before Elliot sees it.", "source": "founder 2026-12-11 (trusted drafts)", "class": "eval", "home": "skills/outreach-voice/SKILL.md", "anchor": "Every draft goes through the checker before it is saved, shown, queued or sent", "eval": "evals/outreach-voice-checked"}
+  {
+   "id": "outreach-rejected-phrases",
+   "rule": "Outreach drafts never use the phrases Elliot has rejected.",
+   "source": "memory feedback-outreach-voice-ledger (founder 2026-11-08 to 12-10)",
+   "class": "check",
+   "home": "skills/outreach-voice/SKILL.md",
+   "anchor": "Never hand him a draft that has not passed",
+   "surface": "write",
+   "action": "block",
+   "check": "regex",
+   "flags": "i",
+   "pattern": "\\breply\\s+[\\\"'“]?yes\\b|\\bsend you a look-?around\\b|\\bsubmitted (?:it )?to the app store\\b|\\bbuil[dt] (?:it |this )?with ai\\b|\\bex-electrician who left site work\\b|\\bsome context on who'?s asking\\b",
+   "paths": "(?:^|/)(?:drafts?|outreach|dm[-_]?scripts?)(?:/|[^/]*\\.(?:md|txt)$)",
+   "skip_paths": "(?:^|/)(?:tests?|evals?|fixtures|owner_context|skills|docs/learning|cloud-kit|\\.claude)/|\\.(?:py|ts|js|json|ya?ml)$",
+   "message": "Elliot rejected this phrase. Rewrite it, then run the outreach checker (skill outreach-voice).",
+   "bad": [
+    {
+     "path": "/r/outreach/coach.md",
+     "text": "Reply \"yes\" and I'll send your claim link."
+    },
+    {
+     "path": "/r/drafts/email.txt",
+     "text": "I've just submitted to the App Store."
+    },
+    {
+     "path": "/r/leadgen/dm-scripts.md",
+     "text": "Can I send you a look-around? No sign-up."
+    }
+   ],
+   "good": [
+    {
+     "path": "/r/outreach/coach.md",
+     "text": "Would you be up for a quick chat?"
+    },
+    {
+     "path": "/r/src/outreach/copy.py",
+     "text": "BANNED = ['reply yes']"
+    },
+    {
+     "path": "/r/docs/notes.md",
+     "text": "He said never write reply yes."
+    }
+   ]
+  },
+  {
+   "id": "outreach-checked-before-shown",
+   "rule": "Every outreach draft passes the checker before Elliot sees it.",
+   "source": "founder 2026-12-11 (trusted drafts)",
+   "class": "eval",
+   "home": "skills/outreach-voice/SKILL.md",
+   "anchor": "Every draft goes through the checker before it is saved, shown, queued or sent",
+   "eval": "evals/outreach-voice-checked"
+  },
+  {
+   "id": "no-replies-claim-unchecked",
+   "rule": "Never say nobody replied without checking every channel with `replies` first.",
+   "source": "founder 2026-12-13 (told \"no replies\" on 2026-11-25 while WhatsApp leads were waiting)",
+   "class": "check",
+   "home": "skills/outreach-voice/SKILL.md",
+   "anchor": "Never say \"no replies\" from one table or one channel",
+   "surface": [
+    "reply",
+    "write"
+   ],
+   "action": "block",
+   "check": "fn:no_replies_claim",
+   "paths": "(?i)status[^/]*\\.html$|/handoffs?/[^/]*\\.md$",
+   "message": "Said nobody replied without proof. Run `~/.claude/bin/replies` first (it reads every channel), then name the channels it lists as not confirmed next to the claim. If it can't run here, say you could not check. If Elliot has already read it, check now and correct it.",
+   "bad": [
+    "100 WhatsApps are out today (35 read, 17 failed, no replies yet).",
+    "No sales replies yet. Further WhatsApps are paused.",
+    "Nobody has replied to the batch.",
+    "None of the coaches have replied.",
+    {
+     "path": "/r/overnight-status.html",
+     "text": "<li>360 emails sent, zero replies so far</li>"
+    },
+    "There haven't been any replies so far.",
+    "You haven't had a reply yet.",
+    "No new replies since this morning.",
+    "No leads have replied.",
+    "None of the 40 people we messaged have replied.",
+    "0 of 100 replied.",
+    "Replies: 0",
+    "Nothing back yet.",
+    "No messages back yet.",
+    "**No** replies yet.",
+    {
+     "path": "/r/day-status.html",
+     "text": "<tr><td>Replies</td><td>0</td></tr>"
+    },
+    "We haven't heard back from any of the plumbers.",
+    "Replies so far: none."
+   ],
+   "good": [
+    "Nine people replied on WhatsApp.",
+    "I sent no replies to anyone.",
+    "No replies needed.",
+    "Mehai is marked no reply needed.",
+    {
+     "path": "/r/src/Inbox.tsx",
+     "text": "<p>No replies yet</p>"
+    },
+    {
+     "path": "/r/overnight-status.html",
+     "text": "<li>9 replied, 4 worth ringing</li>"
+    },
+    "No response from the server, so I restarted it.",
+    "Nobody replied to the GitHub issue.",
+    "No replies will be sent without your OK.",
+    "No replies have been sent.",
+    "I haven't sent any replies.",
+    "A chat told you there were no replies on 25 November, which was wrong.",
+    "The check blocks \"no replies yet\" until the inbox was read.",
+    "100 replied.",
+    "No problem with replies now.",
+    "There were no replies in the test fixture, so the parser returned empty.",
+    "No replies from the API when the token expired.",
+    "I have no replies drafted yet.",
+    "No reply from Stripe support about the refund.",
+    "No answer back from the DB.",
+    "We have heard back from two plumbers."
+   ]
+  },
+  {
+   "id": "reply-question-check-inbox",
+   "rule": "When Elliot asks who replied, run `replies` before answering.",
+   "source": "founder 2026-12-13 (told \"no replies\" on 2026-11-25 while WhatsApp leads were waiting)",
+   "class": "check",
+   "home": "skills/outreach-voice/SKILL.md",
+   "anchor": "run `~/.claude/bin/replies` before you answer",
+   "surface": "prompt",
+   "action": "context",
+   "check": "regex",
+   "pattern": "\\b(?:any(?: \\w+){0,3} (?:replies|reply|responses?|messages back)\\b|(?:who|who's|anyone|anybody|any of (?:them|the \\w+)|nobody|no one)(?: has| have|'s)?(?: \\w+)? (?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|(?:did|has|have) (?:\\w+ ){1,4}?(?:repl(?:ied|y)|respond(?:ed)?|g[eo]t(?:ten)? back|messag(?:ed|e) back|wr(?:ote|itten|ite) back|answered)\\b|who(?:'s| has)? (?:messaged|emailed|texted|contacted|written to) (?:me|us)\\b|how many(?: \\w+){0,3} (?:replies|replied|responded|responses)\\b|replies or messages|(?:have|did|are|were) (?:we|i|there|you)(?: \\w+){0,3} replies\\b|(?:where|how)(?: \\w+){0,4} (?:see|check|read|find|get)(?: \\w+){0,3} replies\\b|(?:check|see) (?:my|our|the|for) replies\\b(?! for))",
+   "message": "Elliot is asking about replies. Run `~/.claude/bin/replies` before you answer: it reads every channel. Name the people, say what they want, and say which channels can't be confirmed.",
+   "bad": [
+    "Also, have there been any replies of any sort?",
+    "who has replied so far",
+    "did anyone reply to the whatsapps",
+    "how many people replied",
+    "Where can I see my replies or messages on WhatsApp Business?",
+    "did anyone get back to us",
+    "any response from the coaches",
+    "have any of them replied",
+    "did Mehai reply",
+    "who messaged me",
+    "have people replied",
+    "have we had replies"
+   ],
+   "good": [
+    "reply to her for me",
+    "send the replies",
+    "merge it and carry on",
+    "replied to her so dont worry",
+    "someone replied on the PR, fix it",
+    "read my replies before you write",
+    "the AI should check replies for tone",
+    "did you build it"
+   ]
+  }
  ]
 }
