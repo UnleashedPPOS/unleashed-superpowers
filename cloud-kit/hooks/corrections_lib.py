@@ -179,13 +179,13 @@ def fn_status_in_chat(entry, text, ctx):
 
 
 # ---------------------------------------------------------------- reply too long
-FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
+STOP_REPORT = re.compile(r"^[^\w\n]*(?:STOP|NOT SHIPPABLE)\b|\bRemaining\b[\s:*]*NOT SHIPPABLE\b", re.M)
 MAX_REPLY_WORDS = 90
 
 
 def fn_long_reply(entry, text, ctx):
     """Words in the closing reply, not counting code blocks (paste-in starters) or a STOP report."""
-    if re.match(r"[#*\s]*(?:STOP|NOT SHIPPABLE)\b", text or ""):
+    if STOP_REPORT.search(text or ""):
         return None
     n = len(URL.sub(" ", FENCE.sub(" ", text or "")).split())
     return f"{n} words" if n > MAX_REPLY_WORDS else None

@@ -51,7 +51,7 @@ WRAP_UP = "mcp__ccd_turn__wrap_up"
 ARTIFACT_URL = re.compile(r"https://claude\.ai/(?:code/)?artifact/[\w-]+")
 NOT_A_PROMPT = ("<local-command", "[Request interrupted", "<task-notification", "<side-sessions-event",
                 "<ci-monitor-event", "<cross-session-message")
-FRESH = {"off": 0, "turn": 0, "pub": 0, "nudge": 0, "url": "", "brief": "", "work": False, "wts": 0, "fired": 0, "pending": "", "cand": ""}
+FRESH = {"off": 0, "turn": 0, "pub": 0, "nudge": 0, "url": "", "brief": "", "work": False, "wts": 0, "fired": 0, "pending": "", "cand": {}}
 
 
 def ts(e):
@@ -79,16 +79,17 @@ def names_status(inp):
     return any(STATUS.search(str(n)) for n in [inp.get("title") or "", inp.get("artifact_title") or "", *names])
 
 
-def scan_mcp_result(st, e, body):
+def scan_mcp_result(st, call, block):
     """The result of a claude-artifacts publish: is it the status page? A failed call is not a publish."""
+    named, called = call
+    body = text_of([block])
     title, link = RESULT_TITLE.search(body), ARTIFACT_URL.search(body)
-    named = st["cand"].startswith("status:")
-    st["cand"] = ""
-    if not link:
+    if not link or block.get("is_error"):
         return
     known = link.group(0).rsplit("/", 1)[-1] in {u.rsplit("/", 1)[-1] for u in (st["url"], st["brief"]) if u}
     if named or known or (title and STATUS.search(title.group(1))):
-        st["pub"], st["work"], st["url"] = ts(e) or time.time(), False, link.group(0)
+        st["pub"], st["url"] = called, link.group(0)
+        st["work"] = st["work"] and st["wts"] > called  # an edit made while it was publishing still counts
 
 
 def scan(st, e):
@@ -104,11 +105,11 @@ def scan(st, e):
             m = PUBLISHED.search(body)
             if m and st["pending"] in ids:
                 st["url"], st["pending"] = m.group(1), ""
-            if st["cand"]:
-                for c in content:
-                    if isinstance(c, dict) and c.get("tool_use_id") == st["cand"].partition(":")[2]:
-                        scan_mcp_result(st, e, text_of([c]))
-                        break
+            for c in content:
+                if isinstance(c, dict) and c.get("tool_use_id") in st["cand"]:
+                    call = st["cand"][c["tool_use_id"]]
+                    st["cand"] = {k: v for k, v in st["cand"].items() if k != c["tool_use_id"]}
+                    scan_mcp_result(st, call, c)
             return
         if e.get("isMeta") or e.get("isCompactSummary") or body.lstrip().startswith(NOT_A_PROMPT):
             return
@@ -133,7 +134,7 @@ def scan(st, e):
                 else:
                     st["pending"] = c.get("id") or ""
             elif MCP_PUBLISH.match(name or ""):
-                st["cand"] = ("status:" if names_status(inp) else "other:") + (c.get("id") or "")
+                st["cand"] = {**st["cand"], c.get("id") or "": [names_status(inp), ts(e) or time.time()]}
             elif name in EDIT_TOOLS:
                 p = os.path.realpath(inp.get("file_path") or inp.get("notebook_path") or "/tmp/x")
                 if not p.startswith(SKIP_PREFIXES):
@@ -155,7 +156,10 @@ def valid(saved):
         return False
     for k, v in FRESH.items():
         x = saved.get(k, v)
-        if isinstance(v, bool) or isinstance(v, str):
+        if isinstance(v, dict):
+            if not isinstance(x, dict) or not all(isinstance(c, list) and len(c) == 2 for c in x.values()):
+                return False
+        elif isinstance(v, bool) or isinstance(v, str):
             if type(x) is not type(v):
                 return False
         elif isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x < 0:

@@ -138,6 +138,19 @@ class HeartbeatTest(unittest.TestCase):
                 self.add(tool(t + 130, "Edit", file_path=self.repo_file))
                 self.assertIn(URL, reason(self.run_hook(t + 45 * 60, event="PreToolUse")))
 
+    def test_status_page_and_report_published_together(self):
+        name = "mcp__claude-artifacts__publish_files"
+        ok = lambda title, url: json.dumps({"title": title, "url": url})
+        self.add(prompt(T0), tool(T0 + 60, "Edit", file_path=self.repo_file), tool(T0 + 70, name, tid="a"),
+                 tool(T0 + 70, name, tid="b"), result(T0 + 72, ok("My status", URL), "a"),
+                 result(T0 + 73, ok("Report", PARENT), "b"))
+        self.assertIsNone(self.run_hook(T0 + 45 * 60, event="PreToolUse"))
+
+    def test_edit_made_while_publishing_still_counts(self):
+        call, res = mcp_published(T0 + 70)
+        self.add(prompt(T0), call, tool(T0 + 71, "Edit", file_path=self.repo_file), res)
+        self.assertIn(URL, reason(self.run_hook(T0 + 300, event="PreToolUse")))
+
     def test_claude_artifacts_edit_of_briefed_page_counts(self):
         self.add(prompt(T0, f"status page: {PARENT}"), tool(T0 + 60, "Edit", file_path=self.repo_file),
                  mcp_published(T0 + 120, "edit_version", title="Open items", url=PARENT, slug="u"))

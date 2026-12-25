@@ -1,5 +1,5 @@
 {
-  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the archive-ready gate on wrap_up.",
+  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the archive-ready, ship-check and status-page gates on wrap_up.",
   "hooks": {
     "SessionStart": [
       {
