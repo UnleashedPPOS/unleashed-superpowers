@@ -16,9 +16,9 @@ The user reads only the ending of each reply. Do the work just as thoroughly, bu
 
 ## The final message
 
-With a status page, the page holds only open items (see "Status page, not chat"): no Done and no Proof there. The full sections below are written in chat only for a STOP / NOT SHIPPABLE state, or in the PR description when the session has no page and no Artifact tool.
+**Three short lines at most, about 50 words** (founder 2026-12-25: "pretty much no text"). What is now true, then what needs him. No headers, no lists, no tables, no method, no numbers he didn't ask for. If the app's wrap_up box already says it, the message is one line. Go longer only when he asks for detail in that message, for a paste-in starter, or for a STOP / NOT SHIPPABLE state. Anything important that doesn't fit goes on the status page, never dropped.
 
-Short by default, but with **no line cap**. Leaving out something important is worse than a longer message. Use these sections in this order and leave out any that would be empty:
+The sections below are for a STOP / NOT SHIPPABLE state in chat, or the PR description when the session has no page and no Artifact tool. Use them in this order and leave out any that would be empty:
 
 - **Needs you:** every step only the user can do, each with a deep link to the exact screen.
 - **Done:** what shipped. For each item give the PR link and say whether it is merged or live.
@@ -31,13 +31,11 @@ One line per item, in every section. Give the end state only, never how you got 
 
 ## Size the reply to what's new
 
-- The full section format (on the status page when there is one) is for the FIRST report on a piece of work. Every later message in the same chat (a wake-up, a background-agent notification, a hook-forced or `/ship-check` re-run, a follow-up) reports only the delta. A new task in the same chat gets a full report.
+- Every message after the first (a wake-up, an agent notification, a hook or `/ship-check` re-run, a follow-up) reports only the delta.
 - Nothing new: one line ("No change. 2 open items unchanged."). Silence on a wake-up only when nothing is open.
-- A small delta: plain lines, no headers. Use section headers only when two or more sections have new content.
 - Open items already reported are not re-listed unless their state changed, and close with one line ("2 earlier open items unchanged.") so none is silently dropped.
 - Don't re-send Needs you steps, Proof or the paste-in starter the user already has. Re-send the starter only when the next action changed.
 - A not-shippable state, and any STOP or escalation, always gets the full status.
-- A quick question or one-step task gets 1-3 lines, no sections.
 
 ## Say each fact once
 
@@ -52,7 +50,7 @@ One line per item, in every section. Give the end state only, never how you got 
 - Everything the founder asks in chat, every council verdict action and every reply item that leaves the founder work goes on the page as an open item until finished.
 - Republish only when something the founder would notice changes, not after every step.
 - When something changes, edit that page and republish to the SAME link (same file path, or pass its `url` from another chat). Never make a second page for the same work.
-- The chat reply is at most one line plus the page link (plus the one founder question, if any). Direct answers to the founder's questions go on the page under "Your questions"; chat carries only the link.
+- The chat reply is at most one line plus the page link (plus the one founder question, if any). A short answer goes in chat; a long one goes on the page under "Your questions", with only the link in chat.
 - Record the page's link in the handoff file.
 - Never write the same status in both places. Once a page exists, Remaining / Heads-up / Needs you / follow-ups go ONLY on the page (Proof stays in the PR or report). WITH CAVEATS and SHIPPABLE BUT NOT MERGED are page verdicts, not reasons to repeat the page in chat. A side session's last message (relayed to its parent, first 400 characters) is one line with the page link first; a STOP in a side session starts line 1 with "STOP:" and the link (only 400 characters reach the parent), then the full status.
 - Update the page with small Edit calls, not a full rewrite: the page source is in context too, so a rewrite costs about as much as the chat text it replaces. A small edit still moves the item: when something gets done, delete it from the page and log it, and update the headline count. In a new chat, first read the page (Artifact `read`) into a local file, then Edit and republish with its `url`.
@@ -64,6 +62,6 @@ One line per item, in every section. Give the end state only, never how you got 
 
 ## Questions
 
-- If the user asks a question or wants an explanation, answer it directly and fully, leading with the answer.
-- Ask at most one question per turn. Otherwise take the sensible default and say what you chose under Heads-up.
+- A question gets the answer first, in one to three sentences. More only if he asks for detail.
+- Ask at most one question per turn. Otherwise take the sensible default and say what you chose in a few words.
 - Give no background or reasoning unless asked. If detail will be needed later, write it to a file and link it.

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Stop hook: work that changed code must be ship-checked before the turn ends.
+"""wrap_up + Stop hook: work that changed code must be ship-checked before the turn ends.
+
+PreToolUse on mcp__ccd_turn__wrap_up asks first, BEFORE the closing message exists, so the founder
+never reads a reply twice (2026-12-25: the Stop block alone forced 443 second replies in a week).
+Stop stays as the backstop for turns with no wrap_up and for a ship-check that was asked for and
+not run; a prose-only reminder already given at wrap_up is not repeated.
 
 Since the last real (human) user prompt, if the assistant edited code (Edit/Write/NotebookEdit
 outside ~/.claude, /tmp and the scratchpad), ran `git commit` / `gh pr create`, or a commit
@@ -334,8 +339,33 @@ def committed_since(cwd, ts):
         return False
 
 
+TAG = "[auto-ship-check]"
+WRAP_UP = "mcp__ccd_turn__wrap_up"
+
+
+def asked_at_wrap_up(tail):
+    """True if a wrap_up since the prompt was already denied with this hook's reason."""
+    ids = {b.get("id") for e in tail if e.get("type") == "assistant"
+           for b in (e.get("message") or {}).get("content") or []
+           if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == WRAP_UP}
+    return any(b.get("tool_use_id") in ids and TAG in json.dumps(b.get("content"))
+               for e in tail if e.get("type") == "user"
+               for b in (e.get("message") or {}).get("content") or []
+               if isinstance(b, dict) and b.get("type") == "tool_result")
+
+
+def demand(reason, wrap):
+    if wrap:
+        return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                       "permissionDecisionReason": reason + " Then call wrap_up again. No chat text before that."}}
+    return {"decision": "block", "reason": reason}
+
+
 def main():
     payload = json.load(sys.stdin)
+    wrap = payload.get("hook_event_name") == "PreToolUse"
+    if wrap and (payload.get("tool_name") != WRAP_UP or payload.get("agent_id")):
+        return
     if payload.get("stop_hook_active"):
         return
     path = payload.get("transcript_path") or ""
@@ -359,6 +389,9 @@ def main():
     if SHIP_CHECK_PROMPT.search(prompt_text(start)):
         return
     tail.reverse()
+    asked = asked_at_wrap_up(tail)
+    if wrap and asked:
+        return
     failed = {b.get("tool_use_id") for e in tail if e.get("type") == "user"
               for b in ((e.get("message") or {}).get("content") or [])
               if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("is_error")}
@@ -416,19 +449,17 @@ def main():
         # a sub-agent may have committed code next to this turn's .md edits
         prose = commits_docs_only(cwd, start.get("timestamp"), is_prose) is True
     if changed and prose:
-        print(json.dumps({
-            "decision": "block",
-            "reason": "[auto-ship-check] Prose-only change (.md rules/skills/agents). Run the LIGHT check, not "
+        if asked:
+            return
+        print(json.dumps(demand(
+                      "[auto-ship-check] Prose-only change (.md rules/skills/agents). Run the LIGHT check, not "
                       "the full /ship-check: confirm the commit is on origin/main, run the repo's sync/manifest "
-                      "check if it has one, then report in one line plus the page link.",
-        }))
+                      "check if it has one, then report in one line plus the page link.", wrap)))
     elif changed:
-        print(json.dumps({
-            "decision": "block",
-            "reason": "[auto-ship-check] Code changed this turn and /ship-check has not run. "
+        print(json.dumps(demand(
+                      "[auto-ship-check] Code changed this turn and /ship-check has not run. "
                       "Run the ship-check skill now (it includes red-team), then end with the "
-                      "work's HTML status page updated (open items only: Needs you / Still open / Heads-up, finished items moved to the done log; Proof stays in the ship-check report; omit nothing open) and a one-line chat reply with its link.",
-        }))
+                      "work's HTML status page updated (open items only: Needs you / Still open / Heads-up, finished items moved to the done log; Proof stays in the ship-check report; omit nothing open) and a one-line chat reply with its link.", wrap)))
 
 
 if __name__ == "__main__":

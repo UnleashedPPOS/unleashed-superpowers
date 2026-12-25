@@ -178,6 +178,19 @@ def fn_status_in_chat(entry, text, ctx):
     return ", ".join(sorted(sections)) if len(sections) >= 2 else None
 
 
+# ---------------------------------------------------------------- reply too long
+STOP_REPORT = re.compile(r"^[^\w\n]*(?:STOP|NOT SHIPPABLE)\b|\bRemaining\b[\s:*]*NOT SHIPPABLE\b", re.M)
+MAX_REPLY_WORDS = 90
+
+
+def fn_long_reply(entry, text, ctx):
+    """Words in the closing reply, not counting code blocks (paste-in starters) or a STOP report."""
+    if STOP_REPORT.search(text or ""):
+        return None
+    n = len(URL.sub(" ", FENCE.sub(" ", text or "")).split())
+    return f"{n} words" if n > MAX_REPLY_WORDS else None
+
+
 # ---------------------------------------------------------------- more than one question
 def fn_multi_question(entry, text, ctx):
     body = URL.sub(" ", prose(text))
@@ -306,6 +319,7 @@ FUNCTIONS = {
     "unverified_url": fn_unverified_url,
     "status_in_chat": fn_status_in_chat,
     "multi_question": fn_multi_question,
+    "long_reply": fn_long_reply,
     "commit_format": fn_commit_format,
     "narration": fn_narration,
 }

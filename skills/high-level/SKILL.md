@@ -30,9 +30,9 @@ A busy person reads only the end of what the agent says. Narration between tool 
    - **Continue in a new chat:** if a handoff file exists, a fenced paste-in starter with its absolute path and the next action.
 4. **One line per item. End state only.** Never explain how you got there, never list bugs found and fixed, never list review rounds.
 5. **Say each fact once.** A fact goes in exactly one section. Each new message reports only what changed since the last one.
-6. **Size the reply to what's new.** The full sections (on the status page when there is one) are for the first report on a piece of work. Later messages in the same chat (wake-ups, agent notifications, hook or `/ship-check` re-runs) give only the delta (a new task still gets a full report): nothing new is one line ("No change. 2 open items unchanged."), silence on a wake-up only when nothing is open; a small delta is plain lines without headers; earlier open items are not re-listed unless their state changed, just counted ("2 earlier open items unchanged."); Needs you, Proof and the starter are not re-sent unless they changed. A not-shippable state or a STOP always gets the full status. A quick question gets 1-3 lines.
-7. **No line cap.** Leaving out something important is worse than a long message.
-8. **Questions get answered directly.** Lead with the answer and give full detail when it is asked for. Ask at most one question per turn; otherwise take the sensible default and note it under Heads-up.
+6. **Size the reply to what's new.** The full sections (on the status page when there is one) are for the first report on a piece of work. Later messages in the same chat (wake-ups, agent notifications, hook or `/ship-check` re-runs) give only the delta: nothing new is one line ("No change. 2 open items unchanged."), silence on a wake-up only when nothing is open; a small delta is plain lines without headers; earlier open items are not re-listed unless their state changed, just counted ("2 earlier open items unchanged."); Needs you, Proof and the starter are not re-sent unless they changed. A not-shippable state or a STOP always gets the full status. A quick question gets 1-3 lines.
+7. **Three short lines at most, about 50 words** (founder 2026-12-25). No headers, lists or tables. Longer only when the user asks for detail in that message, for a paste-in starter, or for a STOP / NOT SHIPPABLE state. Anything important that does not fit goes on the status page, never dropped.
+8. **Questions get answered directly.** Lead with the answer in one to three sentences; give detail only when it is asked for. Ask at most one question per turn; otherwise take the sensible default and note it under Heads-up.
 
 ## Status page, not chat (2026-10-10)
 
@@ -40,7 +40,7 @@ A busy person reads only the end of what the agent says. Narration between tool 
 - No Done section. A finished item is deleted from the page and one line is appended to a `*-done-log.md` next to it (or the handoff file or memory). Proof and the change log stay off the page. Republish only on changes the founder would notice.
 - Chat asks, council verdict actions and reply items that leave the founder work go on the page as open items until finished.
 - On any change, edit that page and republish to the SAME link. Put the link in the handoff file.
-- Chat reply: at most one line plus the page link (plus the one founder question). His questions are answered on the page under Your questions. Full rules: `output-styles/high-level.md`.
+- Chat reply: at most one line plus the page link (plus the one founder question). A short answer goes in chat; a long one goes on the page under "Your questions". Full rules: `output-styles/high-level.md`.
 - Never repeat the page in chat (side-session final messages included). Edit the page in small diffs, not full rewrites, but delete finished items and log them.
 - Side-session final message: page link on line 1 (only 400 characters reach the parent); a STOP starts line 1 with "STOP:" and the link, then the full status.
 - Long work keeps the page live (founder 2026-10-15: "the status updates every so often… work spawned off from a chat gets the global update"). Republish the page about every 30 min of work, with what is in flight under Still open; the status-page-heartbeat hook nudges (name the page file *status*.html so it finds it). Work spawned from a chat feeds that chat's ONE page: put the page link in every side-session brief; the side session updates only its own lines on that page (on a conflict, merge onto the live version); when a side session or sub-agent reports back, the parent moves its items on the page. Finishing order: ship-check if code changed, then the final page update, then the one-line reply.
@@ -66,7 +66,7 @@ A busy person reads only the end of what the agent says. Narration between tool 
 | "I'll recap the earlier status so it's complete" | They already have it. Report only what changed. |
 | "Ship-check ran again, so I owe the full report again" | Same work, same chat: give the verdict and what changed, nothing else. |
 | "I woke up, so I should post a status" | Nothing changed means one line or silence. |
-| "Keeping it short means skipping that open item" | There is no line cap. Never drop an open item. |
+| "Keeping it short means skipping that open item" | Put it on the status page. Never drop an open item. |
 | "I'll mention the bug I fixed so they know I was thorough" | Fixed bugs are not news. Only unfixed ones go in Remaining. |
 
 ## Integration

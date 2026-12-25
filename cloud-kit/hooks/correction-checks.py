@@ -29,6 +29,8 @@ EDIT_TOOLS = {"Edit", "Write", "MultiEdit", "NotebookEdit"}
 AGENT_TOOLS = {"Agent", "Task"}  # only the model / subagent_type fields are checked, never the prompt
 NOT_A_PROMPT = ("<local-command", "[Request interrupted", "<task-notification", "<side-sessions-event",
                 "<ci-monitor-event")
+MCP_PUBLISH = re.compile(r"^mcp__claude-artifacts__(?:publish_files|publish_version|edit_version)$")
+RESULT_TITLE = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"')
 ARTIFACT_URL = re.compile(r"https://claude\.ai/(?:code/)?artifact/[\w-]+")
 
 
@@ -102,7 +104,7 @@ def strings(value):
 
 def session_facts(entries):
     """URLs seen in tool calls/results, whether a status page exists, and the final reply text."""
-    seen, page = set(), False
+    seen, page, publishes = set(), False, {}
     for e in entries:
         msg = e.get("message") or {}
         content = msg.get("content")
@@ -113,12 +115,22 @@ def session_facts(entries):
                     page = True  # a side session briefed with its parent's status page
                 continue
             seen.update(lib.URL.findall(body))
+            for c in content if isinstance(content, list) else []:
+                if isinstance(c, dict) and c.get("tool_use_id") in publishes and ARTIFACT_URL.search(text_of([c])):
+                    title = RESULT_TITLE.search(text_of([c]))
+                    if publishes[c["tool_use_id"]] or (title and re.search(r"status", title.group(1), re.I)):
+                        page = True
         elif e.get("type") == "assistant" and isinstance(content, list):
             for c in content:
                 if isinstance(c, dict) and c.get("type") == "tool_use":
                     inp = c.get("input") or {}
                     for value in strings(inp):
                         seen.update(lib.URL.findall(value))
+                    if MCP_PUBLISH.match(c.get("name") or "") and isinstance(inp, dict):
+                        names = [os.path.basename(str(f.get(k) or "")) for f in inp.get("files") or []
+                                 if isinstance(f, dict) for k in ("path", "as")]
+                        names += [str(inp.get("title") or ""), str(inp.get("artifact_title") or "")]
+                        publishes[c.get("id")] = any("status" in n.lower() for n in names)
                     if (c.get("name") == "Artifact" and inp.get("action", "publish") == "publish"
                             and not inp.get("asset") and "status" in os.path.basename(inp.get("file_path") or "").lower()):
                         page = True

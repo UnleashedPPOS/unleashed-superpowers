@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""PostToolUse + Stop hook: keep the founder's HTML status page live during long work.
+"""PostToolUse + wrap_up hook: keep the founder's HTML status page live during long work.
 
 Founder 2026-10-15: "long work… the status updates every so often… work spawned off from a chat
 gets the global update… when work is done it gets the update".
 
 PostToolUse: once a turn has run INTERVAL minutes without the status page being republished,
 remind the chat to republish it with progress (and again every INTERVAL minutes after that).
-Stop: if real work happened after the page was last published this turn (edits outside temp
-dirs, commits, PRs, merges, spawned agents/sessions), block the stop ONCE and ask for the final
-page update. Ship-check ordering is left to auto-ship-check.py, which fires on the same Stop.
+PreToolUse on wrap_up: if real work happened after the page was last published this turn (edits
+outside temp dirs, commits, PRs, merges, spawned agents/sessions), deny the wrap_up ONCE and ask for
+the final page update. wrap_up runs before the closing message, so nothing is said twice.
+Stop: never blocks. The reply is already on screen by then, so a block only made a second reply
+(founder 2026-12-25: 620 of these in one week).
 
 Which page: a status page this session published (an Artifact publish whose file name contains
-"status"; other artifacts such as reports don't count), else a claude.ai artifact link given in a
+"status"; other artifacts such as reports don't count; the claude-artifacts publish/edit tools count
+when their input, or the title or link in their result, says it is the status page), else a claude.ai artifact link given in a
 prompt that mentions "status" (a side session started from a chat updates its parent's page).
-Task notifications and side-session events don't start a new turn. Stop re-blocks only when new work
-happened after its last block, so it never loops. Sub-agent hook calls (payload has agent_id) are
+Task notifications and side-session events don't start a new turn. The gate fires again only when new work
+happened after it last fired, so it never loops. Sub-agent hook calls (payload has agent_id) are
 ignored: sub-agents never publish.
 Reads the transcript incrementally (offset cached in ~/.claude/state). Silent on any error.
 """
@@ -42,10 +45,13 @@ GIT_WORK = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?commit\b|\bgh\s+pr\s+(?:create|m
 PUBLISHED = re.compile(r"Published \S.* at (https://claude\.ai/(?:code/)?artifact/[\w-]+)")
 STATUS = re.compile(r"status", re.I)
 REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
+MCP_PUBLISH = re.compile(r"^mcp__claude-artifacts__(?:publish_files|publish_version|edit_version)$")
+RESULT_TITLE = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"')
+WRAP_UP = "mcp__ccd_turn__wrap_up"
 ARTIFACT_URL = re.compile(r"https://claude\.ai/(?:code/)?artifact/[\w-]+")
 NOT_A_PROMPT = ("<local-command", "[Request interrupted", "<task-notification", "<side-sessions-event",
                 "<ci-monitor-event", "<cross-session-message")
-FRESH = {"off": 0, "turn": 0, "pub": 0, "nudge": 0, "url": "", "brief": "", "work": False, "wts": 0, "fired": 0, "pending": ""}
+FRESH = {"off": 0, "turn": 0, "pub": 0, "nudge": 0, "url": "", "brief": "", "work": False, "wts": 0, "fired": 0, "pending": "", "cand": {}}
 
 
 def ts(e):
@@ -66,6 +72,26 @@ def text_of(content):
     return "\n".join(out)
 
 
+def names_status(inp):
+    """True when a claude-artifacts publish names a status page: its title or a file it sends."""
+    files = [f for f in inp.get("files") or [] if isinstance(f, dict)]
+    names = [os.path.basename(str(f.get(k) or "")) for f in files for k in ("path", "as")]
+    return any(STATUS.search(str(n)) for n in [inp.get("title") or "", inp.get("artifact_title") or "", *names])
+
+
+def scan_mcp_result(st, call, block):
+    """The result of a claude-artifacts publish: is it the status page? A failed call is not a publish."""
+    named, called = call
+    body = text_of([block])
+    title, link = RESULT_TITLE.search(body), ARTIFACT_URL.search(body)
+    if not link or block.get("is_error"):
+        return
+    known = link.group(0).rsplit("/", 1)[-1] in {u.rsplit("/", 1)[-1] for u in (st["url"], st["brief"]) if u}
+    if named or known or (title and STATUS.search(title.group(1))):
+        st["pub"], st["url"] = called, link.group(0)
+        st["work"] = st["work"] and st["wts"] > called  # an edit made while it was publishing still counts
+
+
 def scan(st, e):
     kind = e.get("type")
     msg = e.get("message") or {}
@@ -79,6 +105,11 @@ def scan(st, e):
             m = PUBLISHED.search(body)
             if m and st["pending"] in ids:
                 st["url"], st["pending"] = m.group(1), ""
+            for c in content:
+                if isinstance(c, dict) and c.get("tool_use_id") in st["cand"]:
+                    call = st["cand"][c["tool_use_id"]]
+                    st["cand"] = {k: v for k, v in st["cand"].items() if k != c["tool_use_id"]}
+                    scan_mcp_result(st, call, c)
             return
         if e.get("isMeta") or e.get("isCompactSummary") or body.lstrip().startswith(NOT_A_PROMPT):
             return
@@ -102,6 +133,8 @@ def scan(st, e):
                     st["url"] = inp["url"]
                 else:
                     st["pending"] = c.get("id") or ""
+            elif MCP_PUBLISH.match(name or ""):
+                st["cand"] = {**st["cand"], c.get("id") or "": [names_status(inp), ts(e) or time.time()]}
             elif name in EDIT_TOOLS:
                 p = os.path.realpath(inp.get("file_path") or inp.get("notebook_path") or "/tmp/x")
                 if not p.startswith(SKIP_PREFIXES):
@@ -123,7 +156,10 @@ def valid(saved):
         return False
     for k, v in FRESH.items():
         x = saved.get(k, v)
-        if isinstance(v, bool) or isinstance(v, str):
+        if isinstance(v, dict):
+            if not isinstance(x, dict) or not all(isinstance(c, list) and len(c) == 2 for c in x.values()):
+                return False
+        elif isinstance(v, bool) or isinstance(v, str):
             if type(x) is not type(v):
                 return False
         elif isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x < 0:
@@ -202,16 +238,21 @@ def decide(payload, now):
     out = None
     event = payload.get("hook_event_name") or "PostToolUse"
     if event == "Stop":
+        pass  # the reply is already on screen: a block here only makes a second one
+    elif event == "PreToolUse":
+        if payload.get("tool_name") != WRAP_UP:
+            return None
         has_page = st["url"] or st["brief"]
         long_turn = st["turn"] and now - st["turn"] >= INTERVAL
         if st["work"] and st["fired"] < st["wts"] and (has_page or long_turn):
             st["fired"] = st["wts"]
-            out = {"decision": "block", "reason": (
-                "[status-page] Work happened after the status page was last updated. Before ending: ship-check "
+            out = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                          "permissionDecisionReason": (
+                "[status-page] Work happened after the status page was last updated. Before wrap_up: ship-check "
                 "first if code changed, then update the page (delete finished items and log them in the done log, "
                 f"keep what is still running under Still open, fix the count headline). {where(st)} No Artifact tool (cloud): put it in the "
-                "PR description instead. Then a one-line reply with the link. Skip the republish only if nothing the founder "
-                "would notice changed.")}
+                "PR description instead. Then wrap_up and a one-line reply with the link. No chat text before that. Skip the "
+                "republish only if nothing the founder would notice changed.")}}
     elif st["turn"] and st["work"]:
         last = max(st["turn"], st["pub"], st["nudge"])
         if now - last >= INTERVAL:

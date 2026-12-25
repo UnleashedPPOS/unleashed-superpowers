@@ -9,7 +9,7 @@ Every founder correction from the always-loaded rules and the High-Level output 
 - **eval**: behaviour a regex can't judge; a `claude plugin eval` case under `evals/`.
 - **prose**: judgement; stays as a rule line. The *Home* column is the one place it lives.
 
-Totals: 110 corrections; 39 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
+Totals: 111 corrections; 40 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
 
 | ID | Rule | Class | Enforced by | Home | Source |
 |---|---|---|---|---|---|
@@ -44,6 +44,7 @@ Totals: 110 corrections; 39 checks, 10 evals, 61 prose. Always-loaded word count
 | `time-estimate-in-reply` | Never estimate duration. | check | `time-estimate-in-reply` (reply → block) | `cloud-kit/rules/working-style.md` | rules/working-style.md (2026-10-08) |
 | `unverified-url-in-reply` | Every link given must be live: opened this session or a known dashboard deep link. | check | `unverified-url-in-reply` (reply → block) | `cloud-kit/rules/working-style.md` | rules/user-handoffs.md §3/§6 + brief 'linking an un-live URL' |
 | `monthly-prune-routine` | The corrections registry is pruned monthly by an Opus routine with a stated sub-agent cap. | check | tests/learning/test_monthly_prune.py | `docs/learning/monthly-prune.md` | council audit 2026-11-16 section 5 (monthly prune, from #35) |
+| `long-reply` | The closing reply is three short lines at most. | check | `long-reply` (reply → block) | `output-styles/high-level.md` | founder 2026-12-25 ("pretty much no text") |
 | `multiple-questions-in-reply` | At most one question per turn. | check | `multiple-questions-in-reply` (reply → block) | `output-styles/high-level.md` | rules/working-style.md + output style |
 | `narration-while-working` | No narration while working: zero chat text between tool calls. | check | `narration-while-working` (turn → warn) | `output-styles/high-level.md` | output-styles/high-level.md (founder 2026-10-15) |
 | `status-in-chat` | Once a status page exists, status goes only on the page, not in chat. | check | `status-in-chat` (reply → block) | `output-styles/high-level.md` | output-styles/high-level.md (2026-10-10) + brief |

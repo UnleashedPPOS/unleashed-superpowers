@@ -107,7 +107,6 @@ ensure("Stop", "/.claude/hooks/auto-ship-check.py", f'"{cl}/hooks/auto-ship-chec
 ensure("PostToolUse", "/.claude/hooks/context-size-nudge.py", f'"{cl}/hooks/context-size-nudge.py"', timeout=10)
 ensure("PostToolUse", "/.claude/hooks/serial-call-nudge.py", f'"{cl}/hooks/serial-call-nudge.py"', timeout=10)
 ensure("PostToolUse", "/.claude/hooks/status-page-heartbeat.py", f'"{cl}/hooks/status-page-heartbeat.py"', timeout=10)
-ensure("Stop", "/.claude/hooks/status-page-heartbeat.py", f'"{cl}/hooks/status-page-heartbeat.py"', timeout=10)
 # Cloud chats report to Chief when CHIEF_INGEST_CLOUD_TOKEN is set (silent no-op otherwise).
 for ev in ("SessionStart", "UserPromptSubmit", "Stop", "Notification", "SessionEnd"):
     ensure(ev, "/.claude/hooks/chief-cloud-report.py", f'"{cl}/hooks/chief-cloud-report.py"', timeout=5)

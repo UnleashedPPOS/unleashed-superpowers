@@ -2,7 +2,7 @@
 
 Gives Claude Code **cloud sessions** the same rules, hooks, commands, skills, output style and
 reviewer plugins as the Mac. Cloud sessions never see `~/.claude` from the Mac, so this is how
-`/ship-check`, the auto-ship-check Stop hook and the token rules reach them.
+`/ship-check`, the auto-ship-check hook and the token rules reach them.
 
 ## Setup (once per cloud environment)
 
