@@ -30,7 +30,7 @@ A busy person reads only the end of what the agent says. Narration between tool 
    - **Continue in a new chat:** if a handoff file exists, a fenced paste-in starter with its absolute path and the next action.
 4. **One line per item. End state only.** Never explain how you got there, never list bugs found and fixed, never list review rounds.
 5. **Say each fact once.** A fact goes in exactly one section. Each new message reports only what changed since the last one.
-6. **Size the reply to what's new.** The full sections (on the status page when there is one) are for the first report on a piece of work. Later messages in the same chat (wake-ups, agent notifications, hook or `/ship-check` re-runs) give only the delta (a new task still gets a full report): nothing new is one line ("No change. 2 open items unchanged."), silence on a wake-up only when nothing is open; a small delta is plain lines without headers; earlier open items are not re-listed unless their state changed, just counted ("2 earlier open items unchanged."); Needs you, Proof and the starter are not re-sent unless they changed. A not-shippable state or a STOP always gets the full status. A quick question gets 1-3 lines.
+6. **Size the reply to what's new.** The full sections (on the status page when there is one) are for the first report on a piece of work. Later messages in the same chat (wake-ups, agent notifications, hook or `/ship-check` re-runs) give only the delta: nothing new is one line ("No change. 2 open items unchanged."), silence on a wake-up only when nothing is open; a small delta is plain lines without headers; earlier open items are not re-listed unless their state changed, just counted ("2 earlier open items unchanged."); Needs you, Proof and the starter are not re-sent unless they changed. A not-shippable state or a STOP always gets the full status. A quick question gets 1-3 lines.
 7. **Three short lines at most, about 50 words** (founder 2026-12-25). No headers, lists or tables. Longer only when the user asks for detail in that message, for a paste-in starter, or for a STOP / NOT SHIPPABLE state. Anything important that does not fit goes on the status page, never dropped.
 8. **Questions get answered directly.** Lead with the answer in one to three sentences; give detail only when it is asked for. Ask at most one question per turn; otherwise take the sensible default and note it under Heads-up.
 
@@ -66,7 +66,7 @@ A busy person reads only the end of what the agent says. Narration between tool 
 | "I'll recap the earlier status so it's complete" | They already have it. Report only what changed. |
 | "Ship-check ran again, so I owe the full report again" | Same work, same chat: give the verdict and what changed, nothing else. |
 | "I woke up, so I should post a status" | Nothing changed means one line or silence. |
-| "Keeping it short means skipping that open item" | There is no line cap. Never drop an open item. |
+| "Keeping it short means skipping that open item" | Put it on the status page. Never drop an open item. |
 | "I'll mention the bug I fixed so they know I was thorough" | Fixed bugs are not news. Only unfixed ones go in Remaining. |
 
 ## Integration
