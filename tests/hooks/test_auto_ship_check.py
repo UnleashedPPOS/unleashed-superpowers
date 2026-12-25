@@ -77,15 +77,40 @@ class HookTest(unittest.TestCase):
         sh(repo, "git", "worktree", "add", "-q", "-b", name, w)
         return w
 
-    def run_hook(self):
+    def run_hook(self, **extra):
         path = os.path.join(self.tmp, "t.jsonl")
         with open(path, "w") as f:
             f.writelines(json.dumps(e) + "\n" for e in self.entries)
         out = io.StringIO()
-        with mock.patch.object(sys, "stdin", io.StringIO(json.dumps({"transcript_path": path, "cwd": self.cwd}))), \
+        with mock.patch.object(sys, "stdin", io.StringIO(json.dumps({"transcript_path": path, "cwd": self.cwd, **extra}))), \
                 redirect_stdout(out):
             hook.main()
         return json.loads(out.getvalue()) if out.getvalue().strip() else None
+
+    # wrap_up gate: asks before the closing message exists
+    WRAP = {"hook_event_name": "PreToolUse", "tool_name": hook.WRAP_UP}
+
+    def test_wrap_up_denied_once_then_stop_is_the_backstop(self):
+        self.tool("Edit", {"file_path": os.path.join(self.app, "x.ts")})
+        out = self.run_hook(**self.WRAP)["hookSpecificOutput"]
+        self.assertEqual(out["permissionDecision"], "deny")
+        self.tool(hook.WRAP_UP, {"recap": "x"}, out["permissionDecisionReason"])
+        self.assertIsNone(self.run_hook(**self.WRAP))
+        self.assertEqual(self.run_hook()["decision"], "block")  # still not ship-checked
+        self.tool("Skill", {"skill": "ship-check"})
+        self.assertIsNone(self.run_hook())
+
+    def test_prose_reminder_given_at_wrap_up_is_not_repeated_at_stop(self):
+        self.tool("Edit", {"file_path": os.path.join(self.app, "rules", "x.md")})
+        out = self.run_hook(**self.WRAP)["hookSpecificOutput"]
+        self.assertIn("LIGHT", out["permissionDecisionReason"])
+        self.tool(hook.WRAP_UP, {"recap": "x"}, out["permissionDecisionReason"])
+        self.assertIsNone(self.run_hook())
+
+    def test_gate_ignores_other_tools_and_sub_agents(self):
+        self.tool("Edit", {"file_path": os.path.join(self.app, "x.ts")})
+        self.assertIsNone(self.run_hook(hook_event_name="PreToolUse", tool_name="Bash"))
+        self.assertIsNone(self.run_hook(**self.WRAP, agent_id="a1"))
 
     # (a) markdown / research-only changes to the knowledge repo: no block
 

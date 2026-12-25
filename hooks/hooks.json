@@ -40,6 +40,16 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/archive-ready-gate.py\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/auto-ship-check.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/status-page-heartbeat.py\"",
+            "timeout": 10
           }
         ]
       }

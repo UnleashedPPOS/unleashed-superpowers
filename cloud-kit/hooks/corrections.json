@@ -488,6 +488,25 @@
    "pattern": "\\b(?:want me to|shall I|would you like me to|should I (?:go ahead|proceed|continue|start|merge|ship|run)|let me know if you(?:'d| would) like|happy to [^.?!\\n]{0,60} if you(?: want|'d like| like)?)\\b"
   },
   {
+   "id": "long-reply",
+   "rule": "The closing reply is three short lines at most.",
+   "source": "founder 2026-12-25 (\"pretty much no text\")",
+   "class": "check",
+   "home": "output-styles/high-level.md",
+   "anchor": "Three short lines at most",
+   "surface": "reply",
+   "action": "block",
+   "check": "fn:long_reply",
+   "message": "Reply far over three short lines. Unless he asked for detail, keep the next ones to about 50 words; the rest goes on the status page.",
+   "bad": [
+    "The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. The importer is live and tested. "
+   ],
+   "good": [
+    "The importer is live. Nothing needs you.",
+    "STOP: the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. the deploy failed and nothing is live. "
+   ]
+  },
+  {
    "id": "multiple-questions-in-reply",
    "rule": "At most one question per turn.",
    "source": "rules/working-style.md + output style",
