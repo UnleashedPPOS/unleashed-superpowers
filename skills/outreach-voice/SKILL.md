@@ -70,22 +70,33 @@ Good (12-07, he liked it): "Word of mouth got them here. Online takes them furth
 
 Bad (11-25, invented fact): "Here's what I found in your 309 Google reviews..."
 
+## Learn from every correction
+
+On 27 December Elliot said the same mistakes kept coming back because each chat's corrections died with it. They now live in one store that every chat, the Draft Room and the server drafters read.
+
+1. Before you write any message for him, personal ones included, run `~/.claude/bin/draft-lessons show --kind <kind>` (the prompt hook usually puts the list in front of you already). Don't repeat one.
+2. When he changes, rejects or complains about a draft, save the lesson that same turn, before you redraft: `~/.claude/bin/draft-lessons add --rule "..." --kind <kind> [--before-file old.txt --after-file new.txt] [--never "exact words"] --said "his words"`.
+3. Write the rule so a stranger could follow it: one plain sentence that would have prevented the mistake, no names or private details. Use `--never` only for wording that is always wrong in that kind, because the checker blocks it.
+4. A one-off fact or a new request is not a lesson. A wrong lesson: `draft-lessons show --ids`, then `draft-lessons delete <id>`.
+5. The checker reads the same lessons, so a draft that repeats one fails.
+
 ## Mandatory check
 
 Every draft goes through the checker before it is saved, shown, queued or sent. Never hand him a draft that has not passed. Rule history: memory `feedback-outreach-voice-ledger.md`.
 
-Run it from a clean copy of `origin/main`, never from the shared checkout (it may sit on any branch):
+`~/.claude/bin/draft-lessons check --kind email_cold --file /absolute/path/draft.txt [--meta '{"who": "...", "why_fit": "..."}']`
+
+It runs from a clean copy of `origin/main`, never the shared checkout. For stored drafts run the module in that copy:
 
 ```
 W=~/Developer/.worktrees/leadgen-main
 git -C ~/Developer/unleashed-leadgen fetch -q origin main
 [ -d "$W" ] || git -C ~/Developer/unleashed-leadgen worktree add -q --detach "$W" origin/main
 git -C "$W" checkout -q --detach origin/main && cd "$W"
-vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY -- uv run --env-file ~/Developer/unleashed-leadgen/.env python -m unleashed_leadgen.outreach_check --kind email_cold --file /absolute/path/draft.txt [--meta '{"who": "...", "why_fit": "..."}']
-# stored drafts: add SUPABASE_DB_URL to --keys, then --asset <id>  or  --status draft --all
+vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY,SUPABASE_DB_URL -- uv run --env-file ~/Developer/unleashed-leadgen/.env python -m unleashed_leadgen.outreach_check --asset <id>   # or --status draft --all
 ```
 
-- Kinds: dm_cold, dm_reply, email_cold, email_followup, friends, fb_post, social_post, comment_reply.
+- Kinds: dm_cold, dm_reply, email_cold, email_followup, friends, fb_post, social_post, comment_reply, personal (any other message for him).
 - Exit 0 = pass. Exit 1 = fail (each BLOCK and judge issue is printed with a fix). Exit 2 = unchecked (no LLM provider answered): treat as not passed.
 - Fix and re-check until it passes. Never call a draft "checked" from your own reading.
 - If you think a rule is wrong, say so in the report; don't route around it.

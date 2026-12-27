@@ -72,6 +72,7 @@ The hook is `cloud-kit/hooks/eval-gate.py`, and its registry is `cloud-kit/hooks
 | `unleashed-systems` | owner-context | `owner-context` | `npm run eval:owner-context` | none |
 | `unleashed-systems` | inbox-triage (default) | `src/lib/inbox/`, `src/lib/evals/`, `evals/inbox-triage/` | `npm run eval:triage` | `vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY -- npm run eval:triage:live` |
 | `unleashed-leadgen` | qualify | `prompts/qualify.md`, `evals/golden/qualify/` | `PYTHONPATH=. uv run python -m evals.m3 qualify` | same with `--live`, under `vault run` (Netcup) |
+| `unleashed-leadgen` | draft-lessons | `outreach_check/`, `_shared/outreach_lessons*`, `evals/golden/draft_lessons*` | `PYTHONPATH=. uv run python -m evals.m3 draft-lessons` | same with `--live`, under `vault run` |
 | `unleashed-leadgen` | reply-intent | reply and intent code, `evals/golden/reply_intent*` | `PYTHONPATH=. uv run python -m evals.m3 reply-intent` | same with `--live`, under `vault run` (Netcup) |
 | `unleashedos` | owner-memory | `owner-memory` | `deno test -A supabase/functions/_shared/owner-memory/evals_test.ts` | `vault run --keys BEDROCK_API_KEY -- deno run --allow-env --allow-net --allow-read scripts/owner-memory/live-eval.ts` |
 | `unleashedos` | voice | `supabase/functions/voice/`, `_shared/voice/` | `deno test -A supabase/functions/voice/evals/` | none |

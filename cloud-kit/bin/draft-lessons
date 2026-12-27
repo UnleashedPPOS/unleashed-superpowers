@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""What Elliot corrected in earlier drafts: read it before writing any message, add to it when he corrects one.
+
+  draft-lessons show [--kind email_cold]         every lesson (from the local copy, refreshed when old)
+  draft-lessons add --rule "..." --kind dm_cold [--before-file a.txt --after-file b.txt] [--never "exact words"] [--said "his words"]
+  draft-lessons check --kind dm_cold --file draft.txt [--meta '{...}']   the full outreach check, lessons included
+  draft-lessons delete <id>                      drop a wrong one (ids are in `show`)
+
+Kinds: all dm_cold dm_reply email_cold email_followup friends fb_post social_post comment_reply personal
+("personal" = any other message written for him: a work coach, a supplier, family).
+
+Why: until 2026-12-27 corrections made in a chat died with that chat, so the next chat made the same
+mistake. One store now (Lead Gen's database) feeds every chat, the Draft Room and the server drafters.
+Never sends anything. If the store cannot be reached, `add` keeps the lesson on this Mac and the next
+command saves it. Logic: unleashed-leadgen `outreach_check/lessons.py`.
+"""
+import argparse, json, os, subprocess, sys, tempfile, time
+
+HOME = os.path.expanduser("~")
+STATE = os.environ.get("DRAFT_LESSONS_STATE") or os.path.join(HOME, ".claude", "state")
+CACHE = os.path.join(STATE, "draft-lessons.json")
+PENDING = os.path.join(STATE, "draft-lessons-pending.jsonl")
+REPO = os.path.join(HOME, "Developer", "unleashed-leadgen")
+COPY = os.path.join(HOME, "Developer", ".worktrees", "leadgen-main")
+FRESH_S = 3600
+MODELS = "BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY"
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True, timeout=90)
+
+
+def clean_copy():
+    """A copy of leadgen's main branch: the shared checkout can sit on any branch."""
+    git("-C", REPO, "fetch", "-q", "origin", "main")
+    if not os.path.isdir(COPY):
+        git("-C", REPO, "worktree", "add", "-q", "--detach", COPY, "origin/main")
+    git("-C", COPY, "checkout", "-q", "--detach", "origin/main")
+    return COPY
+
+
+def run(module, args, keys="SUPABASE_DB_URL", capture=True, update=True):
+    where = clean_copy() if update or not os.path.isdir(COPY) else COPY
+    cmd = ["vault", "run", "--keys", keys, "--", "uv", "run", "-q", "--env-file", os.path.join(REPO, ".env"),
+           "python", "-m", module, *args]
+    return subprocess.run(cmd, cwd=where, capture_output=capture, text=True, timeout=300,
+                          env=dict(os.environ, VAULT_ALLOW_HIGH="1"))
+
+
+def lessons(*args, update=True):
+    r = run("unleashed_leadgen.outreach_check.lessons", list(args), update=update)
+    if r.returncode not in (0, 1) or not r.stdout.strip():
+        raise RuntimeError(f"the lesson store did not answer (exit {r.returncode})")  # stderr can hold the host
+    return r.stdout.strip().splitlines()[-1]
+
+
+def refresh(update=True):
+    found = json.loads(lessons("list", "--json", update=update))
+    os.makedirs(STATE, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", dir=STATE, delete=False) as f:
+        json.dump({"ts": int(time.time()), "lessons": found}, f)
+    os.replace(f.name, CACHE)
+    return found
+
+
+def cached():
+    try:
+        with open(CACHE) as f:
+            data = json.load(f)
+        return data["lessons"], time.time() - data["ts"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return [], float("inf")
+
+
+def flush_pending():
+    """Save lessons that could not be stored earlier. What still fails stays for next time."""
+    try:
+        with open(PENDING) as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+    except OSError:
+        return 0
+    left = []
+    for row in rows:
+        try:
+            store(row)
+        except Exception:
+            left.append(row)
+    if left:
+        with open(PENDING, "w") as f:
+            f.writelines(json.dumps(r) + "\n" for r in left)
+    else:
+        os.remove(PENDING)
+    return len(rows) - len(left)
+
+
+def store(row):
+    args = ["add", "--rule", row["rule"], "--said", row.get("said") or ""]
+    for k in row["kinds"]:
+        args += ["--kind", k]
+    for phrase in row["never"]:
+        args += ["--never", phrase]
+    with tempfile.TemporaryDirectory() as d:
+        for side in ("before", "after"):
+            if row.get(side):
+                path = os.path.join(d, side)
+                with open(path, "w") as f:
+                    f.write(row[side])
+                args += [f"--{side}-file", path]
+        said = lessons(*args)
+    if not said.startswith("learned"):
+        raise RuntimeError(said)
+    return said
+
+
+def read(path):
+    if not path:
+        return ""
+    with open(path) as f:
+        return f.read()
+
+
+def text_of(found, kind=None):
+    keep = [x for x in found if not kind or "all" in x["kinds"] or kind in x["kinds"]]
+    out = []
+    for x in keep:
+        out.append(f"- [{', '.join(x['kinds'])}] {x['rule']}")
+        if x.get("never"):
+            out.append("  never write: " + " | ".join(x["never"]))
+    return "\n".join(out)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="draft-lessons", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    show = sub.add_parser("show")
+    show.add_argument("--kind")
+    show.add_argument("--ids", action="store_true")
+    sub.add_parser("refresh")
+    new = sub.add_parser("add")
+    new.add_argument("--rule", required=True)
+    new.add_argument("--kind", action="append")
+    new.add_argument("--before-file")
+    new.add_argument("--after-file")
+    new.add_argument("--never", action="append", default=[])
+    new.add_argument("--said", default="")
+    chk = sub.add_parser("check")
+    chk.add_argument("--kind", required=True)
+    chk.add_argument("--file", required=True)
+    chk.add_argument("--meta")
+    gone = sub.add_parser("delete")
+    gone.add_argument("id")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "check":
+        extra = ["--kind", args.kind, "--file", os.path.abspath(args.file)]
+        if args.meta:
+            extra += ["--meta", args.meta]
+        return run("unleashed_leadgen.outreach_check", extra, keys=f"{MODELS},SUPABASE_DB_URL",
+                   capture=False).returncode
+    if args.cmd == "add":
+        row = {"rule": args.rule, "kinds": args.kind or ["all"], "never": args.never, "said": args.said,
+               "before": read(args.before_file), "after": read(args.after_file)}
+        try:
+            print(store(row))
+        except Exception as e:
+            os.makedirs(STATE, exist_ok=True)
+            with open(PENDING, "a") as f:
+                f.write(json.dumps(row) + "\n")
+            print(f"NOT SAVED YET ({e}). Kept on this Mac; `draft-lessons refresh` tries again.")
+            return 1
+        refresh(update=False)
+        return 0
+    if args.cmd == "delete":
+        print(lessons("delete", args.id))
+        refresh(update=False)
+        return 0
+    if args.cmd == "refresh":
+        flush_pending()
+        print(f"{len(refresh())} lessons")
+        return 0
+    found, age = cached()
+    if age > FRESH_S:
+        try:
+            flush_pending()
+            found = refresh()
+        except Exception as e:
+            print(f"(could not refresh: {e}; showing the last copy)" if found else f"COULD NOT READ THE LESSONS ({e})")
+    if args.ids:
+        print("\n".join(f"{x['id']} {x['rule']}" for x in found))
+    else:
+        print(text_of(found, args.kind))
+    return 0 if found else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

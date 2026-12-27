@@ -1,5 +1,5 @@
 {
-  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the archive-ready, ship-check and status-page gates on wrap_up.",
+  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the archive-ready, ship-check and status-page gates on wrap_up. Plus draft lessons: his past corrections in front of any chat that writes a message.",
   "hooks": {
     "SessionStart": [
       {
@@ -50,6 +50,16 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/status-page-heartbeat.py\"",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*__(create_draft|update_draft|send_message|reply|forward)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/draft-lessons-hook.py\"",
+            "timeout": 5
           }
         ]
       }
@@ -111,6 +121,15 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/heavy-ledger-hook.py\"",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/cloud-kit/hooks/draft-lessons-hook.py\"",
+            "timeout": 5
           }
         ]
       }
