@@ -76,6 +76,10 @@ class Prompt(Case):
         self.save([{**LESSONS[0], "rule": "New rule."}])
         self.assertIn("New rule.", self.prompt("write an email"))
 
+    def test_a_long_odd_prompt_cannot_hang_it(self):
+        self.assertEqual(self.prompt("make " + "' " * 4000 + "x"), "")
+        self.assertEqual(self.prompt("make " + "'" * 4000 + "x"), "")
+
     def test_sub_agents_and_broken_state_are_silent(self):
         self.assertEqual(self.prompt("write an email", agent_id="x"), "")
         with open(os.path.join(self.dir, "draft-lessons.json"), "w") as f:
@@ -91,6 +95,10 @@ class EmailTool(Case):
         out = self.tool("You have 66 reviews AT 4.8\nstars")
         self.assertEqual(out["permissionDecision"], "deny")
         self.assertIn(LESSONS[0]["rule"], out["permissionDecisionReason"])
+
+    def test_wording_split_by_html_is_still_seen(self):
+        for body in ("at <b>4.8</b>&nbsp;stars", "at 4.8<br>stars"):
+            self.assertEqual(self.tool(body)["permissionDecision"], "deny", body)
 
     def test_clean_text_post_rules_and_other_tools_pass(self):
         self.assertIsNone(self.tool("How is work going?"))
@@ -109,6 +117,7 @@ class Command(Case):
         self.dl.STATE = self.dir
         self.dl.CACHE = os.path.join(self.dir, "draft-lessons.json")
         self.dl.PENDING = os.path.join(self.dir, "pending.jsonl")
+        self.dl.REFUSED = os.path.join(self.dir, "refused.jsonl")
 
     def run_main(self, *argv):
         with mock.patch("builtins.print") as said:
@@ -132,6 +141,71 @@ class Command(Case):
             self.assertEqual(self.dl.flush_pending(), 1)
         self.assertIn("Say it once", sent[0])
         self.assertFalse(os.path.exists(self.dl.PENDING))
+
+    def pend(self, *lines, name=None):
+        with open(name or self.dl.PENDING, "a") as f:
+            f.writelines(line + "\n" for line in lines)
+
+    def row(self, rule):
+        return json.dumps({"rule": rule, "kinds": ["all"], "never": []})
+
+    def lines(self, path):
+        with open(path) as f:
+            return f.read().splitlines()
+
+    def test_a_lesson_the_store_refuses_is_never_queued(self):
+        with mock.patch.object(self.dl, "lessons", return_value="refused: no"):
+            code, out = self.run_main("add", "--rule", "Say it once", "--kind", "all")
+        self.assertEqual(code, 2)
+        self.assertIn("NOT SAVED", out)
+        self.assertFalse(os.path.exists(self.dl.PENDING))
+
+    def test_a_bad_lesson_is_caught_before_the_database(self):
+        with mock.patch.object(self.dl, "lessons", side_effect=AssertionError("no network")):
+            for bad in (["--rule", " "], ["--rule", "x" * 241], ["--rule", "x", "--never", "the"],
+                        ["--rule", "x", "--after-file", BIN]):
+                self.assertEqual(self.run_main("add", *bad)[0], 2, bad)
+            with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
+                self.dl.main(["add", "--rule", "x", "--kind", "nope"])
+
+    def test_a_lesson_added_during_a_flush_survives(self):
+        self.pend(self.row("first"))
+
+        def slow(*args, **_):
+            self.pend(self.row("second"))
+            return "learned 1"
+
+        with mock.patch.object(self.dl, "lessons", side_effect=slow):
+            self.assertEqual(self.dl.flush_pending(), 1)
+        self.assertEqual([json.loads(x)["rule"] for x in self.lines(self.dl.PENDING)], ["second"])
+
+    def test_refused_and_unreadable_lines_leave_the_queue_and_the_rest_stay(self):
+        self.pend("{broken", self.row("refuse me"), self.row("later"), self.row("fine"))
+
+        def answer(*args, **_):
+            if "later" in args:
+                raise RuntimeError("down")
+            return "refused: no" if "refuse me" in args else "learned 1"
+
+        with mock.patch.object(self.dl, "lessons", side_effect=answer), mock.patch("builtins.print"):
+            self.assertEqual(self.dl.flush_pending(), 1)
+        self.assertEqual(len(self.lines(self.dl.REFUSED)), 2)
+        self.assertEqual([json.loads(x)["rule"] for x in self.lines(self.dl.PENDING)], ["later"])
+
+    def test_a_flush_that_died_is_picked_up_only_once_it_is_old(self):
+        left = self.dl.PENDING + ".1-1-0"
+        self.pend(self.row("orphan"), name=left)
+        with mock.patch.object(self.dl, "lessons", return_value="learned 1"):
+            self.assertEqual(self.dl.flush_pending(), 0)
+            os.utime(left, (0, 0))
+            self.assertEqual(self.dl.flush_pending(), 1)
+        self.assertFalse(os.path.exists(left))
+
+    def test_a_check_that_times_out_is_not_a_pass(self):
+        with mock.patch.object(self.dl, "run", side_effect=subprocess.TimeoutExpired("x", 300)):
+            code, out = self.run_main("check", "--kind", "dm_cold", "--file", BIN)
+        self.assertEqual(code, 2)
+        self.assertIn("UNCHECKED", out)
 
 
 if __name__ == "__main__":

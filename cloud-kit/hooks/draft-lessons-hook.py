@@ -8,7 +8,7 @@ PreToolUse (email tools): text holding wording he already took out once is refus
 Reads only the local copy (~/.claude/state/draft-lessons.json, kept fresh by `draft-lessons`): no network
 here, a stale copy starts one background refresh. Never blocks a reply. Any error means silence, exit 0.
 """
-import hashlib, json, os, re, subprocess, sys, time, unicodedata
+import hashlib, html, json, os, re, subprocess, sys, time, unicodedata
 
 STATE = os.environ.get("DRAFT_LESSONS_STATE") or os.path.expanduser("~/.claude/state")
 CACHE = os.path.join(STATE, "draft-lessons.json")
@@ -19,7 +19,7 @@ THING = (r"(?:messages?|emails?|e-mails?|dms?|texts?|repl(?:y|ies)|posts?|captio
          r"follow[- ]?ups?|cover note|outreach|copy|journal (?:note|entry))")
 ASK = re.compile(
     r"\b(?:write|draft|redraft|reword|rewrite|rephrase|word|compose|send|make|give|change|shorten|improve|prepare|do|need|create)\b"
-    r"(?:\W+[\w']+){0,8}?\W+" + THING + r"\b"
+    r"(?:\W+\w[\w']*){0,8}?\W+" + THING + r"\b"
     r"|\b(?:repl(?:y|ies)|respond|write back|message|email|text|dm)\s+(?:to\s+)?(?:him|her|them|this|that|it|the|my|[a-z]+ (?:back|about|saying))\b"
     r"|\bwhat (?:should|shall|do|can|could|would) (?:i|we) (?:say|reply|send|write|message|put)\b", re.I)
 GO = re.compile(r"^\W*(?:yes|yep|yeah|ok(?:ay)?|perfect|great|good|lovely|nice|love it|thanks?|thank you|cheers|sent|done|send(?: it| \d+)?|go(?: ahead)?)\b", re.I)
@@ -28,6 +28,11 @@ SIGN_OFF = re.compile(r"\b(?:cheers|thanks|kind(?:est)? regards|best|speak soon)
 EMAIL_TOOL = re.compile(r"(?:create_draft|update_draft|send_message|reply|forward)$")
 # Any person's message can carry these rules, so an email tool is judged on every kind but posts.
 EMAIL_KINDS = {"all", "personal", "email_cold", "email_followup", "friends"}
+
+
+def plain(markup):
+    """An HTML body as the reader sees it, so banned wording can't hide behind tags or entities."""
+    return html.unescape(re.sub(r"<[^>]*>", "", re.sub(r"(?i)<(?:br|/?p|/?div|/?t[dr]|/?li)\b[^>]*>", " ", markup)))
 
 
 def flat(text):
@@ -143,7 +148,7 @@ def main(payload):
     if event == "PreToolUse" and EMAIL_TOOL.search(payload.get("tool_name") or ""):
         given = payload.get("tool_input") or {}
         text = "\n".join(str(given[k]) for k in ("subject", "body", "htmlBody", "plaintextBody") if given.get(k))
-        hits = broken(text, lessons())
+        hits = broken(text + "\n" + plain(text), lessons())
         if hits:
             why = "; ".join(f'"{p}" ({rule})' for p, rule in hits[:5])
             return {"hookSpecificOutput": {"hookEventName": event, "permissionDecision": "deny",

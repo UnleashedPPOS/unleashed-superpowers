@@ -12,18 +12,25 @@ Kinds: all dm_cold dm_reply email_cold email_followup friends fb_post social_pos
 Why: until 2026-12-27 corrections made in a chat died with that chat, so the next chat made the same
 mistake. One store now (Lead Gen's database) feeds every chat, the Draft Room and the server drafters.
 Never sends anything. If the store cannot be reached, `add` keeps the lesson on this Mac and the next
-command saves it. Logic: unleashed-leadgen `outreach_check/lessons.py`.
+command saves it; one the store refuses for good goes to draft-lessons-refused.jsonl. Logic: unleashed-leadgen `outreach_check/lessons.py`.
 """
-import argparse, json, os, subprocess, sys, tempfile, time
+import argparse, glob, json, os, re, subprocess, sys, tempfile, time
 
 HOME = os.path.expanduser("~")
 STATE = os.environ.get("DRAFT_LESSONS_STATE") or os.path.join(HOME, ".claude", "state")
 CACHE = os.path.join(STATE, "draft-lessons.json")
 PENDING = os.path.join(STATE, "draft-lessons-pending.jsonl")
+REFUSED = os.path.join(STATE, "draft-lessons-refused.jsonl")
+KINDS = ("all dm_cold dm_reply email_cold email_followup friends fb_post social_post comment_reply personal").split()
+MAX_RULE, MAX_PHRASE, CLAIM_S = 240, 120, 600
 REPO = os.path.join(HOME, "Developer", "unleashed-leadgen")
 COPY = os.path.join(HOME, "Developer", ".worktrees", "leadgen-main")
 FRESH_S = 3600
 MODELS = "BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY"
+
+
+class Refused(Exception):
+    """The store will never take this lesson, so trying again is pointless."""
 
 
 def git(*args):
@@ -72,25 +79,43 @@ def cached():
         return [], float("inf")
 
 
+def keep(path, line):
+    os.makedirs(STATE, exist_ok=True)
+    with open(path, "a") as f:
+        f.write(line.rstrip("\n") + "\n")
+
+
 def flush_pending():
-    """Save lessons that could not be stored earlier. What still fails stays for next time."""
-    try:
-        with open(PENDING) as f:
-            rows = [json.loads(line) for line in f if line.strip()]
-    except OSError:
-        return 0
-    left = []
-    for row in rows:
+    """Save lessons that could not be stored earlier. What still fails stays for next time.
+
+    The file is renamed first, so a lesson another chat adds meanwhile lands in a new one. A run that
+    died half way leaves its renamed file, picked up later: saving the same lesson twice changes nothing.
+    """
+    mine = f"{PENDING}.{os.getpid()}-{time.time_ns()}"
+    claimed = []
+    old = [p for p in glob.glob(glob.escape(PENDING) + ".*") if time.time() - os.path.getmtime(p) > CLAIM_S]
+    for n, path in enumerate([PENDING, *old]):
         try:
-            store(row)
-        except Exception:
-            left.append(row)
-    if left:
-        with open(PENDING, "w") as f:
-            f.writelines(json.dumps(r) + "\n" for r in left)
-    else:
-        os.remove(PENDING)
-    return len(rows) - len(left)
+            os.rename(path, f"{mine}-{n}")
+            os.utime(f"{mine}-{n}")
+        except OSError:
+            continue  # nothing waiting, or another chat took it first
+        claimed.append(f"{mine}-{n}")
+    saved = 0
+    for path in claimed:
+        with open(path) as f:
+            lines = [line for line in f if line.strip()]
+        for line in lines:
+            try:
+                store(json.loads(line))
+                saved += 1
+            except (Refused, ValueError, KeyError, TypeError) as e:
+                keep(REFUSED, line)
+                print(f"A SAVED LESSON WAS REFUSED ({e or type(e).__name__}); it is in {REFUSED}")
+            except Exception:
+                keep(PENDING, line)
+        os.remove(path)
+    return saved
 
 
 def store(row):
@@ -107,6 +132,8 @@ def store(row):
                     f.write(row[side])
                 args += [f"--{side}-file", path]
         said = lessons(*args)
+    if said.startswith("refused"):
+        raise Refused(said)
     if not said.startswith("learned"):
         raise RuntimeError(said)
     return said
@@ -117,6 +144,17 @@ def read(path):
         return ""
     with open(path) as f:
         return f.read()
+
+
+def problem(row):
+    """Why the store would refuse this lesson, said now rather than after a trip to the database."""
+    if not row["rule"].strip() or len(row["rule"]) > MAX_RULE:
+        return f"the rule is one line, {MAX_RULE} letters at most"
+    if any(len(p) > MAX_PHRASE or len(re.findall(r"\w+", p)) < 2 for p in row["never"]):
+        return f"--never takes the exact words, two or more, {MAX_PHRASE} letters at most"
+    if row["after"] and not row["before"]:
+        return "--after-file needs --before-file"
+    return ""
 
 
 def text_of(found, kind=None):
@@ -139,13 +177,13 @@ def main(argv=None):
     sub.add_parser("refresh")
     new = sub.add_parser("add")
     new.add_argument("--rule", required=True)
-    new.add_argument("--kind", action="append")
+    new.add_argument("--kind", action="append", choices=KINDS)
     new.add_argument("--before-file")
     new.add_argument("--after-file")
     new.add_argument("--never", action="append", default=[])
     new.add_argument("--said", default="")
     chk = sub.add_parser("check")
-    chk.add_argument("--kind", required=True)
+    chk.add_argument("--kind", required=True, choices=KINDS[1:])
     chk.add_argument("--file", required=True)
     chk.add_argument("--meta")
     gone = sub.add_parser("delete")
@@ -156,17 +194,25 @@ def main(argv=None):
         extra = ["--kind", args.kind, "--file", os.path.abspath(args.file)]
         if args.meta:
             extra += ["--meta", args.meta]
-        return run("unleashed_leadgen.outreach_check", extra, keys=f"{MODELS},SUPABASE_DB_URL",
-                   capture=False).returncode
+        try:
+            return run("unleashed_leadgen.outreach_check", extra, keys=f"{MODELS},SUPABASE_DB_URL",
+                       capture=False).returncode
+        except subprocess.TimeoutExpired:
+            print("UNCHECKED: no answer in five minutes. Do not treat this draft as passed.")
+            return 2
     if args.cmd == "add":
         row = {"rule": args.rule, "kinds": args.kind or ["all"], "never": args.never, "said": args.said,
                "before": read(args.before_file), "after": read(args.after_file)}
+        if problem(row):
+            print(f"NOT SAVED: {problem(row)}.")
+            return 2
         try:
             print(store(row))
+        except Refused as e:
+            print(f"NOT SAVED, {e}. Fix it and add it again.")
+            return 2
         except Exception as e:
-            os.makedirs(STATE, exist_ok=True)
-            with open(PENDING, "a") as f:
-                f.write(json.dumps(row) + "\n")
+            keep(PENDING, json.dumps(row))
             print(f"NOT SAVED YET ({e}). Kept on this Mac; `draft-lessons refresh` tries again.")
             return 1
         refresh(update=False)
