@@ -47,6 +47,10 @@ class HookTest(unittest.TestCase):
     def setUp(self):
         self.tmp = os.path.realpath(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
+        # The hook ignores edits under temp dirs; on Linux the throwaway repos live there, so lift only that prefix.
+        outside = mock.patch.object(hook, "SKIP_PREFIXES", tuple(p for p in hook.SKIP_PREFIXES if not self.tmp.startswith(p)))
+        outside.start()
+        self.addCleanup(outside.stop)
         hook._knowledge.clear()
         hook._in_repo.clear()
         # The knowledge repo (a stand-in for ~/Developer/unleashed-memory) and a normal code repo.
