@@ -79,6 +79,8 @@ class Prompt(Case):
     def test_a_long_odd_prompt_cannot_hang_it(self):
         self.assertEqual(self.prompt("make " + "' " * 4000 + "x"), "")
         self.assertEqual(self.prompt("make " + "'" * 4000 + "x"), "")
+        self.assertEqual(self.prompt("make " + "a'" * 4000 + "x"), "")
+        self.assertNotEqual(self.prompt("make it's Tariq's 'follow-up' message"), "")
 
     def test_sub_agents_and_broken_state_are_silent(self):
         self.assertEqual(self.prompt("write an email", agent_id="x"), "")

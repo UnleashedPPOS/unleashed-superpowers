@@ -19,11 +19,11 @@ THING = (r"(?:messages?|emails?|e-mails?|dms?|texts?|repl(?:y|ies)|posts?|captio
          r"follow[- ]?ups?|cover note|outreach|copy|journal (?:note|entry))")
 ASK = re.compile(
     r"\b(?:write|draft|redraft|reword|rewrite|rephrase|word|compose|send|make|give|change|shorten|improve|prepare|do|need|create)\b"
-    r"(?:\W+\w[\w']*){0,8}?\W+" + THING + r"\b"
+    r"(?:[^\w']+[\w']+){0,8}?[^\w']+'?" + THING + r"\b"
     r"|\b(?:repl(?:y|ies)|respond|write back|message|email|text|dm)\s+(?:to\s+)?(?:him|her|them|this|that|it|the|my|[a-z]+ (?:back|about|saying))\b"
     r"|\bwhat (?:should|shall|do|can|could|would) (?:i|we) (?:say|reply|send|write|message|put)\b", re.I)
 GO = re.compile(r"^\W*(?:yes|yep|yeah|ok(?:ay)?|perfect|great|good|lovely|nice|love it|thanks?|thank you|cheers|sent|done|send(?: it| \d+)?|go(?: ahead)?)\b", re.I)
-GREETING = re.compile(r"^[>\s*\"“]*(?:hi|hey|hello|dear|good (?:morning|afternoon|evening))\b[^\n]{0,60}[,!\n]", re.I | re.M)
+GREETING = re.compile(r"^[>\s*\"“]{0,20}(?:hi|hey|hello|dear|good (?:morning|afternoon|evening))\b[^\n]{0,60}[,!\n]", re.I | re.M)
 SIGN_OFF = re.compile(r"\b(?:cheers|thanks|kind(?:est)? regards|best|speak soon),?\s*\n?[>\s]*elliot\b", re.I)
 EMAIL_TOOL = re.compile(r"(?:create_draft|update_draft|send_message|reply|forward)$")
 # Any person's message can carry these rules, so an email tool is judged on every kind but posts.

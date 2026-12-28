@@ -14,7 +14,7 @@ mistake. One store now (Lead Gen's database) feeds every chat, the Draft Room an
 Never sends anything. If the store cannot be reached, `add` keeps the lesson on this Mac and the next
 command saves it; one the store refuses for good goes to draft-lessons-refused.jsonl. Logic: unleashed-leadgen `outreach_check/lessons.py`.
 """
-import argparse, glob, json, os, re, subprocess, sys, tempfile, time
+import contextlib, argparse, glob, json, os, re, subprocess, sys, tempfile, time
 
 HOME = os.path.expanduser("~")
 STATE = os.environ.get("DRAFT_LESSONS_STATE") or os.path.join(HOME, ".claude", "state")
@@ -103,8 +103,11 @@ def flush_pending():
         claimed.append(f"{mine}-{n}")
     saved = 0
     for path in claimed:
-        with open(path) as f:
-            lines = [line for line in f if line.strip()]
+        try:
+            with open(path) as f:
+                lines = [line for line in f if line.strip()]
+        except FileNotFoundError:
+            continue  # another chat took it in the same moment, and saves it
         for line in lines:
             try:
                 store(json.loads(line))
@@ -114,7 +117,8 @@ def flush_pending():
                 print(f"A SAVED LESSON WAS REFUSED ({e or type(e).__name__}); it is in {REFUSED}")
             except Exception:
                 keep(PENDING, line)
-        os.remove(path)
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(path)
     return saved
 
 
