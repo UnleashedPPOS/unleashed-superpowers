@@ -7,7 +7,7 @@
   draft-lessons delete <id>                      drop a wrong one (ids are in `show`)
 
 Kinds: all dm_cold dm_reply email_cold email_followup friends fb_post social_post comment_reply personal
-("personal" = any other message written for him: a work coach, a supplier, family).
+("personal" = any other message written for him: a supplier, a landlord, a friend).
 
 Why: until 2026-12-27 corrections made in a chat died with that chat, so the next chat made the same
 mistake. One store now (Lead Gen's database) feeds every chat, the Draft Room and the server drafters.
@@ -81,7 +81,7 @@ def cached():
 
 def keep(path, line):
     os.makedirs(STATE, exist_ok=True)
-    with open(path, "a") as f:
+    with open(os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), "a") as f:  # holds drafts: his eyes only
         f.write(line.rstrip("\n") + "\n")
 
 

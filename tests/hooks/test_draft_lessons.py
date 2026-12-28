@@ -11,7 +11,7 @@ HOOK = os.path.join(ROOT, "cloud-kit", "hooks", "draft-lessons-hook.py")
 BIN = os.path.join(ROOT, "cloud-kit", "bin", "draft-lessons")
 LESSONS = [
     {"id": "1", "rule": "Don't recite their review count.", "kinds": ["email_cold"], "never": ["at 4.8 stars"]},
-    {"id": "2", "rule": "Keep the line about his full-time job.", "kinds": ["personal"], "never": []},
+    {"id": "2", "rule": "Keep the line about the green door.", "kinds": ["personal"], "never": []},
     {"id": "3", "rule": "Posts never open with a number.", "kinds": ["social_post"], "never": ["ten things"]},
 ]
 DRAFT = "Here it is:\n\nHi Sam, hope you're well.\n\nHow do you get most of your work at the moment?\n\nCheers,\nElliot"
@@ -48,7 +48,7 @@ class Case(unittest.TestCase):
 class Prompt(Case):
     def test_asking_for_a_message_brings_the_lessons(self):
         for i, text in enumerate((
-            "write me a message to Marie about the course", "can you draft an email to the plumber",
+            "write me a message to Sam about the parcel", "can you draft an email to the plumber",
             "what should I say to him?", "reply to this for me", "make 20 more DMs for coaches",
             "reword that text please", "send a follow up to the ones who went quiet")):
             self.assertIn(LESSONS[0]["rule"], self.prompt(text, session=f"a{i}"), text)
@@ -80,7 +80,7 @@ class Prompt(Case):
         self.assertEqual(self.prompt("make " + "' " * 4000 + "x"), "")
         self.assertEqual(self.prompt("make " + "'" * 4000 + "x"), "")
         self.assertEqual(self.prompt("make " + "a'" * 4000 + "x"), "")
-        self.assertNotEqual(self.prompt("make it's Tariq's 'follow-up' message"), "")
+        self.assertNotEqual(self.prompt("make it's Sam's 'follow-up' message"), "")
 
     def test_sub_agents_and_broken_state_are_silent(self):
         self.assertEqual(self.prompt("write an email", agent_id="x"), "")
@@ -131,13 +131,14 @@ class Command(Case):
             code, out = self.run_main("show", "--kind", "email_cold")
         self.assertEqual(code, 0)
         self.assertIn("at 4.8 stars", out)
-        self.assertNotIn("full-time job", out)
+        self.assertNotIn("green door", out)
 
     def test_a_lesson_that_cannot_be_saved_is_kept_then_flushed(self):
         with mock.patch.object(self.dl, "lessons", side_effect=RuntimeError("down")):
             code, out = self.run_main("add", "--rule", "Say it once", "--kind", "all")
         self.assertEqual(code, 1)
         self.assertIn("NOT SAVED YET", out)
+        self.assertEqual(os.stat(self.dl.PENDING).st_mode & 0o077, 0)  # it holds his draft
         sent = []
         with mock.patch.object(self.dl, "lessons", side_effect=lambda *a, **k: sent.append(a) or "learned 9; 0"):
             self.assertEqual(self.dl.flush_pending(), 1)
