@@ -1421,6 +1421,15 @@
    "eval": "evals/outreach-voice-checked"
   },
   {
+   "id": "draft-corrections-saved",
+   "rule": "A correction to a draft is saved the same turn and never repeated by another chat.",
+   "source": "founder 2026-12-27 (\"none of them learning from its old mistakes\")",
+   "class": "check",
+   "home": "skills/outreach-voice/SKILL.md",
+   "anchor": "save the lesson that same turn, before you redraft",
+   "check": "external:cloud-kit/hooks/draft-lessons-hook.py"
+  },
+  {
    "id": "no-replies-claim-unchecked",
    "rule": "Never say nobody replied without checking every channel with `replies` first.",
    "source": "founder 2026-12-13 (told \"no replies\" on 2026-11-25 while WhatsApp leads were waiting)",

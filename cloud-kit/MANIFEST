@@ -9,6 +9,7 @@ cloud-kit/hooks/context-size-nudge.py
 cloud-kit/hooks/correction-checks.py
 cloud-kit/hooks/corrections.json
 cloud-kit/hooks/corrections_lib.py
+cloud-kit/hooks/draft-lessons-hook.py
 cloud-kit/hooks/eval-gate.json
 cloud-kit/hooks/eval-gate.py
 cloud-kit/hooks/heavy-gate.py

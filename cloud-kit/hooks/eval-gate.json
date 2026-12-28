@@ -27,6 +27,14 @@
       "default": null,
       "evals": [
         {
+          "name": "draft-lessons",
+          "paths": "(outreach_check|outreach_lessons)",
+          "always": "(outreach_lessons\\.json$|^evals/golden/draft_lessons|^evals/draft_lessons\\.py$)",
+          "offline": "PYTHONPATH=. uv run python -m evals.m3 draft-lessons",
+          "live": "vault run --keys BEDROCK_API_KEY,GROQ_API_KEY,ANTHROPIC_API_KEY -- env PYTHONPATH=. uv run --env-file ~/Developer/unleashed-leadgen/.env python -m evals.m3 draft-lessons --live",
+          "ran": "evals\\.m3\\s+draft-lessons"
+        },
+        {
           "name": "qualify",
           "paths": "qualif",
           "always": "(prompts/qualify\\.md$|^evals/golden/qualify/|^evals/qualify\\.py$)",
