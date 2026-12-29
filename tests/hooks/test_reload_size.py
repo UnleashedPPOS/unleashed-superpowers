@@ -10,7 +10,7 @@ HOOK = os.path.join(ROOT, "hooks", "high-level-session-start.sh")
 
 
 class ReloadSize(unittest.TestCase):
-    def start(self, settings=None, flag=True):
+    def start(self, settings=None, flag=True, project=None):
         with tempfile.TemporaryDirectory() as home:
             os.makedirs(os.path.join(home, ".claude"))
             if flag:
@@ -18,8 +18,13 @@ class ReloadSize(unittest.TestCase):
             if settings:
                 with open(os.path.join(home, ".claude", "settings.json"), "w") as f:
                     f.write(settings)
+            repo = os.path.join(home, "repo", ".claude")
+            os.makedirs(repo)
+            if project:
+                with open(os.path.join(repo, "settings.json"), "w") as f:
+                    f.write(project)
             env = {k: v for k, v in os.environ.items() if k not in ("HIGH_LEVEL_MODE", "CLAUDE_PLUGIN_ROOT")}
-            return subprocess.run(["bash", HOOK], capture_output=True, text=True, env={**env, "HOME": home}, timeout=10).stdout
+            return subprocess.run(["bash", HOOK], capture_output=True, text=True, env={**env, "HOME": home, "CLAUDE_PROJECT_DIR": os.path.dirname(repo)}, timeout=10).stdout
 
     def test_style_already_loaded_is_not_printed_again(self):
         for name in ("High-Level", "unleashed-superpowers:High-Level"):
@@ -31,6 +36,9 @@ class ReloadSize(unittest.TestCase):
         for settings in (None, '{"outputStyle": "Explanatory"}'):
             out = self.start(settings)
             self.assertIn("## While working", out)
+
+    def test_full_rules_when_the_project_sets_another_style(self):
+        self.assertIn("## While working", self.start('{"outputStyle": "High-Level"}', project='{"outputStyle": "Explanatory"}'))
 
     def test_off_stays_off(self):
         self.assertEqual(self.start('{"outputStyle": "High-Level"}', flag=False), "")

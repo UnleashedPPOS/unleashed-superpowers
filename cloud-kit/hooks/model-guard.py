@@ -65,10 +65,10 @@ def prompts(inp):
     return out
 
 
-def unattended(body, texts):
+def unattended(body, creating):
     """Deny reason when a cloud run could stop and wait for a person, else None."""
     tools = [v for p, v in walk(body) if p and p[-1] == "allowed_tools" and isinstance(v, str)]
-    if not tools:
+    if creating and not tools:
         return ("model-guard: no allowed_tools (job_config.ccr.session_context.allowed_tools), so the run can stop on "
                 "an approval nobody will give. List what it needs, e.g. "
                 '["Bash","Read","Write","Edit","Glob","Grep"].')
@@ -76,7 +76,10 @@ def unattended(body, texts):
     if asking:
         return (f"model-guard: {', '.join(asking)} waits for the founder and nobody is there in a cloud run. "
                 "Take it out of allowed_tools; open questions go under Needs you in the PR.")
-    if texts and not any(UNATTENDED.search(t) for t in texts):
+    if not creating:
+        return None  # an old routine stays editable
+    said = [v for p, v in walk(body) if p and p[-1] in ("content", "prompt", "text") and isinstance(v, str)]
+    if said and not any(UNATTENDED.search(t) for t in said):
         return ("model-guard: the prompt does not say the run is unattended. Add this line and retry: "
                 "'Unattended: nobody can approve a prompt. If a step is refused, use a safe way round or leave it, "
                 "finish the rest and list it under Needs you in the PR. Use full literal paths in rm.'")
@@ -113,7 +116,7 @@ def check(tool, inp):
         return ("model-guard: the routine prompt does not state a sub-agent cap. Every lane prompt says "
                 "its budget, e.g. 'Sub-agent budget: at most 3, Sonnet/Haiku only, reuse one via "
                 "SendMessage instead of spawning new ones' (or 'no sub-agents'). Add it and retry.")
-    return unattended(body, texts) if inp.get("action") == "create" else None
+    return unattended(body, inp.get("action") == "create")
 
 
 def main():

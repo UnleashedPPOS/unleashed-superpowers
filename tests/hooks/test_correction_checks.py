@@ -299,11 +299,11 @@ class EventTest(TempHome):
                     "git reset --hard  # correction-ok: risky-git-ask"):
             out = self.cloud(cmd)["hookSpecificOutput"]
             self.assertEqual(out["permissionDecision"], "deny", cmd)
-            self.assertIn("git switch -C", out["permissionDecisionReason"])
+            self.assertIn("git switch -c", out["permissionDecisionReason"])
             self.assertNotIn("correction-ok", out["permissionDecisionReason"])
 
     def test_cloud_allows_the_safe_ways_it_names(self):
-        for cmd in ("git fetch origin && git switch -C fix/x origin/main", "git branch -d x",
+        for cmd in ("git fetch origin && git switch -c fix/x origin/main", "git branch -d x",
                     "git push --force-with-lease origin x"):
             self.assertIsNone(self.cloud(cmd), cmd)
 

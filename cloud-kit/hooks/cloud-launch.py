@@ -103,8 +103,8 @@ def from_last_run(run):
     status = str(run.get("status") or "").rsplit("_", 1)[-1]
     if status == "SUCCEEDED":
         return "finished", ""
-    if status == "FAILED":
-        return "failed", str(run.get("failure_reason") or "").replace("ROUTINE_RUN_FAILURE_REASON_", "")
+    if status in ("FAILED", "ABANDONED"):
+        return "failed", str(run.get("failure_reason") or status).replace("ROUTINE_RUN_FAILURE_REASON_", "")
     return ("fired", "") if run.get("session_id") else (None, "")
 
 
@@ -122,7 +122,7 @@ def record(payload):
     action = inp.get("action")
     status, body, log = unpack(payload.get("tool_response"))
     if status and status >= 300:
-        return
+        return None
     now = time.time()
     trig = body.get("trigger") if isinstance(body.get("trigger"), dict) else {}
     tid = trig.get("id") or inp.get("trigger_id")
@@ -145,6 +145,8 @@ def record(payload):
             return True
         if action == "run" and tid:
             old = jobs.get(tid)
+            if old and old.get("state") == "working" and old.get("run") != body.get("session_id"):
+                jobs[f"{tid} {old['run']}"] = old  # both runs are live: keep watching the first one too
             if not old and trig.get("cron_expression"):
                 return False
             jobs[tid] = {"name": str(trig.get("name") or (old or {}).get("name") or "")[:80],
@@ -166,9 +168,15 @@ def record(payload):
                 put(job, "working" if worker == "running" else "fired", "", now)
             return True
         if action in ("get", "update"):
+            booked = parse_time((inp.get("body") or {}).get("run_once_at") or "") if action == "update" else None
+            if booked and booked > now and trig.get("enabled") is not False:
+                job.update(state="booked", due=booked, seen=now, run="", note="", asked=False)
+                return True
             run = trig.get("last_run") or {}
-            fresh = run.get("session_id") and (job["state"] != "booked" or
-                                               (parse_time(run.get("fired_at")) or 0) >= job["seen"] - 60)
+            # another session than the one we know counts only when it fired after this launch
+            since = job["seen"] if job["state"] == "booked" else job["due"]
+            fresh = run.get("session_id") and (run["session_id"] == job.get("run") or
+                                               (parse_time(run.get("fired_at")) or 0) >= since - 60)
             if fresh:
                 if job.get("run") not in ("", None, run["session_id"]):
                     job["state"] = "fired"  # a newer run than the one we knew
@@ -183,6 +191,9 @@ def record(payload):
         return False
 
     with_ledger(update)
+    if action == "run" and trig.get("enabled") and trig.get("run_once_at") and trig.get("next_run_at"):
+        return (f"{TAG} This job is still booked for {trig['next_run_at']}, so it will run a second time then. "
+                f"RemoteTrigger `update` {tid} with enabled:false now; that does not stop the run you just started.")
 
 
 def needs_look(job, now):
@@ -238,7 +249,9 @@ def main():
         payload = json.load(sys.stdin)
         tool, event = payload.get("tool_name"), payload.get("hook_event_name")
         if tool == "RemoteTrigger" and event == "PostToolUse":
-            record(payload)
+            note = record(payload)
+            if note:
+                print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}))
         elif tool == WRAP_UP and event != "PostToolUse":
             reason = gate(payload)
             if reason:

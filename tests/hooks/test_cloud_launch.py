@@ -30,11 +30,11 @@ class CloudLaunch(unittest.TestCase):
         self.assertEqual(p.stderr, "")
         return p.stdout.strip()
 
-    def call(self, action, body, chat="c1", status=200, summary="", text=False, **inp):
-        resp = {"status": status, "json": json.dumps(body), "summary": summary}
+    def call(self, action, result, chat="c1", status=200, summary="", text=False, **inp):
+        resp = {"status": status, "json": json.dumps(result), "summary": summary}
         if text:
-            resp = f"HTTP {status}\n{json.dumps(body)}\n\n{summary}"
-        self.hook({"hook_event_name": "PostToolUse", "tool_name": "RemoteTrigger", "session_id": chat,
+            resp = f"HTTP {status}\n{json.dumps(result)}\n\n{summary}"
+        return self.hook({"hook_event_name": "PostToolUse", "tool_name": "RemoteTrigger", "session_id": chat,
                    "tool_input": {"action": action, **inp}, "tool_response": resp})
 
     def wrap(self, chat="c1", **extra):
@@ -170,6 +170,54 @@ class CloudLaunch(unittest.TestCase):
         self.call("create", {"trigger": {"id": "trig_2", "run_once_at": iso(60)}})
         self.call("update", {"trigger": {"id": "trig_2", "enabled": False}}, trigger_id="trig_2")
         self.assertEqual(self.job("trig_2")["state"], "cancelled")
+
+    def test_run_with_a_live_booking_says_to_switch_it_off(self):
+        """12 one-off jobs ran twice because the booking stayed on after `run`."""
+        trig = {"id": "trig_1", "run_once_at": iso(9999), "next_run_at": iso(9999), "enabled": True}
+        out = self.call("run", {"session_id": "cse_1", "trigger": trig}, trigger_id="trig_1")
+        self.assertIn("enabled:false", json.loads(out)["hookSpecificOutput"]["additionalContext"])
+        self.assertEqual(self.call("run", {"session_id": "cse_1", "trigger": {**trig, "enabled": False}}, trigger_id="trig_1"), "")
+
+    def test_rebooked_job_is_watched_again(self):
+        self.launch()
+        self.log(INIT, "[2026-12-22T22:30:00Z] result: success is_error=false")
+        self.assertEqual(self.job()["state"], "finished")
+        run = {"session_id": "cse_1", "fired_at": iso(), "status": "ROUTINE_RUN_STATUS_SUCCEEDED"}
+        when = iso(3600)
+        self.call("update", {"trigger": {"id": "trig_1", "enabled": True, "run_once_at": when, "last_run": run}},
+                  trigger_id="trig_1", body={"run_once_at": when})
+        self.assertEqual(self.job()["state"], "booked")
+        self.age(7200)
+        self.assertIn("booked", self.wrap())
+
+    def test_abandoned_run_is_a_failure(self):
+        self.launch()
+        self.log(INIT, TOOL)
+        run = {"session_id": "cse_1", "fired_at": iso(), "status": "ROUTINE_RUN_STATUS_ABANDONED"}
+        self.call("get", {"trigger": {"id": "trig_1", "last_run": run}}, trigger_id="trig_1")
+        self.assertEqual((self.job()["state"], self.job()["note"]), ("failed", "ABANDONED"))
+
+    def test_old_run_in_get_does_not_hide_a_rerun(self):
+        self.launch()
+        self.age(600)
+        self.call("run", {"session_id": "cse_2", "trigger": {"id": "trig_1"}}, trigger_id="trig_1")
+        run = {"session_id": "cse_1", "fired_at": iso(-600), "status": "ROUTINE_RUN_STATUS_SUCCEEDED"}
+        self.call("get", {"trigger": {"id": "trig_1", "last_run": run}}, trigger_id="trig_1")
+        self.assertEqual((self.job()["state"], self.job()["run"]), ("fired", "cse_2"))
+
+    def test_two_live_runs_of_one_trigger_are_both_watched(self):
+        self.launch()
+        self.log(INIT, TOOL)
+        self.call("run", {"session_id": "cse_2", "trigger": {"id": "trig_1"}}, trigger_id="trig_1")
+        self.log(INIT, PROMPT)
+        self.assertEqual(self.job("trig_1 cse_1")["state"], "stuck")
+        self.assertEqual(self.job()["state"], "fired")
+
+    def test_idle_run_in_the_list_keeps_what_the_log_showed(self):
+        self.launch()
+        self.log(INIT, TOOL)
+        self.call("list_runs", {"data": [{"id": "cse_1", "worker_status": "idle"}]}, trigger_id="trig_1")
+        self.assertEqual(self.job()["state"], "working")
 
     def test_refused_call_records_nothing(self):
         self.call("create", {"error": "x"}, status=429)

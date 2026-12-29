@@ -211,6 +211,8 @@ def pre_tool(payload):
             return deny("[correction-check] Refused: this needs the founder's OK and nobody can approve in a cloud run. "
                         "Do not retry it or work around it.\n" + lib.describe(asks) + "\n" +
                         "\n".join(e["cloud"] for e, _ in asks if e.get("cloud")) +
+                        "\nOnly mentioning it in a message or search? Put the text in a file and pass that (`git commit -F`, "
+                        "`gh pr create --body-file`, `rg -f`)."
                         "\nIf it truly cannot be done another way, leave it, finish the rest, and list it under "
                         "Needs you in the PR.")
     lib.log_hits(hits, surface)

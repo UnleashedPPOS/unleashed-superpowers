@@ -49,11 +49,12 @@ He dictates many asks at once. A chat that does them all re-reads everything on 
 ### Pass 5: make sure a cloud job really started
 Seven runs sat frozen in December 2026 on an approval question nobody saw, and others never got a machine.
 1. **Before:** give explicit `allowed_tools` with nothing that asks him, and the unattended line from the brief. `model-guard.py` refuses the launch otherwise. Pass `clear_mcp_connections: true` unless the job needs a connector.
-2. **Start now:** `create` with a far-off `run_once_at`, then `run`; keep the `session_id` it returns. A booked time can fire 5 to 10 minutes late.
+2. **Start now:** `create` with a far-off `run_once_at`, then `run` (keep the `session_id` it returns), then at once `update` with `enabled:false`: otherwise the booking stays live and the job runs a second time. Switching it off does not stop the run. A booked time can fire 5 to 10 minutes late.
 3. **Check once, a few minutes later:** `get_run_log`. Tool calls in the log mean it is working. "Allocating sandbox" and nothing else, `env[error]` or a `permission prompt` as the last line mean it is not.
 4. **Not working:** "Too many tasks at once" → `run` it again once another finishes. Permission prompt → fix the brief so it isn't needed, then `run` again. Usage limit → one line in `deferred-work.md` with the reset time.
 5. `cloud-launch.py` keeps the ledger from these calls and stops the wrap-up once if a job was never seen working. The progress guardian sweeps the rest (`cloud-launch.py --open`).
 6. Tell him a job is running only after step 3.
+7. Launch from the chat on the Mac: a job started by another cloud job is not in this ledger.
 
 ## Catalogue: CI and merging
 - One blocking watcher: `~/.claude/bin/lanes-wait OWNER/REPO#N ...` in the background (exit 0 any change, 2 timeout, 1 gh failed); `--once` = one snapshot; `--comments '^R[0-9]+ (review|follow-up)'` also wakes on review verdicts. It must exit on a ~60 min stall (2026-10-01 one sat 9h on a frozen box).
@@ -117,7 +118,7 @@ Why: every turn re-reads the whole chat, so cost ~ turns x context size. Levers:
 - Never send "still waiting" turns; nothing changed -> end the turn silently. Blocked on CI or the founder: say it ONCE, then back off to every few hours.
 - Waiting > 5 min: end the turn, write state to a handoff file, resume via notification or ScheduleWakeup (1200s+). One watcher for all PRs (`~/.claude/bin/lanes-wait`), never a poll loop and never a sleep inside a big session; it must exit on a ~60 min stall.
 - Token discipline is HOW work is done, never WHETHER: context size is never a reason to defer, descope or skip. Never tell the founder you're "keeping the session small" ✓.
-- No new chat per small task (founder 2026-11-22: laptop freezes); group work, keep chats lean. Unattended work runs through auto-compactions; never stop or ask for a new chat because context is big (the 4-compaction hook means "fresh chat for the next job", not stop). Start the NEXT job in a fresh chat (handoff + paste-in starter) once this one is done or blocked on the founder.
+- No new chat per small task (founder 2026-11-22: laptop freezes); group work, keep chats lean. Unattended work runs through auto-compactions; never stop or ask for a new chat because context is big (the 4-compaction hook means "fresh chat for the next job", not stop). The NEXT big job is its own cloud job (Pass 4); if it must run on this Mac, a fresh chat with a handoff and paste-in starter.
 - autoCompactWindow is 300000; don't raise it, and never commit a different number in a repo's `.claude/settings.json` ✓.
 **Models and delegation (the one model table)**
 - **Model policy (founder HARD RULE 2026-11-16): plan in Opus -> build in Sonnet (Haiku for fully specified mechanical work) -> review + ship-check in Opus. NEVER Fable (`claude-fable-5-2`) for lanes, routines or sub-agents** ✓ (two lanes died on the weekly Fable limit). Every build routine gets a matching Opus review routine booked at the same time. Enforced by `hooks/model-guard.py`: denies Fable, unset models, non-Opus reviews and uncapped routine prompts.

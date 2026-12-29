@@ -67,10 +67,14 @@ class ModelGuardTest(unittest.TestCase):
         self.assertIn("Unattended: nobody can approve", run("RemoteTrigger", bad))
         self.assertIsNone(run("RemoteTrigger", dict(bad, action="update")))  # old routines stay editable
 
+    def test_short_prompt_must_say_unattended_too(self):
+        self.assertIn("unattended", run("RemoteTrigger", routine(prompt="Fix the typo in README.")))
+
     def test_asking_tools_denied(self):
         r = routine()
         r["body"]["job_config"]["ccr"]["session_context"]["allowed_tools"] = ["Bash", "AskUserQuestion"]
         self.assertIn("AskUserQuestion", run("RemoteTrigger", r))
+        self.assertIn("AskUserQuestion", run("RemoteTrigger", dict(r, action="update")))
 
     def test_missing_allowed_tools_denied(self):
         r = routine()
