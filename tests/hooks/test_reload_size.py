@@ -40,6 +40,10 @@ class ReloadSize(unittest.TestCase):
     def test_full_rules_when_the_project_sets_another_style(self):
         self.assertIn("## While working", self.start('{"outputStyle": "High-Level"}', project='{"outputStyle": "Explanatory"}'))
 
+    def test_project_with_the_same_style_still_gets_one_line(self):
+        out = self.start('{"outputStyle": "High-Level"}', project='{"outputStyle": "unleashed-superpowers:High-Level"}')
+        self.assertLess(len(out), 300)
+
     def test_off_stays_off(self):
         self.assertEqual(self.start('{"outputStyle": "High-Level"}', flag=False), "")
 

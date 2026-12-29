@@ -185,10 +185,10 @@ class CloudLaunch(unittest.TestCase):
         run = {"session_id": "cse_1", "fired_at": iso(), "status": "ROUTINE_RUN_STATUS_SUCCEEDED"}
         when = iso(3600)
         self.call("update", {"trigger": {"id": "trig_1", "enabled": True, "run_once_at": when, "last_run": run}},
-                  trigger_id="trig_1", body={"run_once_at": when})
-        self.assertEqual(self.job()["state"], "booked")
+                  chat="c2", trigger_id="trig_1", body={"run_once_at": when})
+        self.assertEqual((self.job()["state"], self.job()["chat"]), ("booked", "c2"))
         self.age(7200)
-        self.assertIn("booked", self.wrap())
+        self.assertIn("booked", self.wrap(chat="c2"))
 
     def test_abandoned_run_is_a_failure(self):
         self.launch()

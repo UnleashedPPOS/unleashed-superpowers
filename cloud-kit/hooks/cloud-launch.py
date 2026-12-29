@@ -146,7 +146,7 @@ def record(payload):
         if action == "run" and tid:
             old = jobs.get(tid)
             if old and old.get("state") == "working" and old.get("run") != body.get("session_id"):
-                jobs[f"{tid} {old['run']}"] = old  # both runs are live: keep watching the first one too
+                jobs[f"{tid} {old['run']}"] = old  # both are live; one never seen working is being retried, so replace it
             if not old and trig.get("cron_expression"):
                 return False
             jobs[tid] = {"name": str(trig.get("name") or (old or {}).get("name") or "")[:80],
@@ -170,7 +170,7 @@ def record(payload):
         if action in ("get", "update"):
             booked = parse_time((inp.get("body") or {}).get("run_once_at") or "") if action == "update" else None
             if booked and booked > now and trig.get("enabled") is not False:
-                job.update(state="booked", due=booked, seen=now, run="", note="", asked=False)
+                job.update(chat=payload.get("session_id"), state="booked", due=booked, seen=now, run="", note="", asked=False)
                 return True
             run = trig.get("last_run") or {}
             # another session than the one we know counts only when it fired after this launch
