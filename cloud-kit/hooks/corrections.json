@@ -272,14 +272,14 @@
    "bad": [
     "git push --force origin main",
     "git reset --hard HEAD~3",
-    "git branch -D feat/old", "git push origin +main", "git push -fu origin feat/x", "git branch --delete --force feat/old", "git branch -d -f feat/old", "git commit -m \"x\" -n", "git commit -nm \"x\""
+    "git branch -D feat/old", "git push origin +main", "git push -fu origin feat/x", "git branch --delete --force feat/old", "git branch -d -f feat/old", "git commit -m \"x\" -n", "git commit -nm \"x\"", "git commit -m \"a\n\nb\" -n", "git --no-pager commit -n -m x", "git -C \"a b\" commit -n", "git push -4f origin x", "git push --mirror", "git push origin \"+main\"", "git push origin +$BRANCH", "git branch -d -qf old", "git branch -df old"
    ],
    "good": [
     "git push --force-with-lease origin feat/x",
     "git push -u origin feat/x",
-    "git branch -d feat/merged", "git commit -am \"use head -n 5\"", "git commit -mnew-note", "git log origin/commit -n 5", "git commit -F notes-n.txt", "git push origin HEAD:feat/a+b", "git branch --delete feat/merged"
+    "git branch -d feat/merged", "git commit -am \"use head -n 5\"", "git commit -mnew-note", "git log origin/commit -n 5", "git commit -F notes-n.txt", "git push origin HEAD:feat/a+b", "git branch --delete feat/merged", "git commit -m \"say \\\"use -n\\\"\"", "git commit -m 'it'\\''s -n'", "git commit -m x # -n", "git commit-tree -n x", "git push origin main # +1", "git branch -f moved origin/main"
    ],
-   "pattern": "\\bgit\\b[^\\n;&|]*\\bpush\\b[^\\n;&|]*(?:--force(?![-\\w])|\\s-[a-zA-Z]*f[a-zA-Z]*\\b|\\s[\"\\']?\\+[\\w./])|--no-verify\\b|\\bgit(?:\\s+-[cC]\\s+\\S+)*\\s+commit\\b(?:[^\\n;&|\"\\']|\"[^\"\\n]*\"|\\'[^\\'\\n]*\\')*\\s-[aeipqsvz]*n[a-zA-Z]*\\b|\\bgit\\b[^\\n;&|]*\\breset\\b[^\\n;&|]*--hard\\b|\\bgit\\b[^\\n;&|]*\\bbranch\\b[^\\n;&|]*(?:\\s-[a-zA-Z]*D[a-zA-Z]*\\b|\\s(?:-d|--delete)\\b[^\\n;&|]*\\s(?:-f|--force)\\b|\\s(?:-f|--force)\\b[^\\n;&|]*\\s(?:-d|--delete)\\b|\\s-(?:df|fd)\\b)",
+   "pattern": "\\bgit\\b[^\\n;&|]{0,400}\\bpush\\b[^\\n;&|]{0,400}(?:--force(?![-\\w])|--mirror\\b|\\s[\"\\']?-[a-zA-Z0-9]*f[a-zA-Z]*\\b|\\s[\"\\']?\\+[A-Za-z$@])|--no-verify\\b|\\bgit(?:\\s+-[cC]\\s+(?:\"(?:\\\\.|[^\"\\\\])*\"|\\'[^\\']*\\'|[^\\s\"\\']+)|\\s+--no-pager)*\\s+commit(?![-\\w])(?:[^\\n;&|\"\\'\\\\#]|\\\\[\\s\\S]|\"(?:\\\\.|[^\"\\\\])*\"|\\'[^\\']*\\')*\\s[\"\\']?-[aeiopqsvz]*n[a-zA-Z]*\\b|\\bgit\\b[^\\n;&|]{0,400}\\breset\\b[^\\n;&|]{0,400}--hard\\b|\\bgit\\b[^\\n;&|]{0,400}\\bbranch\\b(?:[^\\n;&|]{0,400}\\s[\"\\']?-[a-zA-Z]*D[a-zA-Z]*\\b|(?=[^\\n;&|]{0,400}\\s(?:-[a-zA-Z]*d[a-zA-Z]*|--delete)(?![-\\w]))(?=[^\\n;&|]{0,400}\\s(?:-[a-zA-Z]*f[a-zA-Z]*|--force)(?![-\\w])))",
    "flags": ""
   },
   {
