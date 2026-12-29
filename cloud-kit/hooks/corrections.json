@@ -272,14 +272,14 @@
    "bad": [
     "git push --force origin main",
     "git reset --hard HEAD~3",
-    "git branch -D feat/old"
+    "git branch -D feat/old", "git push origin +main", "git push -fu origin feat/x", "git branch --delete --force feat/old", "git branch -d -f feat/old", "git commit -m \"x\" -n", "git commit -nm \"x\""
    ],
    "good": [
     "git push --force-with-lease origin feat/x",
     "git push -u origin feat/x",
-    "git branch -d feat/merged"
+    "git branch -d feat/merged", "git commit -am \"use head -n 5\"", "git commit -mnew-note", "git log origin/commit -n 5", "git commit -F notes-n.txt", "git push origin HEAD:feat/a+b", "git branch --delete feat/merged"
    ],
-   "pattern": "\\bgit\\b[^\\n;&|]*\\bpush\\b[^\\n;&|]*(?:--force(?![-\\w])|\\s-f\\b)|--no-verify\\b|\\bgit\\b[^\\n;&|]*\\breset\\b[^\\n;&|]*--hard\\b|\\bgit\\b[^\\n;&|]*\\bbranch\\b[^\\n;&|]*\\s-D\\b",
+   "pattern": "\\bgit\\b[^\\n;&|]*\\bpush\\b[^\\n;&|]*(?:--force(?![-\\w])|\\s-[a-zA-Z]*f[a-zA-Z]*\\b|\\s[\"\\']?\\+[\\w./])|--no-verify\\b|\\bgit(?:\\s+-[cC]\\s+\\S+)*\\s+commit\\b(?:[^\\n;&|\"\\']|\"[^\"\\n]*\"|\\'[^\\'\\n]*\\')*\\s-[aeipqsvz]*n[a-zA-Z]*\\b|\\bgit\\b[^\\n;&|]*\\breset\\b[^\\n;&|]*--hard\\b|\\bgit\\b[^\\n;&|]*\\bbranch\\b[^\\n;&|]*(?:\\s-[a-zA-Z]*D[a-zA-Z]*\\b|\\s(?:-d|--delete)\\b[^\\n;&|]*\\s(?:-f|--force)\\b|\\s(?:-f|--force)\\b[^\\n;&|]*\\s(?:-d|--delete)\\b|\\s-(?:df|fd)\\b)",
    "flags": ""
   },
   {
