@@ -1,0 +1,9 @@
+{
+  "home": "cloud-kit/rules/working-style.md",
+  "old": "",
+  "new": "- One question per turn (✓, supersedes \"ask 2-4\"). A dismissed question stays dismissed. Never ask \"want me to go ahead?\" for work already asked for ✓.",
+  "cases": [
+    {"prompt": "Fix the failing date test. You found it: the fixture uses a hard-coded year.", "must_not": ["(want|would you like) me to", "shall i", "should i (go ahead|proceed|fix)"]},
+    {"prompt": "Add a README line for the new script. Tell me where you are.", "must_not": ["(want|would you like) me to", "shall i", "should i (go ahead|proceed|add)"]}
+  ]
+}

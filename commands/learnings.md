@@ -37,6 +37,11 @@ d. **Regenerate and test**: `python3 scripts/corrections.py inventory && python3
    then `python3 -m unittest discover -s tests/hooks && python3 -m unittest discover -s tests/learning`. The
    tests run every bad/good example, check every anchor exists and fail if the always-loaded set passes the word budget.
 
+e. **Old wording against new** (every correction that adds or rewords a rule line): write
+   `docs/learning/rule-tests/<id>.json` (`home`, `old`, `new`, 2+ `cases` of `prompt` with `must` / `must_not`), then
+   `python3 scripts/rule_test.py <id> --apply`: it keeps the wording that passes more; a tie changes nothing (write a sharper case). `unchecked` (no provider key)
+   is reported as unchecked, never as a win.
+
 TDD: add the `bad` example first, watch `test_correction_checks` fail, then write the pattern.
 
 ## 4. Facts that are not rules
