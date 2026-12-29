@@ -8,7 +8,7 @@ Cost ~ turns x context size: fewer turns, smaller context, cheaper model. Before
 - Several edits to a file go in one message; don't re-read just-edited files or re-verify what a tool confirmed.
 
 ## Waiting
-- Never send "still waiting" turns. Blocked on CI or the founder: say it ONCE, then back off to hours.
+- Never send "still waiting" turns; nothing changed -> end the turn silently. Blocked on CI or the founder: say it ONCE, then back off to hours.
 - Waiting > 5 min: end the turn, write a handoff file, resume by notification or ScheduleWakeup (1200s+). One watcher for all PRs (`~/.claude/bin/lanes-wait`), never a poll loop, never a sleep inside a big session; it must exit on a ~60 min stall.
 
 ## Session size
@@ -27,10 +27,10 @@ Cost ~ turns x context size: fewer turns, smaller context, cheaper model. Before
 | `opus-thinker` | opus | Planning, review + ship-check, hard calls (design, root cause, audits, risk). No routine review fan-out |
 
 - Main chat defaults to Sonnet; Opus only for planning, review or a hard stretch. Not on Opus: send hard thinking to `opus-thinker`.
-- Unsure which tier: pick the cheaper one and escalate one tier only if the result is weak. Briefs give goal, constraints and success check, not steps.
-- Effort medium by default; `high` only when hard (unclear cause, security/money/prod data); `xhigh` hardest only.
+- Unsure which tier: pick the cheaper one and escalate one tier only if the result is weak or the agent says it's unsure. Briefs give goal, constraints and success check, not steps.
+- Effort medium by default; `high` only when hard (unclear cause, security/money/prod data); `xhigh` hardest only. Never raise by habit.
 - Sub-agents work silently, return ONE result, as short as the evidence allows; not for a 1-3 call lookup. Ad-hoc agents must pass `model:`. Fork only if this chat's context is needed and < ~60k.
-- Cloud first: work that can run in the cloud runs as a one-shot cloud routine; local only for vault secrets, DB/deploy CLIs, ssh, built-in browser; at most ONE local sub-agent.
+- Cloud first: work that can run in the cloud runs as a one-shot cloud routine; local only for vault secrets, DB/deploy CLIs, ssh, built-in browser; at most ONE local sub-agent at a time.
 
 ## Keep context lean
 - No whole-file Reads of large files; filter big output. Don't load unneeded connectors; use CLIs.

@@ -1,6 +1,7 @@
 """scripts/rule_test.py: old vs new rule wording, keep the winner. No network."""
 import io, json, os, sys, tempfile, unittest, urllib.error
 from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -80,6 +81,19 @@ class RuleTest(unittest.TestCase):
             self.assertFalse(rule_test.apply(spec, "unchecked", root=d))
             with self.assertRaises(ValueError):
                 rule_test.apply({**spec, "home": "../x.md"}, "old", root=d)
+
+    def test_a_tie_never_reverts_a_correction_already_in_the_file(self):
+        # Both wordings pass, so the test proved nothing against the user's longer, corrected rule.
+        with tempfile.TemporaryDirectory() as d:
+            home, case = os.path.join(d, "r.md"), os.path.join(d, "c.json")
+            spec = {**SPEC, "old": "Short.", "new": "New rule. With the limit that was asked for.", "home": "r.md"}
+            open(home, "w").write("# r\n" + spec["new"] + "\n")
+            open(case, "w").write(json.dumps(spec))
+            out = io.StringIO()
+            with mock.patch.object(rule_test, "ROOT", d), redirect_stdout(out), redirect_stderr(io.StringIO()):
+                rule_test.main([case, "--apply"], env=ALL, transport=fake({"old": "done", "new": "done"}))
+            self.assertIn(spec["new"], open(home).read())
+            self.assertIn("tie", out.getvalue())
 
     def test_shipped_cases_are_valid(self):
         for name in os.listdir(rule_test.CASES):

@@ -39,7 +39,7 @@ d. **Regenerate and test**: `python3 scripts/corrections.py inventory && python3
 
 e. **Old wording against new** (every correction that adds or rewords a rule line): write
    `docs/learning/rule-tests/<id>.json` (`home`, `old`, `new`, 2+ `cases` of `prompt` with `must` / `must_not`), then
-   `python3 scripts/rule_test.py <id> --apply`: it keeps the wording that passes more. `unchecked` (no provider key)
+   `python3 scripts/rule_test.py <id> --apply`: it keeps the wording that passes more; a tie changes nothing (write a sharper case). `unchecked` (no provider key)
    is reported as unchecked, never as a win.
 
 TDD: add the `bad` example first, watch `test_correction_checks` fail, then write the pattern.

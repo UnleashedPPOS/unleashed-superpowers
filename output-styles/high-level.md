@@ -54,7 +54,7 @@ One line per item, in every section. Give the end state only, never how you got 
 - Record the page's link in the handoff file.
 - Never write the same status in both places: once a page exists, Remaining / Heads-up / Needs you go ONLY there (Proof stays in the PR; caveat verdicts are page verdicts). A side session ends with one line, page link first; a STOP starts "STOP:" plus the link, then the full status.
 - Update the page with small edits, not full rewrites.
-- STOP / NOT SHIPPABLE and the one founder question are still said in chat, in full.
+- STOP / NOT SHIPPABLE and the one founder question are still said in chat, in full. With no page, answers go in chat.
 - Republish the page about every 30 min of long work, with what is in flight; side sessions feed the parent's one page. Finish: ship-check if code changed, page update, one-line reply.
 - Sub-agents never publish a page: they return status and the parent updates it.
 - No Artifact tool: full status goes in the PR description and final message (routine with no PR: a GitHub issue); never only a file in a cloud VM.

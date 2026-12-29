@@ -10,8 +10,9 @@ Case file (docs/learning/rule-tests/<id>.json):
 Each case is answered --repeats times under each wording by ONE provider (so the comparison is fair):
 AWS Bedrock, then Groq, then Anthropic Haiku (the repo's LLM rule; no other provider). A provider that
 fails restarts the whole run on the next one. No key, or every provider failing: "unchecked", never a guess.
-Winner: more passes. A tie keeps the old wording, unless the new one is shorter or there was no old one.
---apply writes the winner into the case's home file.
+Winner: more passes. A tie counts as the old wording, unless the new one is shorter or there was no old one.
+--apply writes the winner into the case's home file. A tie never puts the old wording back: it proves
+nothing against a correction that is already in the file.
 
 Exit: 0 decided, 1 both fail every case, 2 bad case file, 3 unchecked. Standard library only.
 Groq never gets health or journal content, so don't put any in a case.
@@ -145,8 +146,9 @@ def main(argv=None, env=None, transport=http):
         with open(path, encoding="utf-8") as f:
             spec = json.load(f)
         result = run(spec, max(1, a.repeats), env, transport)
+        tie = result["verdict"] == "old" and result["old"] == result["new"]
         if a.apply:
-            result["changed"] = apply(spec, result["verdict"])
+            result["changed"] = False if tie else apply(spec, result["verdict"])
     except (OSError, ValueError, re.error) as e:
         print(f"rule-test: bad case: {e}", file=sys.stderr)
         return 2
@@ -157,6 +159,8 @@ def main(argv=None, env=None, transport=http):
     else:
         keep = {"old": "keep the OLD wording", "new": "keep the NEW wording",
                 "neither": "both failed every case: rewrite the rule"}[result["verdict"]]
+        if tie:
+            keep = "a tie, so the test can't tell them apart: file left as it is, write a sharper case"
         print(f"old {result['old']}/{result['total']}, new {result['new']}/{result['total']} "
               f"({result['provider']}): {keep}" + (" (file updated)" if result.get("changed") else ""))
     return {"unchecked": 3, "neither": 1}.get(result["verdict"], 0)
