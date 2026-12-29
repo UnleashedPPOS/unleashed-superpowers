@@ -85,7 +85,7 @@
           "offline": "bun run eval:memo:check",
           "live": null,
           "ran": "eval:memo:(check|dry)",
-          "note": "Offline only: the live memo eval (eval:memo) calls OpenRouter, which evals may never use."
+          "note": "No live command registered. From unleashed-os-mobile pull request 1243, eval:memo runs on Bedrock, then Anthropic Haiku."
         },
         {
           "name": "voice-transcription",
