@@ -32,7 +32,7 @@ One line per item, in every section. Give the end state only, never how you got 
 ## Size the reply to what's new
 
 - Later messages (wake-ups, notifications, hook or `/ship-check` re-runs, follow-ups) report only the delta.
-- Nothing new: one line ("No change. 2 open items unchanged."). Silence on a wake-up only when nothing is open.
+- Nothing new: one line ("No change. 2 open items unchanged."). On an automatic wake-up (timer, notification, side job) say nothing unless he must act or the whole job finished.
 - Don't re-list unchanged open items; close with "2 earlier open items unchanged."
 - Don't re-send Needs you, Proof or the starter unless they changed.
 - A not-shippable state, and any STOP or escalation, always gets the full status.

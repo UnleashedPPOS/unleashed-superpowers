@@ -18,6 +18,17 @@ case "${HIGH_LEVEL_MODE:-}" in
   *) [ -f "$flag" ] || exit 0 ;;
 esac
 
+# The High-Level output style is already on in the user's settings: Claude Code loads the same text
+# itself, at the start and after every compaction. Printing it again cost ~4,000 tokens each time.
+# A project that sets its own style gets the full text, because Claude Code won't load this one there.
+ours='"outputStyle"[[:space:]]*:[[:space:]]*"(unleashed-superpowers:)?High-Level"'
+project="${CLAUDE_PROJECT_DIR:-$PWD}/.claude"
+other=$(cat "$project/settings.json" "$project/settings.local.json" 2>/dev/null | grep '"outputStyle"' | grep -Ev "$ours")
+if [ -z "$other" ] && grep -Eq "$ours" "${HOME:-}/.claude/settings.json" 2>/dev/null; then
+  echo "High-Level mode is ON for this session (turn off with /high-level-mode off). Follow the High-Level output style for every reply."
+  exit 0
+fi
+
 root="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 style="$root/output-styles/high-level.md"
 [ -f "$style" ] || exit 0

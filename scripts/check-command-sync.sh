@@ -54,17 +54,19 @@ check_no_duplicated_phase_headers() {
 check_wrapper_is_thin "commands/red-team.md" "skills/red-team/SKILL.md" 20
 check_wrapper_is_thin "commands/dod.md" "skills/definition-of-done/SKILL.md" 20
 
+check_wrapper_is_thin "commands/ship-check.md" "skills/definition-of-done/ship-check.md" 20
+
 check_no_duplicated_phase_headers "commands/red-team.md" "skills/red-team/SKILL.md"
 
-# ship-check.md is intentionally long (Stage 1 is its own content), but its
+# The ship-check gate file is intentionally long (Stage 1 is its own content), but its
 # Stage 2 / Stage 3 sections must reference the skills rather than restate
 # their phase headers.
-if ! grep -q "skills/red-team/SKILL.md" commands/ship-check.md; then
-  echo "FAIL: commands/ship-check.md does not reference skills/red-team/SKILL.md for Stage 2"
+if ! grep -q "skills/red-team/SKILL.md" skills/definition-of-done/ship-check.md; then
+  echo "FAIL: skills/definition-of-done/ship-check.md does not reference skills/red-team/SKILL.md for Stage 2"
   fail=1
 fi
-if ! grep -q "skills/definition-of-done/SKILL.md" commands/ship-check.md; then
-  echo "FAIL: commands/ship-check.md does not reference skills/definition-of-done/SKILL.md for Stage 3"
+if ! grep -q "skills/definition-of-done/SKILL.md" skills/definition-of-done/ship-check.md; then
+  echo "FAIL: skills/definition-of-done/ship-check.md does not reference skills/definition-of-done/SKILL.md for Stage 3"
   fail=1
 fi
 

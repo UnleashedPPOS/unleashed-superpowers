@@ -29,7 +29,7 @@ class MonthlyPrune(unittest.TestCase):
     def test_opus_and_never_fable(self):
         _, inp, _ = booked()
         models = model_guard.models(inp["body"])
-        self.assertEqual(models, ["claude-opus-5-5"])
+        self.assertEqual(models, ["claude-opus-5-6"])
         bad = copy.deepcopy(inp)
         bad["body"]["job_config"]["ccr"]["session_context"]["model"] = "claude-fable-5-2"
         self.assertIsNotNone(model_guard.check("RemoteTrigger", bad), "guard must deny the Fable variant")

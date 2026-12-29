@@ -5,6 +5,7 @@ cloud-kit/agents/sonnet-builder.md
 cloud-kit/hooks/archive-ready-gate.py
 cloud-kit/hooks/auto-ship-check.py
 cloud-kit/hooks/chief-cloud-report.py
+cloud-kit/hooks/cloud-launch.py
 cloud-kit/hooks/context-size-nudge.py
 cloud-kit/hooks/correction-checks.py
 cloud-kit/hooks/corrections.json
@@ -41,6 +42,7 @@ skills/authoring-ios-shortcuts/SKILL.md
 skills/council/SKILL.md
 skills/council/decisions.md
 skills/definition-of-done/SKILL.md
+skills/definition-of-done/ship-check.md
 skills/designing-ai-systems/SKILL.md
 skills/document-feature-module/SKILL.md
 skills/founder-handoffs/SKILL.md

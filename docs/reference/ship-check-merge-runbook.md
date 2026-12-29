@@ -1,6 +1,6 @@
 # /ship-check — Phase 6 merge runbook 6.1–6.6 (reference)
 
-Read by `commands/ship-check.md` Phase 6 before the first merge. Mandatory every time Phase 6 runs.
+Read by `skills/definition-of-done/ship-check.md` Phase 6 before the first merge. Mandatory every time Phase 6 runs.
 
 **6.1 In-scope PRs:** `gh pr list --state open --search "author:@me head:<branch>"`, or cross-reference `git log <session-start-sha>..HEAD` with `gh pr list --state open --json number,headRefName`. Merge only PRs whose commits are yours alone and from this session (re-check authorship). Unrelated PRs, or PRs carrying others' commits, need an explicit user go-ahead.
 

@@ -268,6 +268,7 @@
    "action": "ask",
    "check": "regex",
    "message": "Destructive git operation: the founder confirms these first.",
+   "cloud": "Safe ways: start clean on a new branch with `git fetch origin && git switch -c <new-branch> origin/main` (commit or keep your work first); delete a merged branch with `git branch -d`; push a rebased branch of your own with `git push --force-with-lease` (never main); fix what a git hook complains about.",
    "bad": [
     "git push --force origin main",
     "git reset --hard HEAD~3",
@@ -963,11 +964,11 @@
   },
   {
    "id": "fresh-chat-next-job",
-   "rule": "Start the next job in a fresh chat with a handoff.",
+   "rule": "One job per chat: small asks here, each big one as its own cloud job with a handoff note.",
    "source": "rules/token-discipline.md",
    "class": "prose",
    "home": "cloud-kit/rules/token-discipline.md",
-   "anchor": "Start the NEXT job in a fresh chat"
+   "anchor": "**One job per chat.**"
   },
   {
    "id": "model-table",

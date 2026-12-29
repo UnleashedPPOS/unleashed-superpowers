@@ -13,7 +13,8 @@ Cost ~ turns x context size: fewer turns, smaller context, cheaper model. Before
 
 ## Session size
 - Context size is never a reason to defer, descope or skip. Never tell the founder you're "keeping the session small" ✓.
-- No new chat per small task; group work, keep chats lean. Unattended work runs through auto-compactions; never stop or ask for a new chat over big context (the 4-compaction hook means a fresh chat for the NEXT job). Start the NEXT job in a fresh chat (handoff + starter) once this one is done or blocked.
+- **One job per chat.** Several asks in one message: make one list, do the small ones here (no new chat per small task), start each big one as its own cloud job, pass on later additions, keep the list. Steps: `where-work-runs`, Pass 4.
+- Never stop or ask for a new chat over big context; unattended work runs through auto-compactions.
 - autoCompactWindow is 300000; don't raise it or commit another number in a repo ✓.
 
 ## Models and delegation
@@ -30,7 +31,7 @@ Cost ~ turns x context size: fewer turns, smaller context, cheaper model. Before
 - Unsure which tier: pick the cheaper one and escalate one tier only if the result is weak or the agent says it's unsure. Briefs give goal, constraints and success check, not steps.
 - Effort medium by default; `high` only when hard (unclear cause, security/money/prod data); `xhigh` hardest only. Never raise by habit.
 - Sub-agents work silently, return ONE result, as short as the evidence allows; not for a 1-3 call lookup. Ad-hoc agents must pass `model:`. Fork only if this chat's context is needed and < ~60k.
-- Cloud first: work that can run in the cloud runs as a one-shot cloud routine; local only for vault secrets, DB/deploy CLIs, ssh, built-in browser; at most ONE local sub-agent at a time.
+- Cloud first: work that can run in the cloud runs as a one-shot cloud routine, and you check each really started; local only for vault secrets, DB/deploy CLIs, ssh, built-in browser; at most ONE local sub-agent at a time.
 
 ## Keep context lean
 - No whole-file Reads of large files; filter big output. Don't load unneeded connectors; use CLIs.

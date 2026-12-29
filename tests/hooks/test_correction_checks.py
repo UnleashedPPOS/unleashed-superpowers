@@ -289,6 +289,29 @@ class EventTest(TempHome):
                          "tool_input": {"command": "git push --force origin main"}})
         self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "ask")
 
+    def cloud(self, command):
+        with mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE": "true"}):
+            return self.call({"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}})
+
+    def test_cloud_never_asks(self):
+        """Seven cloud runs froze on this question in December 2026: nobody can answer it there."""
+        for cmd in ("git reset -q --hard origin/main", "git branch -D x", "git push -q -f origin x",
+                    "git reset --hard  # correction-ok: risky-git-ask"):
+            out = self.cloud(cmd)["hookSpecificOutput"]
+            self.assertEqual(out["permissionDecision"], "deny", cmd)
+            self.assertIn("git switch -c", out["permissionDecisionReason"])
+            self.assertNotIn("correction-ok", out["permissionDecisionReason"])
+
+    def test_cloud_allows_the_safe_ways_it_names(self):
+        for cmd in ("git fetch origin && git switch -c fix/x origin/main", "git branch -d x",
+                    "git push --force-with-lease origin x"):
+            self.assertIsNone(self.cloud(cmd), cmd)
+
+    def test_every_ask_check_has_a_cloud_way_round(self):
+        for e in REG:
+            if e.get("action") == "ask":
+                self.assertTrue(e.get("cloud"), e["id"])
+
     def test_pre_tool_write_and_multiedit(self):
         out = self.call({"hook_event_name": "PreToolUse", "tool_name": "MultiEdit",
                          "tool_input": {"file_path": "src/pages/Home.tsx", "edits": [{"old_string": "a", "new_string": "The Uber for coaches"}]}})
