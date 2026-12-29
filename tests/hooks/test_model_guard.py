@@ -7,7 +7,7 @@ import json, os, subprocess, sys, unittest
 
 HOOK = os.path.join(os.path.dirname(__file__), "..", "..", "cloud-kit", "hooks", "model-guard.py")
 CAP_LINE = "Sub-agent budget: at most 3, Sonnet/Haiku only; reuse one via SendMessage."
-LONG = "Build lane for the AI-native roadmap. " * 10  # >200 chars, like a real lane prompt
+LONG = "Build lane for the AI-native roadmap. Unattended: nobody can approve a prompt. " * 10  # >200 chars, like a real lane prompt
 
 
 def run(tool, inp, env=None):
@@ -21,7 +21,7 @@ def run(tool, inp, env=None):
     return out["permissionDecisionReason"]
 
 
-def routine(model="claude-sonnet-5-5", prompt=LONG + CAP_LINE, name="AI-native M3: evals", action="create"):
+def routine(model="claude-sonnet-5-6", prompt=LONG + CAP_LINE, name="AI-native M3: evals", action="create"):
     ctx = {"allowed_tools": ["Bash"], "sources": []}
     if model is not None:
         ctx["model"] = model
@@ -59,7 +59,23 @@ class ModelGuardTest(unittest.TestCase):
         self.assertIsNone(run("RemoteTrigger", routine()))
 
     def test_review_routine_on_opus_allowed(self):
-        self.assertIsNone(run("RemoteTrigger", routine(model="claude-opus-5-5", name="R1 review: AI-native M1-M4")))
+        self.assertIsNone(run("RemoteTrigger", routine(model="claude-opus-5-6", name="R1 review: AI-native M1-M4")))
+
+    # --- a cloud run must never wait for a person (founder 2026-12-29) ---
+    def test_prompt_must_say_unattended(self):
+        bad = routine(prompt=LONG.replace("Unattended: nobody can approve a prompt. ", "") + "At most 2 sub-agents.")
+        self.assertIn("Unattended: nobody can approve", run("RemoteTrigger", bad))
+        self.assertIsNone(run("RemoteTrigger", dict(bad, action="update")))  # old routines stay editable
+
+    def test_asking_tools_denied(self):
+        r = routine()
+        r["body"]["job_config"]["ccr"]["session_context"]["allowed_tools"] = ["Bash", "AskUserQuestion"]
+        self.assertIn("AskUserQuestion", run("RemoteTrigger", r))
+
+    def test_missing_allowed_tools_denied(self):
+        r = routine()
+        del r["body"]["job_config"]["ccr"]["session_context"]["allowed_tools"]
+        self.assertIn("allowed_tools", run("RemoteTrigger", r))
 
     def test_enable_only_update_allowed(self):
         self.assertIsNone(run("RemoteTrigger", {"action": "update", "trigger_id": "t", "body": {"enabled": False}}))

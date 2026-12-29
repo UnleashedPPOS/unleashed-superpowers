@@ -268,6 +268,7 @@
    "action": "ask",
    "check": "regex",
    "message": "Destructive git operation: the founder confirms these first.",
+   "cloud": "Safe ways: start clean with `git fetch origin && git switch -C <branch> origin/main`; delete a merged branch with `git branch -d`; push a rebased branch with `git push --force-with-lease`; fix what a git hook complains about.",
    "bad": [
     "git push --force origin main",
     "git reset --hard HEAD~3",

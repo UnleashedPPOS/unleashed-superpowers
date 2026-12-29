@@ -14,6 +14,8 @@ Denies (with the reason shown to the model so it can fix the call):
      non-Opus model.
   4. RemoteTrigger create/update whose prompt does not state a sub-agent cap
      ("at most 3 sub-agents", "no sub-agents", "sub-agent budget: max 2", ...).
+  5. RemoteTrigger create that could stop and wait for a person (founder 2026-12-29): no
+     allowed_tools, a tool that asks him something, or a prompt that does not say it is unattended.
 
 Anything else passes. Fails OPEN on unreadable input (a guard bug must not block every tool);
 tests in tests/hooks/test_model_guard.py prove each deny fires. Emergency off switch for the
@@ -25,6 +27,8 @@ GUARDED = re.compile(r"^(Agent|Task|RemoteTrigger|Workflow|mcp__ccd_session__sta
 FABLE = re.compile(r"fable", re.I)
 SCRIPT_FABLE = re.compile(r"""model\s*[:=]\s*['"`][^'"`]*fable""", re.I)
 REVIEW_NAME = re.compile(r"ship-?check|\breview(er)?\b|\bred-?team\b|^R\d+\b", re.I)
+ASKS_HIM = re.compile(r"AskUserQuestion|ExitPlanMode|EnterPlanMode")
+UNATTENDED = re.compile(r"\bunattended\b|nobody can (?:approve|answer)|no one can (?:approve|answer)", re.I)
 HELPER = r"(?:sub-?agents?|helper[- ]agents?|helpers)"
 LIMIT = r"(?:at most|max(?:imum)?|(?:no|not|never) (?:use )?more than|up to|cap(?:ped)?(?: of| at)?|limit(?:ed)?(?: of| to)?|≤|<=)"
 CAP = re.compile(
@@ -61,12 +65,30 @@ def prompts(inp):
     return out
 
 
+def unattended(body, texts):
+    """Deny reason when a cloud run could stop and wait for a person, else None."""
+    tools = [v for p, v in walk(body) if p and p[-1] == "allowed_tools" and isinstance(v, str)]
+    if not tools:
+        return ("model-guard: no allowed_tools (job_config.ccr.session_context.allowed_tools), so the run can stop on "
+                "an approval nobody will give. List what it needs, e.g. "
+                '["Bash","Read","Write","Edit","Glob","Grep"].')
+    asking = sorted({t for t in tools if ASKS_HIM.search(t)})
+    if asking:
+        return (f"model-guard: {', '.join(asking)} waits for the founder and nobody is there in a cloud run. "
+                "Take it out of allowed_tools; open questions go under Needs you in the PR.")
+    if texts and not any(UNATTENDED.search(t) for t in texts):
+        return ("model-guard: the prompt does not say the run is unattended. Add this line and retry: "
+                "'Unattended: nobody can approve a prompt. If a step is refused, use a safe way round or leave it, "
+                "finish the rest and list it under Needs you in the PR. Use full literal paths in rm.'")
+    return None
+
+
 def check(tool, inp):
     """Return a deny reason, or None to allow."""
     for m in models(inp):
         if FABLE.search(m):
             return (f"model-guard: '{m}' is Fable. Policy (HARD, 2026-11-16): plan in Opus, build in "
-                    "claude-sonnet-5-5 (Haiku for mechanical work), review + ship-check in claude-opus-5-5. "
+                    "claude-sonnet-5-6 (Haiku for mechanical work), review + ship-check in claude-opus-5-6. "
                     "Never Fable for lanes, routines or sub-agents. Change the model and retry.")
     if tool == "Workflow":
         script = inp.get("script") or ""
@@ -80,18 +102,18 @@ def check(tool, inp):
     ms = models(body)
     if not ms:
         return ("model-guard: this routine has no explicit model (job_config.ccr.session_context.model); "
-                "the account default could be Fable. Set claude-sonnet-5-5 for a build lane or "
-                "claude-opus-5-5 for review / ship-check.")
+                "the account default could be Fable. Set claude-sonnet-5-6 for a build lane or "
+                "claude-opus-5-6 for review / ship-check.")
     name = str(body.get("name") or "")
     if REVIEW_NAME.search(name) and not any("opus" in m.lower() for m in ms):
         return (f"model-guard: '{name}' is a review / ship-check routine but runs on {ms[0]}. "
-                "Policy: review and ship-check run on Opus (claude-opus-5-5).")
+                "Policy: review and ship-check run on Opus (claude-opus-5-6).")
     texts = prompts(body)
     if texts and not any(CAP.search(t) for t in texts):
         return ("model-guard: the routine prompt does not state a sub-agent cap. Every lane prompt says "
                 "its budget, e.g. 'Sub-agent budget: at most 3, Sonnet/Haiku only, reuse one via "
                 "SendMessage instead of spawning new ones' (or 'no sub-agents'). Add it and retry.")
-    return None
+    return unattended(body, texts) if inp.get("action") == "create" else None
 
 
 def main():

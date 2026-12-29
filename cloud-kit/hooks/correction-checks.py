@@ -185,12 +185,34 @@ def state_path(payload, name):
     return os.path.join(d, f"{name}-{sid}.json")
 
 
+def in_cloud():
+    return os.environ.get("CLAUDE_CODE_REMOTE", "").lower() == "true"
+
+
+OVERRIDE = re.compile(r"correction-ok:\s*[\w-]+")
+
+
+def deny(reason):
+    return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                   "permissionDecisionReason": reason}}
+
+
 def pre_tool(payload):
     s = tool_surface(payload.get("tool_name"), payload.get("tool_input"))
     if not s:
         return None
     surface, text, path = s
-    hits = lib.evaluate(surface, text, {"path": path, "cwd": payload.get("cwd") or ""}, actions=("block", "ask"))
+    ctx = {"path": path, "cwd": payload.get("cwd") or ""}
+    hits = lib.evaluate(surface, text, ctx, actions=("block", "ask"))
+    if in_cloud():  # an "ask" would freeze the run for good: refuse it, with the safe way round
+        asks = lib.evaluate(surface, OVERRIDE.sub("", text), ctx, actions=("ask",))
+        if asks:
+            lib.log_hits(asks, surface)
+            return deny("[correction-check] Refused: this needs the founder's OK and nobody can approve in a cloud run. "
+                        "Do not retry it or work around it.\n" + lib.describe(asks) + "\n" +
+                        "\n".join(e["cloud"] for e, _ in asks if e.get("cloud")) +
+                        "\nIf it truly cannot be done another way, leave it, finish the rest, and list it under "
+                        "Needs you in the PR.")
     lib.log_hits(hits, surface)
     if not hits:
         return None
