@@ -101,6 +101,8 @@ To make it permanent, run **`/high-level-mode on`** once. That writes a flag fil
 
 ## Continuous learning
 
+The eval registry (`cloud-kit/hooks/eval-gate.json`) notes that the mobile memo eval runs on Bedrock, then Haiku, from unleashed-os-mobile pull request 1243.
+
 Founder corrections are enforced, not just written down. [`cloud-kit/hooks/corrections.json`](cloud-kit/hooks/corrections.json) holds every correction from the always-loaded rules, classified as a **check** (run by [`correction-checks.py`](cloud-kit/hooks/correction-checks.py) on tool calls, the final reply and the founder's prompt: credentials, OpenRouter outside the OS app, "X for Y" brand copy, time estimates, unverified links, status in chat and more), an **eval** case under `evals/`, or **prose** with one home. [`docs/learning/corrections-inventory.md`](docs/learning/corrections-inventory.md) is the generated table; `docs/learning/unenforced.md` lists what is still prose-only; [`docs/learning/monthly-prune.md`](docs/learning/monthly-prune.md) is the monthly routine (booking definition: `monthly-prune.routine.json`). The always-loaded rules are capped by [`docs/learning/budget.json`](docs/learning/budget.json) and a test fails if they grow past it.
 
 Rule testing: [`scripts/rule_test.py`](scripts/rule_test.py) runs a correction's example cases under the old and the new rule wording and keeps the better one (`unchecked` without a provider key). Statistics: `python3 scripts/stats.py` reads your own session records and reports, in plain English, requests right first time, list-price cost and working time. The `rule-details` skill holds the full text behind the short always-loaded rules.
