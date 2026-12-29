@@ -12,7 +12,8 @@ Checks that never fire are retired or justified. Prose corrections the founder k
 checks or evals.
 
 Constraints: no API keys and no live LLM calls. Model: Opus. Sub-agent budget: at most 1, Sonnet only,
-never Fable. Never raise docs/learning/budget.json without the founder. Keep a never-fired check when the
+never Fable. Unattended: nobody can approve a prompt; if a step is refused, use a safe way round or leave it
+and say so in the PR. Never raise docs/learning/budget.json without the founder. Keep a never-fired check when the
 mistake is rare but costly (credentials, OpenRouter, deleting test accounts).
 
 Input: python3 scripts/corrections.py prune (never-fired checks, stale dated facts, unclassified

@@ -86,7 +86,7 @@ Totals: 112 corrections; 41 checks, 10 evals, 61 prose. Always-loaded word count
 | `cheaper-tier-first` | Unsure of tier: cheaper first, escalate one tier on weak results. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md |
 | `cloud-first` | Cloud first; at most one local sub-agent. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md |
 | `effort-medium` | Effort medium by default; high only when genuinely hard. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md |
-| `fresh-chat-next-job` | Start the next job in a fresh chat with a handoff. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md |
+| `fresh-chat-next-job` | One job per chat: small asks here, each big one as its own cloud job with a handoff note. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md |
 | `goal-shaped-briefs` | Lane, routine and sub-agent briefs state goal, constraints and the success check, not step lists. | prose | prose | `cloud-kit/rules/token-discipline.md` | council audit 2026-11-16 section 5 (goal-shaped briefs) |
 | `lean-context` | No whole-file reads of big files; filter output; CLIs over connectors. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md |
 | `model-table` | Plan in Opus, build in Sonnet (Haiku for mechanical), review and ship-check in Opus. | prose | prose | `cloud-kit/rules/token-discipline.md` | rules/token-discipline.md (founder HARD RULE 2026-11-16) |

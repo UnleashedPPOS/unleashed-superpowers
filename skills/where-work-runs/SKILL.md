@@ -1,6 +1,6 @@
 ---
 name: where-work-runs
-description: "Where each kind of work runs (cloud sandbox, Netcup server, laptop), what to do when one is at its limit, CI waiting and merge trains, routines (RemoteTrigger) and disk hygiene. Use before heavy work (test suites, installs, builds, Docker, deno), when waiting on CI or PR checks, when scheduling or re-templating routines, when the laptop or server is slow or full, or when the words Netcup, cloud routine, RemoteTrigger, lanes-wait, merge train, load, swap or disk space come up. SKIP for a quick edit or lookup."
+description: "Where each kind of work runs (cloud sandbox, Netcup server, laptop), what to do when one is at its limit, CI waiting and merge trains, routines (RemoteTrigger) and disk hygiene. Also how to split a long dictated message into jobs and make sure a cloud job really started. Use when one message holds several asks, before starting a cloud job, before heavy work (test suites, installs, builds, Docker, deno), when waiting on CI or PR checks, when scheduling or re-templating routines, when the laptop or server is slow or full, or when the words Netcup, cloud routine, RemoteTrigger, lanes-wait, merge train, load, swap or disk space come up. SKIP for a quick edit or lookup."
 ---
 
 # Where work runs
@@ -14,6 +14,7 @@ Three places, each with hard limits measured 2026-11-12 (memory `reference-where
 - Before a test suite, install, build, Docker build or deno test.
 - Waiting on CI, merging a queue, or scheduling a routine.
 - A machine looks slow, full or rate-limited.
+- One message asks for several things, or a job is about to start in the cloud.
 
 ## Mandatory checklist
 
@@ -35,23 +36,43 @@ Three places, each with hard limits measured 2026-11-12 (memory `reference-where
 4. **All three full:** production fixes, then merges, then everything else waits. Report once what is parked and why.
 5. Never fix overload by deleting volumes, rollback-tagged images or stopped product containers, or by touching Arena.
 
+### Pass 4: split the message, one job per chat (founder 2026-12-29)
+He dictates many asks at once. A chat that does them all re-reads everything on every step, so the chat he talks to stays small and the big jobs run elsewhere.
+1. Write every ask on one list (the status page if there is one, else the task list). Merge duplicates, keep his order, drop nothing.
+2. **Small** (a question, one edit, a handful of calls): do it here, now.
+3. **Big** (its own branch, PR or research): start it as its own cloud job with the brief below. It gets only its own ask, not the whole message. Two asks that touch the same files are one job.
+4. **Big but tied to this Mac** (vault secrets, deploys, ssh, the browser, the phone build): do it here, one at a time, or in its own chat; never more than two local jobs at once.
+5. At most 3 cloud launches at a time ("Too many tasks at once" kills the start); start the next when one finishes.
+6. When he adds something later, send it to the job it belongs to (a follow-up run on the same branch); don't redo that job here.
+7. Each job ends with a handoff note in its PR body: what is done, what is left, what needs him. This chat checks the PR, not just the note, then updates the one list.
+
+### Pass 5: make sure a cloud job really started
+Seven runs sat frozen in December 2026 on an approval question nobody saw, and others never got a machine.
+1. **Before:** give explicit `allowed_tools` with nothing that asks him, and the unattended line from the brief. `model-guard.py` refuses the launch otherwise. Pass `clear_mcp_connections: true` unless the job needs a connector.
+2. **Start now:** `create` with a far-off `run_once_at`, then `run`; keep the `session_id` it returns. A booked time can fire 5 to 10 minutes late.
+3. **Check once, a few minutes later:** `get_run_log`. Tool calls in the log mean it is working. "Allocating sandbox" and nothing else, `env[error]` or a `permission prompt` as the last line mean it is not.
+4. **Not working:** "Too many tasks at once" → `run` it again once another finishes. Permission prompt → fix the brief so it isn't needed, then `run` again. Usage limit → one line in `deferred-work.md` with the reset time.
+5. `cloud-launch.py` keeps the ledger from these calls and stops the wrap-up once if a job was never seen working. The progress guardian sweeps the rest (`cloud-launch.py --open`).
+6. Tell him a job is running only after step 3.
+
 ## Catalogue: CI and merging
 - One blocking watcher: `~/.claude/bin/lanes-wait OWNER/REPO#N ...` in the background (exit 0 any change, 2 timeout, 1 gh failed); `--once` = one snapshot; `--comments '^R[0-9]+ (review|follow-up)'` also wakes on review verdicts. It must exit on a ~60 min stall (2026-10-01 one sat 9h on a frozen box).
 - One consolidated check for all lanes at most every 30+ min.
 - Cloud lanes never wait on self-hosted CI: they make PRs ready and a local merger merges (`~/.claude/bin/pr-auto-merge`). More than 10 PRs queued → one merge-train PR per repo labelled `ci:priority` (memory `merge-train-playbook`).
 
 ## Catalogue: briefs (lanes, routines, sub-agents; council audit 2026-11-16)
-A brief states the outcome and the bar, not the steps. The agent picks the steps, because a step list goes stale as soon as the code turns out different from what its writer pictured. Use four parts under a four-line Heads-up (skill `heads-up-block`):
+A brief states the outcome and the bar, not the steps. The agent picks the steps, because a step list goes stale as soon as the code turns out different from what its writer pictured. Use these parts under a four-line Heads-up (skill `heads-up-block`):
 ```text
 Heads-up: missing <...> | could go wrong <...> | already exists <...> | newer or better <...> (`none found` where nothing real).
 Goal: <the outcome, in the founder's words, and why it matters>.
 Constraints: money <spend cap; OpenRouter only in the OS app>; safety <prod data, merge or not, secrets, destructive git>; model policy <model; sub-agent budget: at most N, Sonnet build, Haiku mechanical, Opus review, never Fable>.
 Done when: <the check that proves it: a command and its expected result, an eval score, a PR state, a screenshot>.
+Unattended: nobody can approve a prompt. If a step is refused, use a safe way round or leave it, finish the rest and list it under Needs you in the PR. Use full literal paths in rm.
 Report: <where the result goes (PR body, status page link), as short as the evidence allows>. Context: <repo, files, links, what is ruled out>.
 ```
 - Give steps only where the order is itself a constraint (migration before deploy), or for mechanical Haiku jobs, which name the exact files and change.
 - If you can't write a check that proves success, you don't understand the task well enough to hand it off. Work out the check first.
-- Routine prompts use the same shape, and model-guard checks their model and cap. Examples: the migration routine in `llm-provider-chain` and `docs/learning/monthly-prune.md`.
+- Routine prompts use the same shape, and model-guard checks their model, cap, tools and unattended line. Examples: the migration routine in `llm-provider-chain` and `docs/learning/monthly-prune.md`.
 
 ## Catalogue: routines (RemoteTrigger)
 - `list` returns 300KB+, `list_runs`/`get_run_log` ~10KB each: never poll in a loop; `get` one id or save to a file and summarise.
@@ -71,7 +92,7 @@ Report: <where the result goes (PR body, status page link), as short as the evid
 
 ## Integration with other skills
 - `mac-tuneup` when the laptop is over its limit.
-- `session-handoff` when waiting more than 5 minutes.
+- `session-handoff` when waiting more than 5 minutes, and for the note a finished job leaves.
 
 ## Red flags
 | Thought | Reality |

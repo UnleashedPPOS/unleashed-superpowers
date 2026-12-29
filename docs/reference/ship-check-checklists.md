@@ -1,6 +1,6 @@
 # /ship-check — conditional checklists 1.2–1.8 (reference)
 
-Read by `commands/ship-check.md` Phase 1. Read a section if its trigger matches the diff. If you're unsure whether it applies, read it. Each skipped section still gets a Phase 7 row: `n/a — <why>`.
+Read by `skills/definition-of-done/ship-check.md` Phase 1. Read a section if its trigger matches the diff. If you're unsure whether it applies, read it. Each skipped section still gets a Phase 7 row: `n/a — <why>`.
 
 ### 1.2 DB & migrations (trigger, MANDATORY: any DB change this session by any route: migration file, ORM/codegen schema, out-of-band SQL, RLS/policy/function edit). The drift check is mandatory and CLI-first (`~/.claude/rules/supabase.md`). Bare `supabase` is hook-blocked in Bash, so use `ctx_execute`; MCP is the fallback.
 - [ ] Each new migration is applied on the linked project. Prove it with a live `db query --linked` SELECT on `information_schema.columns`/`pg_indexes`/`pg_policies`/`pg_proc`. "Ran the CLI" ≠ evidence.

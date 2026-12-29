@@ -1,6 +1,6 @@
 # /ship-check — lessons & live examples (reference)
 
-Read on demand only. `commands/ship-check.md` points at the section a phase needs. The rules are in the command; this file holds the *why* and the incidents behind them.
+Read on demand only. `skills/definition-of-done/ship-check.md` points at the section a phase needs. The rules are in the command; this file holds the *why* and the incidents behind them.
 
 ## Memory files that govern ship-check
 - `feedback_subagent_completion_verification.md`: a return string is not proof of done. Check git log, `.claude/agent-summary.md` on disk and content proof. In multi-PR merge waves the GitHub `mergeable` flag LAGS, so verify with `git merge-base --is-ancestor` + content proofs. It also has the anti-watchdog limits (≤3 reviewers per wave, ≤2 background agents).
