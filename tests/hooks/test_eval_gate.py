@@ -515,16 +515,30 @@ class Loopholes(Fixture):
 
     def test_an_eval_behind_the_heavy_run_queue_is_recorded(self):
         d = self.model_change()
-        run = "/Users/me/bin/heavy-run --budget=30 npm run eval:triage"
-        for out in ("heavy-run: still queued after 30s (place 1/2 kept).", "heavy-run: cannot run npm: 1/1",
-                    "12/12\nheavy-run: the memory brake stopped `npm run eval:triage`; re-queuing"):
-            self.ran(run, d, stdout=out)
-            self.assertFalse(os.path.exists(self.state), out)
-        self.ran("/Users/me/bin/heavy-run --budget=30 grep eval:triage f", d)
-        self.assertFalse(os.path.exists(self.state), "a grep is not an eval run")
-        self.ran(run, d, stdout="heavy-run: waiting, 2/2 slots busy\n")
-        self.assertIsNotNone(self.bash("git commit -am 'perf: x'", d), "the queue's own numbers are not a score")
-        self.ran(run, d)
+        hr = "/Users/me/bin/heavy-run"
+        run = hr + " --budget=30 npm run eval:triage"
+        ev = "npm run eval:triage"
+        still = lambda: self.assertIsNotNone(self.bash("git commit -am 'perf: x'", d))  # noqa: E731
+        slots = "slots 1/2 busy, pressure=1\nqueued: 0\n"
+        self.ran(hr + " --budget=30 grep eval:triage f", d)
+        self.ran(hr + " --status " + ev, d, stdout=slots)
+        self.assertFalse(os.path.exists(self.state), "neither of these runs the eval")
+        for cmd, resp in (
+                (run, {"stdout": "", "stderr": "heavy-run: still queued after 30s (place 1/2 kept)."}),
+                (run, {"stdout": "", "stderr": "heavy-run: cannot run npm: 1/1"}),
+                (run, {"stdout": "", "stderr": "heavy-run: waiting your turn (2/2 slots); you are #1 in line\n"}),
+                (run + "; true", {"stdout": "case 12/50", "stderr": "heavy-run: the memory brake stopped `x`", "exit_code": 0}),
+                (f"{hr} --status; {ev}; true", {"stdout": slots + "npm ERR! crashed\n", "exit_code": 0}),
+                (f"{hr} --status; {run}", {"stdout": slots}),
+                (f"{hr} --budget=30 npm run lint; {ev}",
+                 {"stdout": "3/50\n", "stderr": "heavy-run: still queued after 30s", "exit_code": 1})):
+            self.ran(run, d)
+            self.assertIsNone(self.bash("git commit -am 'perf: x'", d), "a real pass behind the queue counts")
+            self.bash(cmd, d, event="PostToolUse", resp=resp)
+            still()
+        # The brake stopped it once, heavy-run retried it and it passed.
+        self.bash(run, d, event="PostToolUse", resp={
+            "stdout": "50/50\n", "stderr": "heavy-run: the memory brake stopped `x`; re-queuing", "exit_code": 0})
         self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
 
     def test_wrapper_flag_values_are_skipped(self):

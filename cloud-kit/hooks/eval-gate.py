@@ -113,8 +113,8 @@ RUN_PAIRS = ((re.compile(r"^\s*Tests\s+\d"), re.compile(r"^\s*Test Files\s")),
 # Score look-alikes that are not scores: pytest progress `[100%]`, xdist `created: 4/4 workers`.
 # heavy-gate.py rewrites heavy jobs to `heavy-run --budget=N <cmd>`. Its own lines are never an eval's score, and
 # these mean the eval did not run (or did not finish).
-HEAVY_LINE = re.compile(r"^heavy-run:[^\n]*\n?", re.M)
-HEAVY_NOT_RUN = re.compile(r"^heavy-run: (?:still queued|cannot run|the memory brake stopped)", re.M)
+HEAVY_LINE = re.compile(r"(?:^|(?<=\r))heavy-run:[^\n]*\n?", re.M)
+HEAVY_NOT_RUN = re.compile(r"(?:^|(?<=\r))heavy-run: (?:still queued|cannot run|the memory brake stopped)", re.M)
 NOT_SCORE = re.compile(r"\[\s*\d+%\]|\d+/\d+ workers\b")
 # `$(...)`, backticks, `<(...)`, `${X:?msg}`: a word that runs or prints something of its own.
 SUBST = re.compile(r"`|\$\(|[<>]\(|\$\{[^}]*\?|^\(")
@@ -211,6 +211,8 @@ def program(words):
         if re.match(r"^\w+=", w[0]):
             w = w[1:]
         elif os.path.basename(w[0]) in WRAPPERS:
+            if os.path.basename(w[0]) == "heavy-run" and len(w) > 1 and w[1] == "--status":
+                break  # prints the queue and runs nothing
             takes_value = WRAPPER_ARGS.get(os.path.basename(w[0]), ())
             w = w[1:]
             while w and (w[0].startswith("-") or re.fullmatch(r"[\d.]+[smhd]?", w[0])):
@@ -719,7 +721,7 @@ def post(tool, inp, resp, cwd, reg):
         return
     out, code = "", None
     if isinstance(resp, dict):
-        out = (resp.get("stdout") or "") + (resp.get("stderr") or "")
+        out = "\n".join(filter(None, (resp.get("stdout"), resp.get("stderr"))))
         for k in ("exit_code", "exitCode", "returncode", "return_code", "status_code"):
             if isinstance(resp.get(k), int) and not isinstance(resp.get(k), bool):
                 code = resp[k]
@@ -728,8 +730,7 @@ def post(tool, inp, resp, cwd, reg):
             code = code if code else 130
     elif isinstance(resp, str):
         out = resp
-    if HEAVY_NOT_RUN.search(out):
-        return
+    not_run = bool(HEAVY_NOT_RUN.search(out))
     out = HEAVY_LINE.sub("", out)
     tail = out[-600:]
     # Judge whole lines only: a cut through `3 failed, 10 passed in 2s` must not leave `10 passed in 2s`.
@@ -743,6 +744,8 @@ def post(tool, inp, resp, cwd, reg):
     for n, (observable, quiet, after) in hits.items():
         if observable and code is not None:
             ok = code == 0
+        elif not_run:
+            ok = False
         elif summary is not None:  # status masked or not reported: the runner's own closing line decides
             ok = summary[0] and quiet and all(whole_tail(sep, x, summary[2]) for sep, x in after)
         else:  # no closing line either: believe a score only if nothing after the eval printed
