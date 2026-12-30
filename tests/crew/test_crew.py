@@ -1,6 +1,7 @@
 """The crew: states, the four tests, the daily check's refusals, the pause hook and the register."""
-import importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
+import contextlib, importlib.util, io, json, os, shutil, subprocess, sys, tempfile, unittest
 from unittest import mock
+from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "crew"))
@@ -223,29 +224,93 @@ class PauseButtonsAndPage(unittest.TestCase):
             state_, _ = sync.carry_out({"action": "pause"}, {"id": "p:x", "pack": "p", "kind": kind}, paused, {"packs": {}})
             self.assertEqual((state_, paused), ("failed", set()))
 
-    def test_sync_keeps_what_another_machine_did(self):
-        register_ = {"entries": [dict.fromkeys(("kind", "name", "does", "maker", "licence", "version", "pack_version"), "skill")
-                                 | {"id": f"p:{n}", "name": n, "pack": "p", "ours": True, "touches": []} for n in "ab"]}
-        page = [{"id": "p:a", "paused": True, "proof": {"at": "2030-01-01T00:00:00Z"},
-                 "last_used_at": "2026-12-01T00:00:00+00:00"},
-                {"id": "p:b", "paused": False, "proof": None, "last_used_at": None}]
-        calls, saved = [], {}
+    def sync(self, page, entries, requests=(), used=None, meanwhile=None):
+        """One sync against a stand-in page. `meanwhile` is another machine writing while this one is busy."""
+        rows, answered, saved = {r["id"]: dict(r) for r in page}, {}, {}
 
         def rest(method, path, body=None, prefer=None):
-            calls.append((method, path, body))
-            return (page if path.startswith("unity_crew?") else []) if method == "GET" else []
-        env = {"SUPABASE_URL": "x", "SUPABASE_SERVICE_ROLE_KEY": "x", "CREW_OWNER_ID": "0" * 36}
+            table, _, query = path.partition("?")
+            if table == "unity_crew_requests":
+                if method == "GET":
+                    if meanwhile:
+                        meanwhile(rows)
+                    return list(requests)
+                answered[query.split("id=eq.")[-1]] = body
+            elif method == "GET":
+                return [dict(r) for r in rows.values()]
+            elif method == "POST":      # an upsert writes only the columns sent; the table defaults paused to false
+                for r in body:
+                    rows.setdefault(r["id"], {"paused": False}).update(r)
+            elif method == "PATCH":
+                rows[unquote(query.split("&id=eq.")[1])].update(body)
+            return []
+        register_ = {"entries": [{"id": i, "kind": k, "name": i.split(":")[-1], "pack": "p", "does": "x", "maker": "x",
+                                  "licence": "x", "version": "x", "pack_version": "x", "ours": True, "touches": []}
+                                 for i, k in entries]}
         files = {"register.json": register_, "proofs.json": {}, "outside.json": {"packs": {}}}
+        env = {"SUPABASE_URL": "x", "SUPABASE_SERVICE_ROLE_KEY": "x", "CREW_OWNER_ID": "0" * 36}
         with mock.patch.dict(os.environ, env), mock.patch.object(sync, "rest", rest), \
                 mock.patch.object(sync.prove, "brain_of", lambda m: "b"), \
+                mock.patch.object(sync, "last_used", lambda folder: used or {}), \
                 mock.patch.object(sync, "load", lambda p, default=None: files.get(os.path.basename(p), default)), \
                 mock.patch.object(sync, "save", lambda p, v: saved.__setitem__(p, v)):
             self.assertEqual(sync.main([]), 0)
-        a, b = next(body for method, _, body in calls if method == "POST")
-        self.assertEqual((a["paused"], a["proof"], a["last_used_at"]), (True, page[0]["proof"], page[0]["last_used_at"]))
-        self.assertEqual((b["paused"], b["last_used_at"]), (False, None))
-        self.assertEqual(saved[sync.LOCAL_PAUSED], ["p:a"])
-        self.assertIn("paused=is.false", next(path for method, path, _ in calls if method == "DELETE"))
+        return rows, saved[sync.LOCAL_PAUSED], answered
+
+    def row(self, i, paused=False, proof=None, last_used_at=None):
+        return {"id": i, "paused": paused, "proof": proof, "last_used_at": last_used_at}
+
+    def test_sync_keeps_what_another_machine_did(self):
+        proof, at = {"at": "2030-01-01T00:00:00Z"}, "2026-12-01T00:00:00+00:00"
+        page, local, _ = self.sync([self.row("p:a", True, proof, at), self.row("p:b")],
+                                   [("p:a", "skill"), ("p:b", "skill")])
+        self.assertEqual((page["p:a"]["paused"], page["p:a"]["proof"], page["p:a"]["last_used_at"]), (True, proof, at))
+        self.assertEqual((page["p:b"]["paused"], page["p:b"]["last_used_at"], local), (False, None, ["p:a"]))
+
+    def test_what_another_machine_writes_during_a_sync_is_not_undone(self):
+        proof, at = {"at": "2030-01-01T00:00:00Z"}, "2030-01-01T00:00:00+00:00"
+
+        def other(rows):
+            rows["p:a"].update(paused=True, proof=proof, last_used_at=at)
+        page, local, _ = self.sync([self.row("p:a")], [("p:a", "skill")], meanwhile=other,
+                                   used={"p:a": "2026-12-01T00:00:00Z"})
+        self.assertEqual((page["p:a"]["paused"], page["p:a"]["proof"], page["p:a"]["last_used_at"]), (True, proof, at))
+        self.assertEqual(local, ["p:a"])
+
+    def test_a_button_still_pauses_and_resumes(self):
+        for action, was, now_ in (("pause", False, True), ("resume", True, False)):
+            page, local, answered = self.sync([self.row("p:a", was)], [("p:a", "skill")],
+                                              [{"id": "r1", "crew_id": "p:a", "action": action}])
+            self.assertEqual((page["p:a"]["paused"], local), (now_, ["p:a"] if now_ else []))
+            self.assertEqual(answered["r1"]["state"], "done")
+
+    def test_a_skill_and_command_with_one_name_are_paused_together(self):
+        entries = [("p:a", "skill"), ("p:command:a", "command")]
+        for action, was in (("pause", False), ("resume", True)):
+            page, local, _ = self.sync([self.row(i, was) for i, _ in entries], entries,
+                                       [{"id": "r1", "crew_id": "p:a", "action": action}])
+            self.assertEqual([page[i]["paused"] for i, _ in entries], [not was] * 2)
+            self.assertEqual(local, [] if was else ["p:a", "p:command:a"])
+
+    def test_a_paused_command_says_typing_it_still_runs_it(self):
+        _, _, answered = self.sync([self.row("p:command:dod")], [("p:command:dod", "command")],
+                                   [{"id": "r1", "crew_id": "p:command:dod", "action": "pause"}])
+        self.assertIn("typing it yourself still runs it", answered["r1"]["note"])
+
+    def test_a_command_gets_its_last_used_from_the_name_it_is_called_by(self):
+        page, _, _ = self.sync([], [("p:command:dod", "command"), ("p:agent:dod", "agent")],
+                               used={"p:dod": "2026-12-01T00:00:00Z"})
+        self.assertEqual(page["p:command:dod"]["last_used_at"], "2026-12-01T00:00:00Z")
+        self.assertIsNone(page["p:agent:dod"]["last_used_at"])
+
+    def test_the_daily_job_checks_every_setting_sync_needs(self):
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {}, clear=True), contextlib.redirect_stdout(out):
+            self.assertEqual(sync.main([]), 2)
+        with open(os.path.join(ROOT, "crew", "daily.md")) as f:
+            job = f.read()
+        for name in out.getvalue().split(":", 1)[1].strip().split(", "):
+            self.assertIn(f"`{name}`", job)
 
     def test_buttons(self):
         entry, paused, pins = {"id": "p:s", "pack": "p", "kind": "skill"}, set(), {"packs": {"p": {"previous": None}}}
