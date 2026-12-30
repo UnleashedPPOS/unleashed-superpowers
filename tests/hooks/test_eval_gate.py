@@ -522,6 +522,7 @@ class Loopholes(Fixture):
         slots = "slots 1/2 busy, pressure=1\nqueued: 0\n"
         self.ran(hr + " --budget=30 grep eval:triage f", d)
         self.ran(hr + " --status " + ev, d, stdout=slots)
+        self.ran(hr + " --budget=30 --status " + ev, d, stdout=slots)
         self.assertFalse(os.path.exists(self.state), "neither of these runs the eval")
         for cmd, resp in (
                 (run, {"stdout": "", "stderr": "heavy-run: still queued after 30s (place 1/2 kept)."}),
@@ -530,6 +531,12 @@ class Loopholes(Fixture):
                 (run + "; true", {"stdout": "case 12/50", "stderr": "heavy-run: the memory brake stopped `x`", "exit_code": 0}),
                 (f"{hr} --status; {ev}; true", {"stdout": slots + "npm ERR! crashed\n", "exit_code": 0}),
                 (f"{hr} --status; {run}", {"stdout": slots}),
+                (f"{hr} --budget=30 --status; {ev}; true", {"stdout": slots + "npm ERR! crashed\n", "exit_code": 0}),
+                (run + " 2>&1 | tail -20", {"stdout": "case 12/50heavy-run: the memory brake stopped `x`", "exit_code": 0}),
+                (run + " 2>&1 | tail -20",
+                 {"stdout": "case 12/50\n\x1b[0mheavy-run: the memory brake stopped `x`", "exit_code": 0}),
+                (run + " &", {"stdout": "", "exit_code": 0}),
+                (run + " 2>/dev/null; true", {"stdout": "case 12/50", "exit_code": 0}),
                 (f"{hr} --budget=30 npm run lint; {ev}",
                  {"stdout": "3/50\n", "stderr": "heavy-run: still queued after 30s", "exit_code": 1})):
             self.ran(run, d)

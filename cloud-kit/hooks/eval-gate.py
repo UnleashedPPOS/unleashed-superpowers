@@ -39,7 +39,7 @@ Unknown repos (anything not in eval-gate.json) are never touched. Fails OPEN on 
 git error (a gate bug must not block every commit). Off switch for the founder: EVAL_GATE_OFF=1.
 Tests: tests/hooks/test_eval_gate.py.
 """
-import json, os, re, shlex, shutil, subprocess, sys, time
+import itertools, json, os, re, shlex, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.realpath(__file__))  # follow a symlinked hook to its registry
 REGISTRY = os.environ.get("EVAL_GATE_REGISTRY") or os.path.join(HERE, "eval-gate.json")
@@ -113,8 +113,8 @@ RUN_PAIRS = ((re.compile(r"^\s*Tests\s+\d"), re.compile(r"^\s*Test Files\s")),
 # Score look-alikes that are not scores: pytest progress `[100%]`, xdist `created: 4/4 workers`.
 # heavy-gate.py rewrites heavy jobs to `heavy-run --budget=N <cmd>`. Its own lines are never an eval's score, and
 # these mean the eval did not run (or did not finish).
-HEAVY_LINE = re.compile(r"(?:^|(?<=\r))heavy-run:[^\n]*\n?", re.M)
-HEAVY_NOT_RUN = re.compile(r"(?:^|(?<=\r))heavy-run: (?:still queued|cannot run|the memory brake stopped)", re.M)
+HEAVY_LINE = re.compile(r"heavy-run:[^\r\n]*\n?")
+HEAVY_NOT_RUN = re.compile(r"heavy-run: (?:still queued|cannot run|the memory brake stopped)")
 NOT_SCORE = re.compile(r"\[\s*\d+%\]|\d+/\d+ workers\b")
 # `$(...)`, backticks, `<(...)`, `${X:?msg}`: a word that runs or prints something of its own.
 SUBST = re.compile(r"`|\$\(|[<>]\(|\$\{[^}]*\?|^\(")
@@ -211,7 +211,8 @@ def program(words):
         if re.match(r"^\w+=", w[0]):
             w = w[1:]
         elif os.path.basename(w[0]) in WRAPPERS:
-            if os.path.basename(w[0]) == "heavy-run" and len(w) > 1 and w[1] == "--status":
+            opts = list(itertools.takewhile(lambda x: x.startswith("--"), w[1:]))
+            if os.path.basename(w[0]) == "heavy-run" and "--status" in opts:
                 break  # prints the queue and runs nothing
             takes_value = WRAPPER_ARGS.get(os.path.basename(w[0]), ())
             w = w[1:]
@@ -730,7 +731,10 @@ def post(tool, inp, resp, cwd, reg):
             code = code if code else 130
     elif isinstance(resp, str):
         out = resp
-    not_run = bool(HEAVY_NOT_RUN.search(out))
+    # Its own "stopped" line can be thrown away with stderr, so a masked status then proves nothing.
+    hidden = "heavy-run" in cmd and re.search(r"2>\s*/dev/null", cmd)
+    not_run = bool(HEAVY_NOT_RUN.search(out) or hidden)
+    background = re.search(r"(?<![&>])&\s*$", cmd)  # still going: exit 0 is the shell's, not the eval's
     out = HEAVY_LINE.sub("", out)
     tail = out[-600:]
     # Judge whole lines only: a cut through `3 failed, 10 passed in 2s` must not leave `10 passed in 2s`.
@@ -742,7 +746,9 @@ def post(tool, inp, resp, cwd, reg):
         score = f"{summary[1]}/{summary[1]}"
     state = load_state()
     for n, (observable, quiet, after) in hits.items():
-        if observable and code is not None:
+        if background:
+            ok = False
+        elif observable and code is not None:
             ok = code == 0
         elif not_run:
             ok = False
@@ -751,7 +757,7 @@ def post(tool, inp, resp, cwd, reg):
         else:  # no closing line either: believe a score only if nothing after the eval printed
             ok = score is not None and quiet
         state.setdefault(repo, {})[n] = {"ts": time.time(), "cmd": cmd[:300], "tail": tail,
-                                         "exit": code if observable else None, "score": score, "ok": ok}
+                                         "exit": code if observable and not background else None, "score": score, "ok": ok}
     save_state(state)
 
 
