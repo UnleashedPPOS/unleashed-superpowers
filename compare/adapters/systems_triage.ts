@@ -13,7 +13,7 @@ await main(
     const c = golden().find((x: any) => x.id === id);
     let raw = '';
     const got = await triageCase(c, async (messages: any) => {
-      const reply = await ask(messages);
+      const reply = await ask(messages, { json: true });
       raw = reply.repo_fake ? await mockTriageModel(reply.messages) : reply.content;
       return raw;
     });

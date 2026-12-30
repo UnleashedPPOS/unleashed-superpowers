@@ -41,6 +41,7 @@ def render(result: dict, pairs: list, answers: list) -> str:
     body = banner(result)
     if result["answers_from"] in ("recorded answers", "the repo's own fake model"):
         body += "<p><b>Practice run:</b> these answers are recorded or fake. They show the tool works, not how good any model is.</p>"
+    body += "".join(f"<p><b>Note:</b> {escape(n)}</p>" for n in result.get("notes", []))
     seconds = {s: sum(a["seconds"] for a in answers if a["side"] == s) for s in ("old", "new")}
     cost = {s: sum(a["usd"] for a in answers if a["side"] == s) for s in ("old", "new")}
     body += (f"<table><tr><th></th><th>Old</th><th>New</th></tr>"

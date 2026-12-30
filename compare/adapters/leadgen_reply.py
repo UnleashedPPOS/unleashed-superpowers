@@ -13,7 +13,8 @@ GOLDEN = CASES / "evals" / "golden" / "reply_intent.yaml"
 
 class Model:
     async def chat(self, *, model, messages, **kw):
-        reply = ask(messages, temperature=kw.get("temperature"), max_tokens=kw.get("max_tokens"))
+        reply = ask(messages, temperature=kw.get("temperature"), max_tokens=kw.get("max_tokens"),
+                    json=bool(kw.get("response_format")))
         if reply.get("repo_fake"):
             return await MockInboxModel().chat(model=model, messages=reply["messages"])
         return reply["content"], {}

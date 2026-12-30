@@ -16,7 +16,7 @@ import verdict as vd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-LINKED = ("node_modules", ".venv")
+LOCKS = ("bun.lock", "package-lock.json", "uv.lock")
 
 
 def load_registry(path=None) -> dict:
@@ -55,9 +55,14 @@ def checkout(repo: Path, ref: str, into: Path) -> Path:
         raise ValueError(f"{repo.name} has no branch or commit '{ref}' (run git fetch first)")
     subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", str(repo), str(into)], check=True)
     git(into, "checkout", "-q", "--detach", sha)
-    for name in LINKED:  # dependencies come from the main checkout
-        if (repo / name).exists() and not (into / name).exists():
-            (into / name).symlink_to(repo / name)
+    # Dependencies come from the main checkout. node_modules is hard-linked, not symlinked, so that a
+    # workspace package inside it points at this clone's code and not at the main checkout's.
+    if (repo / "node_modules").is_dir() and not (into / "node_modules").exists():
+        if subprocess.run(["cp", "-al", str(repo / "node_modules"), str(into / "node_modules")], capture_output=True).returncode:
+            shutil.rmtree(into / "node_modules", ignore_errors=True)
+            subprocess.run(["cp", "-a", str(repo / "node_modules"), str(into / "node_modules")], check=True)
+    if (repo / ".venv").is_dir() and not (into / ".venv").exists():
+        (into / ".venv").symlink_to(repo / ".venv")
     return into
 
 
@@ -65,6 +70,11 @@ def clean_env(extra: dict) -> dict:
     """What the compared repo's code sees: no keys, tokens or database addresses."""
     keep = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "SYSTEMROOT", "NODE_PATH", "UV_CACHE_DIR")
     return {**{k: os.environ[k] for k in keep if k in os.environ}, "CI": "1", **extra}
+
+
+def python_path(code: Path) -> str:
+    """An editable install points at the main checkout; this makes the side's own code win."""
+    return os.pathsep.join([str(code), str(code / "src")])
 
 
 def python_for(repo: Path) -> str:
@@ -79,7 +89,8 @@ def command(spec: dict, repo: Path) -> list[str]:
 
 def adapter(spec, code: Path, cases: Path, url: str, *args) -> object:
     env = clean_env({"COMPARE_REPO": str(code), "COMPARE_CASES": str(cases), "COMPARE_GATEWAY": url,
-                     "PYTHONDONTWRITEBYTECODE": "1"})
+                     "PYTHONDONTWRITEBYTECODE": "1",
+                     "PYTHONPATH": python_path(code)})
     run = subprocess.run(command(spec, code) + list(args), cwd=code, env=env, capture_output=True, text=True, timeout=600)
     lines = [ln for ln in run.stdout.splitlines() if ln.startswith("COMPARE:")]
     if run.returncode or not lines:
@@ -146,13 +157,15 @@ def junit_results(path: Path) -> dict:
         bad = node.find("failure")
         if bad is None:
             bad = node.find("error")
+        if not node.get("classname"):
+            continue  # a test file that would not load is not an example; its missing tests are counted instead
         key = f"{node.get('classname', '')} :: {node.get('name', '')}"
         out[key] = {"score": 0.0 if bad is not None else 1.0,
                     "detail": "" if bad is None else (bad.get("message") or "")[:600]}
     return out
 
 
-def run_suite(spec, sides, dirs, temp: Path, repeats, answers, safety_re) -> tuple[list, list, list]:
+def run_suite(spec, sides, dirs, temp: Path, repeats, answers, safety_re, notes) -> tuple[list, list, list]:
     """The repo's own tests, unchanged. Both sides run the OLD side's copy of the tests."""
     if dirs["new"] != dirs["old"] and str(dirs["new"]).startswith(str(temp)):
         for rel in spec["tests"]:
@@ -173,13 +186,17 @@ def run_suite(spec, sides, dirs, temp: Path, repeats, answers, safety_re) -> tup
             report = temp / f"{name}-{repeat}.xml"
             cmd = command(spec, dirs[name]) + [a.replace("{out}", str(report)) for a in spec["report_args"]]
             start = time.monotonic()
-            done = subprocess.run(cmd, cwd=dirs[name], env=clean_env({}), capture_output=True, text=True, timeout=1800)
+            done = subprocess.run(cmd, cwd=dirs[name], env=clean_env({"PYTHONPATH": python_path(dirs[name]), "PYTHONDONTWRITEBYTECODE": "1"}), capture_output=True, text=True, timeout=1800)
             seconds = time.monotonic() - start
             found = junit_results(report) if report.exists() else {}
             if not found:
                 if name == "old":
                     raise RuntimeError("the old side's tests did not run: " +
                                        " | ".join((done.stdout + done.stderr).strip().splitlines()[-6:]))
+            broken = [n.get("name") for n in ET.parse(report).getroot().iter("testcase")
+                      if not n.get("classname")] if found and report.read_text().lstrip().startswith("<") else []
+            if broken and repeat == 0:
+                notes.append(f"{name} side: could not load {', '.join(broken)}; those tests were not run.")
             runs.append(found)
             for case, result in found.items():
                 answers.append({"side": name, "case": case, "repeat": repeat, "question": case,
@@ -226,18 +243,25 @@ def run(name, old, new, *, registry=None, repos_dir=None, out=None, recorded=Non
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp).resolve()
         dirs = {n: checkout(repo, s["branch"], temp / n) if s["branch"] else repo.resolve() for n, s in sides.items()}
+        notes = [f"{f} differs between the sides: both ran on the main checkout's installed packages." for f in LOCKS
+                 if (dirs["old"] / f).is_file() and (dirs["new"] / f).is_file()
+                 and (dirs["old"] / f).read_bytes() != (dirs["new"] / f).read_bytes()]
         if suite:
             safety_re = re.compile(spec.get("safety", r"safety|privacy|consent|legal"), re.I)
-            cases, pairs, unscored = run_suite(spec, sides, dirs, temp, repeats, answers, safety_re)
+            cases, pairs, unscored = run_suite(spec, sides, dirs, temp, repeats, answers, safety_re, notes)
         else:
             url = gateway.start()
             try:
                 cases, pairs, unscored = run_cases(spec, sides, dirs, gateway, url, repeats, answers)
             finally:
                 gateway.stop()
+    if recorded is None and not suite:
+        used = {n: sorted({c["model"] for a in answers if a["side"] == n for c in a["calls"] if c["role"] == "answer"})
+                for n in ("old", "new")}
+        notes.append(f"Models that answered: old {', '.join(used['old']) or 'none'}; new {', '.join(used['new']) or 'none'}.")
     result = vd.decide(pairs, unscored=unscored, stopped=gateway.stopped,
                        min_examples=min_examples or vd.MIN_EXAMPLES)
-    result.update(schema=1, eval=name, old=old, new=new, repeats=repeats, unscored=[u["id"] for u in unscored],
+    result.update(notes=notes, schema=1, eval=name, old=old, new=new, repeats=repeats, unscored=[u["id"] for u in unscored],
                   answers_from="live models" if recorded is None and not suite else
                   "the repo's own tests" if suite else "the repo's own fake model" if recorded == "repo" else "recorded answers",
                   spent_usd=round(gateway.spent, 6), cap_usd=float(cap), stopped_by_cap=gateway.stopped,

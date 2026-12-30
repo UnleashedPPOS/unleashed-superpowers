@@ -12,7 +12,7 @@ await main(
     const c = corpus().find((x: any) => x.id === id);
     const prompt = buildRouterPrompt({ text: c.transcript, historyBlock: '', today: c.today, nowTime: c.now_time,
       timezone: c.timezone, locale: 'en-GB', lastMissionTitle: c.last_mission?.title ?? null });
-    const reply = await ask([{ role: 'system', content: prompt.system }, { role: 'user', content: prompt.userText }], { temperature: 0 });
+    const reply = await ask([{ role: 'system', content: prompt.system }, { role: 'user', content: prompt.userText }], { temperature: 0, json: true });
     const output = reply.repo_fake ? c.router_output : reply.content;
     const scored = replay.scoreCase(c, output);
     return { score: scored.pass ? 1 : 0, answer: output, question: c.transcript, detail: scored.reasons.join('; ') };

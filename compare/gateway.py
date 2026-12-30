@@ -23,6 +23,17 @@ PRICES = {
 }
 UNKNOWN_PRICE = (15.0, 75.0)
 ANSWER_TOKENS = 4000
+JSON_ONLY = "Reply with one valid JSON value only, no prose, no code fences"
+
+
+def unfence(text: str) -> str:
+    """The JSON value inside a fence or a sentence of prose; unchanged if there is none."""
+    start, end = text.find("{"), text.rfind("}")
+    try:
+        json.loads(text[start:end + 1])
+        return text[start:end + 1]
+    except ValueError:
+        return text
 
 
 class CapReached(Exception):
@@ -114,6 +125,8 @@ class Gateway:
         messages = list(request.get("messages") or [])
         if role == "answer" and ctx.get("prompt") is not None:
             messages = [{"role": "system", "content": ctx["prompt"]}] + [m for m in messages if m.get("role") != "system"]
+        if request.get("json") and self.recorded != "repo":
+            messages = [{"role": "system", "content": JSON_ONLY}] + messages
         if self.recorded == "repo":
             return {"repo_fake": True, "messages": messages}
         if self.recorded is not None:
@@ -156,7 +169,7 @@ class Gateway:
             if content.strip():
                 if role != "answer" or ctx.get("record", True):
                     self.recording.setdefault(ctx["side"] if role == "answer" else role, {}).setdefault(ctx["case"], []).append(content.strip())
-                return {"content": content.strip()}
+                return {"content": unfence(content.strip()) if request.get("json") else content.strip()}
             errors.append(f"{hop['name']}: empty reply")
         self.failed = True
         raise ProviderError("; ".join(errors))

@@ -16,7 +16,20 @@ import core
 import report
 import verdict as vd
 
-SAFETY_TEXT = re.compile(r"privacy|terms|consent|unsubscribe|opt.?out|delete|cancel|safety|crisis|emergency|samaritans|data", re.I)
+# Wording a page must not lose. Counted per phrase, so a data row that merely mentions "privacy" does not count.
+SAFETY_PHRASES = [re.compile(p, re.I) for p in (
+    r"privacy (policy|notice)", r"\bterms\b", r"\bconsent\b", r"unsubscribe", r"\bopt[ -]?out\b", r"delete (my |your )?(account|data)",
+    r"cancel (any ?time|subscription|my plan)", r"\bcrisis\b", r"samaritans", r"\bemergency\b")]
+
+
+def lost_wording(old_lines: list[str], new_lines: list[str]) -> list[str]:
+    """Old lines carrying a safety phrase that the new page no longer says anywhere."""
+    new_text = "\n".join(new_lines)
+    lost = []
+    for phrase in SAFETY_PHRASES:
+        if not phrase.search(new_text):
+            lost += [ln for ln in old_lines if "\t" not in ln and phrase.search(ln)][:1]  # table rows are data
+    return lost
 
 
 def locate(spec: str, repos_dir: Path, temp: Path, name: str) -> str:
@@ -42,7 +55,7 @@ def judge(views: list[dict]) -> tuple[str, str, list[str]]:
             problems.append(f"{name}: new page errors: {new['errors'][0][:200]}")
         if new["overflow"] and not old["overflow"]:
             problems.append(f"{name}: the new page scrolls sideways")
-        gone = [ln for ln in v["removed"] if SAFETY_TEXT.search(ln)]
+        gone = lost_wording(old["text"], new["text"])
         if gone:
             problems.append(f"{name}: safety or privacy wording is gone: {gone[0][:200]}")
     if problems:
