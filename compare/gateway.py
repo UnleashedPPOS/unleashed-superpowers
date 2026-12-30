@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import threading
 import time
 import urllib.request
@@ -197,6 +198,7 @@ class Gateway:
 
     def start(self) -> str:
         gateway = self
+        path = f"/call/{secrets.token_urlsafe(16)}"  # nothing else on this machine can spend the budget
         lock = threading.Lock()
 
         class Handler(BaseHTTPRequestHandler):
@@ -204,6 +206,9 @@ class Gateway:
                 pass
 
             def do_POST(self):
+                if self.path != path:
+                    self.send_error(404)
+                    return
                 try:
                     request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                     with lock:
@@ -222,7 +227,7 @@ class Gateway:
 
         self._server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=self._server.serve_forever, daemon=True).start()
-        return f"http://127.0.0.1:{self._server.server_address[1]}/call"
+        return f"http://127.0.0.1:{self._server.server_address[1]}{path}"
 
     def stop(self):
         if self._server:

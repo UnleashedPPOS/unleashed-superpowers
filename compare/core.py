@@ -124,7 +124,7 @@ def run_cases(spec, sides, dirs, gateway, url, repeats, answers) -> tuple[list, 
                     row.update(score=None, detail="stopped: spend cap reached")
                 elif gateway.failed:
                     row.update(score=None, detail=row.get("detail") or "no model answer")
-                elif row["score"] is None:
+                elif row["score"] is None and not any(c["role"] == "judge" for c in gateway.calls):  # a bad judge is nobody's fault
                     errors[name] = True  # the side's own code broke
                 row.update(calls=gateway.calls, usd=round(sum(c["usd"] for c in gateway.calls), 6),
                            seconds=round(time.monotonic() - start, 3))
@@ -179,6 +179,8 @@ def run_suite(spec, sides, dirs, temp: Path, repeats, answers, safety_re, notes)
             elif source.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
+    elif dirs["new"] != dirs["old"]:
+        notes.append("The new side is the working copy, so it ran its own tests. Use branch= on the new side to run the old ones.")
     results = {}
     for name in ("old", "new"):
         runs = []
