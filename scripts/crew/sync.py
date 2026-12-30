@@ -4,7 +4,7 @@
 Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (run under `vault run`) and CREW_OWNER_ID.
 Buttons: try (run the four tests now), pause, resume, back (to the last good version).
 `--transcripts <folder>` reads Claude Code chats for "last used"; without it, last used is Not known."""
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, sys, urllib.parse, urllib.request
 
 import daily, prove
 from common import CREW, ROOT, load, now, save
@@ -115,6 +115,9 @@ def main(argv=None):
         for r in sending:
             r.pop("last_used_at")
     rest("POST", "unity_crew?on_conflict=id", sending, "resolution=merge-duplicates")
+    if sending:     # anything no longer in the register leaves the page, rather than keep an old "Works"
+        oldest = urllib.parse.quote(min(r["updated_at"] for r in sending))
+        rest("DELETE", f"unity_crew?user_id=eq.{owner}&updated_at=lt.{oldest}")
     # Answered only after the page has the new facts, so nothing shows done before it is true.
     for rid, state, note in done:
         rest("PATCH", f"unity_crew_requests?id=eq.{rid}", {"state": state, "note": note, "done_at": now().isoformat()})
