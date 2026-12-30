@@ -17,3 +17,6 @@ node_modules/
 # Python
 __pycache__/
 *.pyc
+
+# comparison runs (answers, pages): never committed
+compare-runs/
