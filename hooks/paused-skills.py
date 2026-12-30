@@ -11,7 +11,8 @@ PAUSED = os.path.expanduser("~/.claude/crew/paused.json")
 def check(tool_input, paused):
     name = str((tool_input or {}).get("skill") or "")
     for skill_id in paused:
-        if name and (name == skill_id or (":" not in name and skill_id.split(":", 1)[-1] == name)):
+        called = skill_id.replace(":command:", ":", 1)      # a command is called as pack:name
+        if name and (name == called or (":" not in name and called.split(":", 1)[-1] == name)):
             return f"'{name}' is paused on the Crew page. Do the job without it."
     return None
 

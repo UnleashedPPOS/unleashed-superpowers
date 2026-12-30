@@ -21,6 +21,10 @@ MAX_BYTES = 60_000_000
 CHUNK, MAX_CHUNKS = 60_000, 60
 
 
+class NoAnswer(Exception):
+    """The second reader gave no verdict. Not a yes, and not a no to remember."""
+
+
 class Refused(Exception):
     def __init__(self, why, details=()):
         super().__init__(why)
@@ -151,7 +155,7 @@ def gate(old, new, reader):
         try:
             ok, reasons = reader(block)
         except Exception as e:  # no answer is never a yes
-            raise Refused("the second reader could not finish", [type(e).__name__])
+            raise NoAnswer(type(e).__name__)
         if not ok:
             raise Refused("the second reader said no", reasons)
     return len(blocks)
@@ -205,6 +209,8 @@ def check_pack(pack, pin, reader=second_reader, tester=prove.prove):
             read = gate(old, new, reader)
         except Refused as e:
             return refuse(e.why, e.details)
+        except NoAnswer:
+            return pin, {"result": "try_again", "ref": ref}
     tried = trial(pack, new, tester)
     failed = [n for n, r in tried.items() if "checks" in r and not all(r["checks"].get(c) for c in ("turns_up", "stays_out", "does_job"))]
     if failed:

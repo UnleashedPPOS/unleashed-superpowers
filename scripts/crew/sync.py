@@ -6,11 +6,13 @@ Buttons: try (run the four tests now), pause, resume, back (to the last good ver
 `--transcripts <folder>` reads Claude Code chats for "last used"; without it, last used is Not known."""
 import argparse, json, os, re, sys, urllib.parse, urllib.request
 
+from datetime import datetime
+
 import daily, prove
 from common import CREW, ROOT, load, now, save
 
-PAUSED = os.path.join(CREW, "paused.json")
 LOCAL_PAUSED = os.path.expanduser("~/.claude/crew/paused.json")
+PAUSABLE = ("skill", "command")     # what Claude calls through the Skill tool, so the hook can stop it
 
 
 def rest(method, path, body=None, prefer=None):
@@ -48,16 +50,31 @@ def last_used(folder):
     return seen
 
 
+def when(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp() if stamp else 0.0
+
+
+def newest_proofs(mine, page):
+    """For each entry, whichever proof is newer: this checkout's or the one already on the page."""
+    out = dict(mine)
+    for i, proof in page.items():
+        if proof and when(proof.get("at")) > when((out.get(i) or {}).get("at")):
+            out[i] = proof
+    return out
+
+
 def carry_out(request, entry, paused, pins, prover=prove.main):
     """(state, note) for one button press. `paused` and `pins` are changed in place."""
     action = request["action"]
     if not entry:
         return "failed", "That skill is no longer in the register"
     if action in ("pause", "resume"):
+        if entry["kind"] not in PAUSABLE:
+            return "failed", "Only skills and commands can be paused"
         paused.discard(entry["id"])
         if action == "pause":
             paused.add(entry["id"])
-        return "done", "Paused" if action == "pause" else "Back on"
+        return "done", ("Paused" if action == "pause" else "Back on") + ". Each computer follows at its next sync"
     if action == "back":
         pin = pins["packs"].get(entry["pack"])
         if not pin or not pin.get("previous"):
@@ -98,7 +115,9 @@ def main(argv=None):
         return 2
     register = load(os.path.join(CREW, "register.json"))
     by_id = {e["id"]: e for e in register["entries"]}
-    paused, pins = set(load(PAUSED, [])), load(daily.PINS)
+    # The page holds what is paused, so a fresh or old checkout cannot undo it.
+    page = {r["id"]: r for r in rest("GET", f"unity_crew?user_id=eq.{owner}&select=id,paused,proof,last_used_at")}
+    paused, pins = {i for i, r in page.items() if r["paused"]}, load(daily.PINS)
     brain = prove.brain_of(a.model)   # first, so a failure here happens before any button is carried out
     done = []
     for req in rest("GET", f"unity_crew_requests?state=eq.asked&user_id=eq.{owner}&order=created_at"):
@@ -107,18 +126,16 @@ def main(argv=None):
         except Exception as e:
             state, note = "failed", f"Something went wrong ({type(e).__name__})"
         done.append((req["id"], state, note))
-    save(PAUSED, sorted(paused))
     save(LOCAL_PAUSED, sorted(paused))
     save(daily.PINS, pins)
-    sending = rows(register, load(os.path.join(CREW, "proofs.json"), {}), paused, pins, brain,
-                   last_used(a.transcripts), owner)
-    if not a.transcripts:      # never wipe a "last used" another machine wrote
-        for r in sending:
-            r.pop("last_used_at")
+    proofs = newest_proofs(load(os.path.join(CREW, "proofs.json"), {}), {i: r.get("proof") for i, r in page.items()})
+    sending = rows(register, proofs, paused, pins, brain, last_used(a.transcripts), owner)
+    for r in sending:           # never wipe, or wind back, a "last used" another machine wrote
+        r["last_used_at"] = max(r["last_used_at"], (page.get(r["id"]) or {}).get("last_used_at"), key=when)
     rest("POST", "unity_crew?on_conflict=id", sending, "resolution=merge-duplicates")
     if sending:     # anything no longer in the register leaves the page, rather than keep an old "Works"
         oldest = urllib.parse.quote(min(r["updated_at"] for r in sending))
-        rest("DELETE", f"unity_crew?user_id=eq.{owner}&updated_at=lt.{oldest}")
+        rest("DELETE", f"unity_crew?user_id=eq.{owner}&paused=is.false&updated_at=lt.{oldest}")
     # Answered only after the page has the new facts, so nothing shows done before it is true.
     for rid, state, note in done:
         rest("PATCH", f"unity_crew_requests?id=eq.{rid}", {"state": state, "note": note, "done_at": now().isoformat()})

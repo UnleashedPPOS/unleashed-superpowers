@@ -1,5 +1,6 @@
 """The crew: states, the four tests, the daily check's refusals, the pause hook and the register."""
 import importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "crew"))
@@ -172,15 +173,21 @@ class DailyCheck(unittest.TestCase):
         self.assertEqual(pin["current"]["commit"], self.first)
         self.assertEqual(self.check()[1]["result"], "nothing_new", "not offered again")
 
-    def test_second_reader_refusal_or_silence_keeps_the_old_one(self):
+    def test_second_reader_refusal_keeps_the_old_one(self):
+        self.release("v1.1.0", {"skills/greet/SKILL.md": SKILL + "Say it warmly.\n"})
+        pin, said = self.check(reader=lambda b: (False, ["no"]))
+        self.assertEqual(said["why"], "the second reader said no")
+        self.assertEqual(pin["current"]["commit"], self.first)
+
+    def test_a_silent_second_reader_is_not_a_yes_and_is_asked_again(self):
         self.release("v1.1.0", {"skills/greet/SKILL.md": SKILL + "Say it warmly.\n"})
 
         def dies(block):
             raise TimeoutError
-        for reader, why in ((lambda b: (False, ["no"]), "the second reader said no"),
-                            (dies, "the second reader could not finish")):
-            self.pin["refused"] = []
-            self.assertEqual(self.check(reader=reader)[1]["why"], why)
+        pin, said = self.check(reader=dies)
+        self.assertEqual(said["result"], "try_again")
+        self.assertEqual((pin["refused"], pin["candidate"], self.tried), ([], None, []))
+        self.assertEqual(self.check()[1]["result"], "waiting")
 
     def test_every_changed_line_reaches_the_reader(self):
         lines = [f"line {i} " + "x " * 40 for i in range(3000)]
@@ -206,8 +213,42 @@ class PauseButtonsAndPage(unittest.TestCase):
             self.assertIn("paused", self.hook.check({"skill": name}, paused))
         self.assertIsNone(self.hook.check({"skill": "other:brainstorming"}, paused))
 
+    def test_a_paused_command_is_refused_by_the_name_it_is_called_by(self):
+        for name in ("p:dod", "dod"):
+            self.assertIn("paused", self.hook.check({"skill": name}, ["p:command:dod"]))
+
+    def test_things_the_hook_cannot_stop_are_not_said_to_be_paused(self):
+        for kind in ("hook", "agent", "tool", "ai", "pack"):
+            paused = set()
+            state_, _ = sync.carry_out({"action": "pause"}, {"id": "p:x", "pack": "p", "kind": kind}, paused, {"packs": {}})
+            self.assertEqual((state_, paused), ("failed", set()))
+
+    def test_sync_keeps_what_another_machine_did(self):
+        register_ = {"entries": [dict.fromkeys(("kind", "name", "does", "maker", "licence", "version", "pack_version"), "skill")
+                                 | {"id": f"p:{n}", "name": n, "pack": "p", "ours": True, "touches": []} for n in "ab"]}
+        page = [{"id": "p:a", "paused": True, "proof": {"at": "2030-01-01T00:00:00Z"},
+                 "last_used_at": "2026-12-01T00:00:00+00:00"},
+                {"id": "p:b", "paused": False, "proof": None, "last_used_at": None}]
+        calls, saved = [], {}
+
+        def rest(method, path, body=None, prefer=None):
+            calls.append((method, path, body))
+            return (page if path.startswith("unity_crew?") else []) if method == "GET" else []
+        env = {"SUPABASE_URL": "x", "SUPABASE_SERVICE_ROLE_KEY": "x", "CREW_OWNER_ID": "0" * 36}
+        files = {"register.json": register_, "proofs.json": {}, "outside.json": {"packs": {}}}
+        with mock.patch.dict(os.environ, env), mock.patch.object(sync, "rest", rest), \
+                mock.patch.object(sync.prove, "brain_of", lambda m: "b"), \
+                mock.patch.object(sync, "load", lambda p, default=None: files.get(os.path.basename(p), default)), \
+                mock.patch.object(sync, "save", lambda p, v: saved.__setitem__(p, v)):
+            self.assertEqual(sync.main([]), 0)
+        a, b = next(body for method, _, body in calls if method == "POST")
+        self.assertEqual((a["paused"], a["proof"], a["last_used_at"]), (True, page[0]["proof"], page[0]["last_used_at"]))
+        self.assertEqual((b["paused"], b["last_used_at"]), (False, None))
+        self.assertEqual(saved[sync.LOCAL_PAUSED], ["p:a"])
+        self.assertIn("paused=is.false", next(path for method, path, _ in calls if method == "DELETE"))
+
     def test_buttons(self):
-        entry, paused, pins = {"id": "p:s", "pack": "p"}, set(), {"packs": {"p": {"previous": None}}}
+        entry, paused, pins = {"id": "p:s", "pack": "p", "kind": "skill"}, set(), {"packs": {"p": {"previous": None}}}
         self.assertEqual(sync.carry_out({"action": "pause"}, entry, paused, pins)[0], "done")
         self.assertEqual(paused, {"p:s"})
         sync.carry_out({"action": "resume"}, entry, paused, pins)
