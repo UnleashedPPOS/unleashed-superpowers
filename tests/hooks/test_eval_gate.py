@@ -536,13 +536,23 @@ class Loopholes(Fixture):
                 (run + " 2>&1 | tail -20",
                  {"stdout": "case 12/50\n\x1b[0mheavy-run: the memory brake stopped `x`", "exit_code": 0}),
                 (run + " &", {"stdout": "", "exit_code": 0}),
+                (f"({run} &)", {"stdout": "", "exit_code": 0}),
+                (f"bash -c '{run} &'", {"stdout": "", "exit_code": 0}),
                 (run + " 2>/dev/null; true", {"stdout": "case 12/50", "exit_code": 0}),
+                (run + " 2>/tmp/e.log; true", {"stdout": "case 12/50", "exit_code": 0}),
+                (run + " 2>&1 | grep -v heavy-run", {"stdout": "case 12/50", "exit_code": 0}),
                 (f"{hr} --budget=30 npm run lint; {ev}",
                  {"stdout": "3/50\n", "stderr": "heavy-run: still queued after 30s", "exit_code": 1})):
-            self.ran(run, d)
+            self.ran(run, d, stdout=" Test Files  1 passed (1)\n      Tests  9 passed (9)\n")
             self.assertIsNone(self.bash("git commit -am 'perf: x'", d), "a real pass behind the queue counts")
             self.bash(cmd, d, event="PostToolUse", resp=resp)
             still()
+        # Cut off by the pipe or not, the runner's own closing line is proof.
+        self.bash(run + " 2>/dev/null | tail -20", d, event="PostToolUse", resp={
+            "stdout": " Test Files  1 passed (1)\n      Tests  9 passed (9)\n", "exit_code": 0})
+        self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
+        self.bash(run, d, event="PostToolUse", resp={"stdout": "heavy-run: still queued after 30s"})
+        still()
         # The brake stopped it once, heavy-run retried it and it passed.
         self.bash(run, d, event="PostToolUse", resp={
             "stdout": "50/50\n", "stderr": "heavy-run: the memory brake stopped `x`; re-queuing", "exit_code": 0})

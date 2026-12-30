@@ -731,10 +731,9 @@ def post(tool, inp, resp, cwd, reg):
             code = code if code else 130
     elif isinstance(resp, str):
         out = resp
-    # Its own "stopped" line can be thrown away with stderr, so a masked status then proves nothing.
-    hidden = "heavy-run" in cmd and re.search(r"2>\s*/dev/null", cmd)
-    not_run = bool(HEAVY_NOT_RUN.search(out) or hidden)
-    background = re.search(r"(?<![&>])&\s*$", cmd)  # still going: exit 0 is the shell's, not the eval's
+    not_run = bool(HEAVY_NOT_RUN.search(out))
+    # Still going: exit 0 is the shell's, not the eval's.
+    background = inp.get("run_in_background") or re.search(r"(?<![&>|])&(?![&>])", cmd)
     out = HEAVY_LINE.sub("", out)
     tail = out[-600:]
     # Judge whole lines only: a cut through `3 failed, 10 passed in 2s` must not leave `10 passed in 2s`.
@@ -754,8 +753,9 @@ def post(tool, inp, resp, cwd, reg):
             ok = False
         elif summary is not None:  # status masked or not reported: the runner's own closing line decides
             ok = summary[0] and quiet and all(whole_tail(sep, x, summary[2]) for sep, x in after)
-        else:  # no closing line either: believe a score only if nothing after the eval printed
-            ok = score is not None and quiet
+        else:  # no closing line either: believe a score only if nothing after the eval printed. Behind heavy-run
+            # never: a progress count is all that's left when its "stopped" line is thrown away.
+            ok = score is not None and quiet and "heavy-run" not in cmd
         state.setdefault(repo, {})[n] = {"ts": time.time(), "cmd": cmd[:300], "tail": tail,
                                          "exit": code if observable and not background else None, "score": score, "ok": ok}
     save_state(state)
