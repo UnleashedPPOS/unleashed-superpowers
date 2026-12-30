@@ -99,6 +99,7 @@ def main(argv=None):
     register = load(os.path.join(CREW, "register.json"))
     by_id = {e["id"]: e for e in register["entries"]}
     paused, pins = set(load(PAUSED, [])), load(daily.PINS)
+    brain = prove.brain_of(a.model)   # first, so a failure here happens before any button is carried out
     done = []
     for req in rest("GET", f"unity_crew_requests?state=eq.asked&user_id=eq.{owner}&order=created_at"):
         try:
@@ -109,7 +110,7 @@ def main(argv=None):
     save(PAUSED, sorted(paused))
     save(LOCAL_PAUSED, sorted(paused))
     save(daily.PINS, pins)
-    sending = rows(register, load(os.path.join(CREW, "proofs.json"), {}), paused, pins, prove.brain_of(a.model),
+    sending = rows(register, load(os.path.join(CREW, "proofs.json"), {}), paused, pins, brain,
                    last_used(a.transcripts), owner)
     if not a.transcripts:      # never wipe a "last used" another machine wrote
         for r in sending:
