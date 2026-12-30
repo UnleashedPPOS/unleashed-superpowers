@@ -513,6 +513,51 @@ class Loopholes(Fixture):
         self.ran("bash -c 'npm run eval:triage'", d)
         self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
 
+    def test_an_eval_behind_the_heavy_run_queue_is_recorded(self):
+        d = self.model_change()
+        hr = "/Users/me/bin/heavy-run"
+        run = hr + " --budget=30 npm run eval:triage"
+        ev = "npm run eval:triage"
+        still = lambda: self.assertIsNotNone(self.bash("git commit -am 'perf: x'", d))  # noqa: E731
+        slots = "slots 1/2 busy, pressure=1\nqueued: 0\n"
+        self.ran(hr + " --budget=30 grep eval:triage f", d)
+        self.ran(hr + " --status " + ev, d, stdout=slots)
+        self.ran(hr + " --budget=30 --status " + ev, d, stdout=slots)
+        self.assertFalse(os.path.exists(self.state), "neither of these runs the eval")
+        for cmd, resp in (
+                (run, {"stdout": "", "stderr": "heavy-run: still queued after 30s (place 1/2 kept)."}),
+                (run, {"stdout": "", "stderr": "heavy-run: cannot run npm: 1/1"}),
+                (run, {"stdout": "", "stderr": "heavy-run: waiting your turn (2/2 slots); you are #1 in line\n"}),
+                (run + "; true", {"stdout": "case 12/50", "stderr": "heavy-run: the memory brake stopped `x`", "exit_code": 0}),
+                (f"{hr} --status; {ev}; true", {"stdout": slots + "npm ERR! crashed\n", "exit_code": 0}),
+                (f"{hr} --status; {run}", {"stdout": slots}),
+                (f"{hr} --budget=30 --status; {ev}; true", {"stdout": slots + "npm ERR! crashed\n", "exit_code": 0}),
+                (run + " 2>&1 | tail -20", {"stdout": "case 12/50heavy-run: the memory brake stopped `x`", "exit_code": 0}),
+                (run + " 2>&1 | tail -20",
+                 {"stdout": "case 12/50\n\x1b[0mheavy-run: the memory brake stopped `x`", "exit_code": 0}),
+                (run + " &", {"stdout": "", "exit_code": 0}),
+                (f"({run} &)", {"stdout": "", "exit_code": 0}),
+                (f"bash -c '{run} &'", {"stdout": "", "exit_code": 0}),
+                (run + " 2>/dev/null; true", {"stdout": "case 12/50", "exit_code": 0}),
+                (run + " 2>/tmp/e.log; true", {"stdout": "case 12/50", "exit_code": 0}),
+                (run + " 2>&1 | grep -v heavy-run", {"stdout": "case 12/50", "exit_code": 0}),
+                (f"{hr} --budget=30 npm run lint; {ev}",
+                 {"stdout": "3/50\n", "stderr": "heavy-run: still queued after 30s", "exit_code": 1})):
+            self.ran(run, d, stdout=" Test Files  1 passed (1)\n      Tests  9 passed (9)\n")
+            self.assertIsNone(self.bash("git commit -am 'perf: x'", d), "a real pass behind the queue counts")
+            self.bash(cmd, d, event="PostToolUse", resp=resp)
+            still()
+        # Cut off by the pipe or not, the runner's own closing line is proof.
+        self.bash(run + " 2>/dev/null | tail -20", d, event="PostToolUse", resp={
+            "stdout": " Test Files  1 passed (1)\n      Tests  9 passed (9)\n", "exit_code": 0})
+        self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
+        self.bash(run, d, event="PostToolUse", resp={"stdout": "heavy-run: still queued after 30s"})
+        still()
+        # The brake stopped it once, heavy-run retried it and it passed.
+        self.bash(run, d, event="PostToolUse", resp={
+            "stdout": "50/50\n", "stderr": "heavy-run: the memory brake stopped `x`; re-queuing", "exit_code": 0})
+        self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
+
     def test_wrapper_flag_values_are_skipped(self):
         d = self.model_change()
         for cmd in ("sudo -u me npm run eval:triage", "nice -n 5 npm run eval:triage",

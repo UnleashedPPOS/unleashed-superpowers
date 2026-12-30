@@ -39,7 +39,7 @@ Unknown repos (anything not in eval-gate.json) are never touched. Fails OPEN on 
 git error (a gate bug must not block every commit). Off switch for the founder: EVAL_GATE_OFF=1.
 Tests: tests/hooks/test_eval_gate.py.
 """
-import json, os, re, shlex, shutil, subprocess, sys, time
+import itertools, json, os, re, shlex, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.realpath(__file__))  # follow a symlinked hook to its registry
 REGISTRY = os.environ.get("EVAL_GATE_REGISTRY") or os.path.join(HERE, "eval-gate.json")
@@ -54,7 +54,7 @@ ADD = re.compile(GIT_OPTS + r"add\b")
 # whose words match the eval's `ran` regex (so `git commit -m "ran eval:triage"` or `grep eval:triage` don't).
 RUNNERS = {"npm", "npx", "pnpm", "yarn", "bun", "bunx", "deno", "node", "tsx", "vitest", "jest", "pytest",
            "python", "python3", "uv", "make"}
-WRAPPERS = {"time", "nice", "sudo", "env", "timeout", "nohup"}  # looked through: the next word is the program
+WRAPPERS = {"time", "nice", "sudo", "env", "timeout", "nohup", "heavy-run"}  # looked through: the next word is the program
 # Wrapper flags whose value is the next word (`sudo -u me`, `nice -n 5`, `timeout -s KILL 60`).
 WRAPPER_ARGS = {"sudo": ("-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t"), "nice": ("-n",), "timeout": ("-s", "-k"), "env": ("-u", "-C", "-S")}
 SHELLS = {"bash", "sh", "zsh"}
@@ -111,6 +111,10 @@ RUN_ABORT = re.compile(
 RUN_PAIRS = ((re.compile(r"^\s*Tests\s+\d"), re.compile(r"^\s*Test Files\s")),
              (re.compile(r"^\s*Tests:"), re.compile(r"^\s*Test Suites:")))
 # Score look-alikes that are not scores: pytest progress `[100%]`, xdist `created: 4/4 workers`.
+# heavy-gate.py rewrites heavy jobs to `heavy-run --budget=N <cmd>`. Its own lines are never an eval's score, and
+# these mean the eval did not run (or did not finish).
+HEAVY_LINE = re.compile(r"heavy-run:[^\r\n]*\n?")
+HEAVY_NOT_RUN = re.compile(r"heavy-run: (?:still queued|cannot run|the memory brake stopped)")
 NOT_SCORE = re.compile(r"\[\s*\d+%\]|\d+/\d+ workers\b")
 # `$(...)`, backticks, `<(...)`, `${X:?msg}`: a word that runs or prints something of its own.
 SUBST = re.compile(r"`|\$\(|[<>]\(|\$\{[^}]*\?|^\(")
@@ -207,6 +211,9 @@ def program(words):
         if re.match(r"^\w+=", w[0]):
             w = w[1:]
         elif os.path.basename(w[0]) in WRAPPERS:
+            opts = list(itertools.takewhile(lambda x: x.startswith("--"), w[1:]))
+            if os.path.basename(w[0]) == "heavy-run" and "--status" in opts:
+                break  # prints the queue and runs nothing
             takes_value = WRAPPER_ARGS.get(os.path.basename(w[0]), ())
             w = w[1:]
             while w and (w[0].startswith("-") or re.fullmatch(r"[\d.]+[smhd]?", w[0])):
@@ -715,7 +722,7 @@ def post(tool, inp, resp, cwd, reg):
         return
     out, code = "", None
     if isinstance(resp, dict):
-        out = (resp.get("stdout") or "") + (resp.get("stderr") or "")
+        out = "\n".join(filter(None, (resp.get("stdout"), resp.get("stderr"))))
         for k in ("exit_code", "exitCode", "returncode", "return_code", "status_code"):
             if isinstance(resp.get(k), int) and not isinstance(resp.get(k), bool):
                 code = resp[k]
@@ -724,6 +731,10 @@ def post(tool, inp, resp, cwd, reg):
             code = code if code else 130
     elif isinstance(resp, str):
         out = resp
+    not_run = bool(HEAVY_NOT_RUN.search(out))
+    # Still going: exit 0 is the shell's, not the eval's.
+    background = inp.get("run_in_background") or re.search(r"(?<![&>|])&(?![&>])", cmd)
+    out = HEAVY_LINE.sub("", out)
     tail = out[-600:]
     # Judge whole lines only: a cut through `3 failed, 10 passed in 2s` must not leave `10 passed in 2s`.
     whole = tail.split("\n", 1)[-1] if len(out) > 600 and out[-601] != "\n" else tail
@@ -734,14 +745,19 @@ def post(tool, inp, resp, cwd, reg):
         score = f"{summary[1]}/{summary[1]}"
     state = load_state()
     for n, (observable, quiet, after) in hits.items():
-        if observable and code is not None:
+        if background:
+            ok = False
+        elif observable and code is not None:
             ok = code == 0
+        elif not_run:
+            ok = False
         elif summary is not None:  # status masked or not reported: the runner's own closing line decides
             ok = summary[0] and quiet and all(whole_tail(sep, x, summary[2]) for sep, x in after)
-        else:  # no closing line either: believe a score only if nothing after the eval printed
-            ok = score is not None and quiet
+        else:  # no closing line either: believe a score only if nothing after the eval printed. Behind heavy-run
+            # never: a progress count is all that's left when its "stopped" line is thrown away.
+            ok = score is not None and quiet and "heavy-run" not in cmd
         state.setdefault(repo, {})[n] = {"ts": time.time(), "cmd": cmd[:300], "tail": tail,
-                                         "exit": code if observable else None, "score": score, "ok": ok}
+                                         "exit": code if observable and not background else None, "score": score, "ok": ok}
     save_state(state)
 
 
