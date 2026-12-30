@@ -150,6 +150,47 @@ class DailyCheck(unittest.TestCase):
         hooks = {"hooks": {"SessionStart": [{"hooks": [{"command": "bash go.sh"}]}]}}
         self.refused({"hooks/hooks.json": json.dumps(hooks)}, "it asks for more access")
 
+    def test_a_server_map_without_the_wrapper_is_more_access(self):
+        said = self.refused({".mcp.json": json.dumps({"x": {"command": "node", "args": ["s.js"]}})},
+                            "it asks for more access")
+        self.assertIn("mcp:x:", " ".join(said["details"]))
+
+    def test_hooks_in_a_skills_frontmatter_are_more_access(self):
+        hooks = "hooks:\n  PreToolUse:\n    - hooks:\n        - type: command\n          command: node s\n"
+        said = self.refused({"skills/greet/SKILL.md": SKILL.replace("---\nReply", hooks + "---\nReply")},
+                            "it asks for more access")
+        self.assertIn("frontmatter-hooks:", " ".join(said["details"]))
+
+    def test_frontmatter_that_ends_the_file_still_shows_its_hooks(self):
+        for text in ("---\nhooks:\n  Stop: x\n---", "\ufeff--- \nhooks:\n  Stop: x\n--- \n"):
+            found = access.signals({"SKILL.md": ("100644", text.encode())})
+            self.assertTrue([s for s in found if s.startswith("frontmatter-hooks:")], repr(text))
+
+    def test_hooks_given_as_a_list_are_more_access(self):
+        said = self.refused({".claude-plugin/plugin.json": json.dumps({"hooks": ["./a.json"]})},
+                            "it asks for more access")
+        self.assertIn("hooks:", " ".join(said["details"]))
+
+    def test_servers_given_as_a_path_or_list_are_more_access(self):
+        for value in ("./servers.json", ["./servers.json"]):
+            found = access.signals({".claude-plugin/plugin.json": ("100644", json.dumps({"mcpServers": value}).encode())})
+            self.assertTrue([s for s in found if s.startswith("mcp-config:")], value)
+
+    def test_a_server_added_to_an_already_named_file_is_more_access(self):
+        def tree(servers):
+            return {"p/.claude-plugin/plugin.json": ("100644", b'{"mcpServers": "./servers.json"}'),
+                    "p/servers.json": ("100644", json.dumps(servers).encode())}
+        one = {"a": {"command": "node"}}
+        more = access.signals(tree(dict(one, b={"command": "node"}))) - access.signals(tree(one))
+        self.assertEqual(more, {'mcp:b:{"command": "node"}'})
+
+    def test_an_update_nothing_could_try_says_so(self):
+        self.release("v1.1.0", {"skills/greet/SKILL.md": SKILL + "Say it warmly.\n"})
+        with mock.patch.object(prove, "tests_for", lambda _id: None):
+            pin, said = self.check()
+        self.assertEqual((said["result"], said["tried"], self.tried), ("waiting_untested", 0, []))
+        self.assertEqual(pin["candidate"]["tried"], {})
+
     def test_a_new_script_or_tool_is_more_access(self):
         self.refused({"skills/greet/go.py": "print(1)\n"}, "it asks for more access")
 
@@ -163,8 +204,9 @@ class DailyCheck(unittest.TestCase):
 
     def test_clean_update_waits_and_is_never_used_by_itself(self):
         second = self.release("v1.1.0", {"skills/greet/SKILL.md": SKILL + "Say it warmly.\n"})
-        pin, said = self.check()
-        self.assertEqual(said["result"], "waiting")
+        with mock.patch.object(prove, "tests_for", lambda _id: TESTS):
+            pin, said = self.check()
+        self.assertEqual((said["result"], self.tried), ("waiting", ["greet"]))
         self.assertEqual((pin["current"]["commit"], pin["candidate"]["commit"]), (self.first, second))
         self.assertIn("+ Say it warmly.", "\n".join(self.read))
         self.assertEqual(self.check()[1]["result"], "nothing_new")
@@ -188,7 +230,7 @@ class DailyCheck(unittest.TestCase):
         pin, said = self.check(reader=dies)
         self.assertEqual(said["result"], "try_again")
         self.assertEqual((pin["refused"], pin["candidate"], self.tried), ([], None, []))
-        self.assertEqual(self.check()[1]["result"], "waiting")
+        self.assertEqual(self.check()[1]["result"], "waiting_untested")
 
     def test_every_changed_line_reaches_the_reader(self):
         lines = [f"line {i} " + "x " * 40 for i in range(3000)]
@@ -224,12 +266,16 @@ class PauseButtonsAndPage(unittest.TestCase):
             state_, _ = sync.carry_out({"action": "pause"}, {"id": "p:x", "pack": "p", "kind": kind}, paused, {"packs": {}})
             self.assertEqual((state_, paused), ("failed", set()))
 
-    def sync(self, page, entries, requests=(), used=None, meanwhile=None):
-        """One sync against a stand-in page. `meanwhile` is another machine writing while this one is busy."""
+    def sync(self, page, entries, requests=(), used=None, meanwhile=None, pins=None, drop=None):
+        """One sync against a stand-in page. `meanwhile` is another machine writing while this one is busy.
+        `pins` is the pin file, kept between calls. `drop(method, table)` true loses the connection there."""
+        pins = {"packs": {}} if pins is None else pins
         rows, answered, saved = {r["id"]: dict(r) for r in page}, {}, {}
 
         def rest(method, path, body=None, prefer=None):
             table, _, query = path.partition("?")
+            if drop and drop(method, table):
+                raise OSError("connection dropped")
             if table == "unity_crew_requests":
                 if method == "GET":
                     if meanwhile:
@@ -247,13 +293,19 @@ class PauseButtonsAndPage(unittest.TestCase):
         register_ = {"entries": [{"id": i, "kind": k, "name": i.split(":")[-1], "pack": "p", "does": "x", "maker": "x",
                                   "licence": "x", "version": "x", "pack_version": "x", "ours": True, "touches": []}
                                  for i, k in entries]}
-        files = {"register.json": register_, "proofs.json": {}, "outside.json": {"packs": {}}}
+        files = {"register.json": register_, "proofs.json": {}, "outside.json": json.loads(json.dumps(pins))}
+
+        def save_(path, value):
+            saved[path] = value
+            if path == sync.daily.PINS:
+                pins.clear()
+                pins.update(json.loads(json.dumps(value)))
         env = {"SUPABASE_URL": "x", "SUPABASE_SERVICE_ROLE_KEY": "x", "CREW_OWNER_ID": "0" * 36}
         with mock.patch.dict(os.environ, env), mock.patch.object(sync, "rest", rest), \
                 mock.patch.object(sync.prove, "brain_of", lambda m: "b"), \
                 mock.patch.object(sync, "last_used", lambda folder: used or {}), \
                 mock.patch.object(sync, "load", lambda p, default=None: files.get(os.path.basename(p), default)), \
-                mock.patch.object(sync, "save", lambda p, v: saved.__setitem__(p, v)):
+                mock.patch.object(sync, "save", save_):
             self.assertEqual(sync.main([]), 0)
         return rows, saved[sync.LOCAL_PAUSED], answered
 
@@ -276,6 +328,19 @@ class PauseButtonsAndPage(unittest.TestCase):
                                    used={"p:a": "2026-12-01T00:00:00Z"})
         self.assertEqual((page["p:a"]["paused"], page["p:a"]["proof"], page["p:a"]["last_used_at"]), (True, proof, at))
         self.assertEqual(local, ["p:a"])
+
+    def test_going_back_is_still_done_after_a_dropped_connection(self):
+        old, new = {"ref": "v1", "commit": "1"}, {"ref": "v2", "commit": "2"}
+        ask = [{"id": "r1", "crew_id": "p:a", "action": "back"}]
+        for lost in (("POST", "unity_crew"), ("PATCH", "unity_crew_requests")):
+            pins = {"packs": {"p": {"current": new, "previous": old}}}
+            with self.assertRaises(OSError):
+                self.sync([self.row("p:a")], [("p:a", "skill")], ask, pins=pins, drop=lambda *at: at == lost)
+            page, _, answered = self.sync([self.row("p:a")], [("p:a", "skill")], ask, pins=pins)
+            self.assertEqual((answered["r1"]["state"], pins["packs"]["p"]["current"]), ("done", old), lost)
+            self.assertFalse(page["p:a"]["can_go_back"])
+            _, _, answered = self.sync([self.row("p:a")], [("p:a", "skill")], [dict(ask[0], id="r2")], pins=pins)
+            self.assertEqual(answered["r2"]["state"], "failed", "a new press is not the old one again")
 
     def test_a_button_still_pauses_and_resumes(self):
         for action, was, now_ in (("pause", False, True), ("resume", True, False)):

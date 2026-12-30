@@ -87,9 +87,13 @@ def carry_out(request, entry, paused, pins, prover=prove.main, twins=()):
         return "done", f"Paused{typed}. Each computer follows at its next sync"
     if action == "back":
         pin = pins["packs"].get(entry["pack"])
-        if not pin or not pin.get("previous"):
-            return "failed", "There is no earlier good version"
-        daily.back(pin)
+        # The pin is saved before the page hears of it, so a request can come round again already carried out.
+        again = pin and not pin.get("previous") and request.get("id") and pin.get("back_request") == request["id"]
+        if not again:
+            if not pin or not pin.get("previous"):
+                return "failed", "There is no earlier good version"
+            daily.back(pin)
+            pin["back_request"] = request.get("id")
         return "done", f"Pinned to {pin['current']['ref']}. It changes on the next install"
     if action == "try":
         code = prover([entry["id"]])

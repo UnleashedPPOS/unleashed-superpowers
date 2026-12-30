@@ -1,7 +1,7 @@
 """What something can touch, what an update newly asks for, and hidden-instruction signs.
 
 Everything here reads files as text. Nothing from a pack is ever run or imported."""
-import json, re
+import json, posixpath, re
 
 from common import frontmatter
 
@@ -56,18 +56,37 @@ def declared_tools(text):
     return out
 
 
-def config_signals(rel, text):
-    """Hooks and MCP servers: code that runs without anyone choosing it."""
+def server_files(tree):
+    """Files a plugin.json names as its MCP servers: a server added inside one is as new as one added to .mcp.json."""
+    out = set()
+    for rel, (_, data) in tree.items():
+        if not ("/" + rel).endswith("/.claude-plugin/plugin.json"):
+            continue
+        try:
+            refs = json.loads(data)["mcpServers"]
+        except (ValueError, KeyError, TypeError):
+            continue
+        root = posixpath.dirname(posixpath.dirname(rel))
+        for ref in refs if isinstance(refs, list) else [refs]:
+            if isinstance(ref, str):
+                out.add(posixpath.normpath(posixpath.join(root, ref.replace("${CLAUDE_PLUGIN_ROOT}/", ""))))
+    return out
+
+
+def config_signals(rel, text, servers=False):
+    """Hooks and MCP servers: code that runs without anyone choosing it.
+    `servers` marks a file that a plugin.json names as its MCP servers."""
     name = rel.rsplit("/", 1)[-1]
-    if not name.endswith(".json"):
+    servers = servers or name == ".mcp.json"
+    if not (servers or name.endswith(".json")):
         return set()
     try:
         data = json.loads(text)
     except ValueError:
-        return {f"unreadable-config:{rel}"} if "hook" in rel or "mcp" in rel else set()
+        return {f"unreadable-config:{rel}"} if servers or "hook" in rel or "mcp" in rel else set()
     out = set()
     if not isinstance(data, dict):
-        return out
+        return {f"mcp-config:{rel}:{json.dumps(data, sort_keys=True)}"} if servers and data else out
     hooks = data.get("hooks")
     if isinstance(hooks, dict):
         for event, groups in hooks.items():
@@ -76,14 +95,22 @@ def config_signals(rel, text):
                     out.add(f"hook:{event}:{g.get('matcher', '*')}:{h.get('command') or h.get('url') or h.get('prompt')}")
     elif isinstance(hooks, str):
         out.add(f"hook-file:{hooks}")
-    for server, cfg in (data.get("mcpServers") or {}).items() if isinstance(data.get("mcpServers"), dict) else []:
-        out.add(f"mcp:{server}:{json.dumps(cfg, sort_keys=True)}")
+    elif hooks:
+        out.add(f"hooks:{rel}:{json.dumps(hooks, sort_keys=True)}")
+    # Without the wrapper, the whole of a server file is the server map.
+    found = data.get("mcpServers", data if servers else None)
+    if isinstance(found, dict):
+        for server, cfg in found.items():
+            out.add(f"mcp:{server}:{json.dumps(cfg, sort_keys=True)}")
+    elif found:
+        out.add(f"mcp-config:{rel}:{json.dumps(found, sort_keys=True)}")
     return out
 
 
 def signals(tree):
     """Every distinct thing a pack asks to be able to do. An update that adds one asks for more access."""
     out = set()
+    servers = server_files(tree)
     for rel, (mode, data) in tree.items():
         if mode == "120000":
             out.add(f"link:{rel}:{data.decode('utf-8', 'replace')}")
@@ -98,7 +125,10 @@ def signals(tree):
             out.add(f"code:{rel}")
         if rel.endswith(".md"):
             out |= {f"tool:{t}" for t in declared_tools(text)}
-        out |= config_signals(rel, text)
+            hooks = frontmatter(text).get("hooks")
+            if hooks:
+                out.add(f"frontmatter-hooks:{rel}:{json.dumps(hooks, sort_keys=True, default=str)}")
+        out |= config_signals(rel, text, rel in servers)
         for line in text.splitlines():
             if code or rel.endswith(".json") or ONLINE.search(line) or SEND.search(line):
                 out |= {f"host:{h.lower()}" for h in HOST.findall(line)}

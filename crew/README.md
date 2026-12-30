@@ -8,7 +8,7 @@ The Crew screen in Unleashed OS shows it.
 | Rebuild the register | `python3 scripts/crew/register.py [--pack name=folder]` |
 | The four tests on one skill | `python3 scripts/crew/prove.py unleashed-superpowers:<name>` |
 | Look for newer outside versions | `python3 scripts/crew/daily.py` |
-| Pin a checked version / go back one | `daily.py use <pack>` / `daily.py back <pack>` |
+| Pin a candidate version / go back one | `daily.py use <pack>` / `daily.py back <pack>` |
 | Carry out the screen's buttons and send it the facts | `vault run -- python3 scripts/crew/sync.py --transcripts ~/.claude/projects` |
 
 **States.** Works, Not tested yet, Broken (being fixed), Paused. A proof counts only for the exact version and the exact AI
@@ -21,7 +21,8 @@ graded by code (`regex` or `file_exists`). A skill with no file stays Not tested
 patterns are a first net; the second reader and the no-tools trial are what hold. The trial process carries one credential,
 the model sign-in, and its AI has no tool that runs commands, writes or goes online.
 
-**Never automatic.** The daily check records a candidate. Nothing is installed, updated or removed. Its timer is off
+**Never automatic.** The daily check records a candidate. Only skills with a test file are tried; when the pack has none,
+the result is `waiting_untested`: it passed the access, hidden-words and second-reader checks and nothing was run. Nothing is installed, updated or removed. Its timer is off
 (`routine.daily.json`). Pinning with `use` or `back` changes the pin only; the next install is what changes a machine.
 
 **Overlaps** (`overlaps.json`) is a suggestion. Nothing has been paused or removed.

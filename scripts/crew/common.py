@@ -58,7 +58,7 @@ def version_of(tree):
 
 
 def frontmatter(text):
-    m = re.match(r"---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    m = re.match(r"\ufeff?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", text, re.S)
     if not m:
         return {}
     try:

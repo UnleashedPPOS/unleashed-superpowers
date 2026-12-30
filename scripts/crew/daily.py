@@ -2,14 +2,16 @@
 """The daily check on skills made by other people. It never installs anything.
 
   daily.py                 look for newer versions; gate, read and try each one
-  daily.py use  <pack>     pin the checked candidate (the old pin is kept)
+  daily.py use  <pack>     pin the candidate (the old pin is kept)
   daily.py back <pack>     one step back to the last good pin
 
 For a newer version, in order, each able to refuse it (the old pin then stays):
   1 more access    any new tool, hook, server, script, host or kind of action
   2 hidden words   hidden or key-reading instructions on any added line
   3 second reader  another AI, with no tools, reads every changed line as untrusted text
-  4 trial          the four tests, on a copy of the skill text only, with no keys for anything
+  4 trial          the four tests, on a copy of the skill text only, with no keys for anything.
+                   Only skills with cases in crew/tests are tried. If none has any, the result is
+                   waiting_untested: the candidate passed 1 to 3 and nothing was run
 Files are read straight out of git. Nothing is checked out, installed or run from the pack."""
 import argparse, difflib, json, os, re, secrets, subprocess, sys, tempfile
 
@@ -218,12 +220,12 @@ def check_pack(pack, pin, reader=second_reader, tester=prove.prove):
     if any("could_not_run" in r for r in tried.values()):
         return pin, {"result": "try_again", "ref": ref}      # not remembered, so tomorrow tries again
     pin["candidate"] = {"ref": ref, "commit": commit, "at": stamp, "blocks_read": read, "tried": tried}
-    return pin, {"result": "waiting", "ref": ref, "tried": len(tried)}
+    return pin, {"result": "waiting" if tried else "waiting_untested", "ref": ref, "tried": len(tried)}
 
 
 def use(pin):
     if not pin.get("candidate"):
-        raise ValueError("there is no checked newer version")
+        raise ValueError("there is no newer version waiting")
     c = pin.pop("candidate")
     pin["previous"], pin["current"] = pin["current"], {"ref": c["ref"], "commit": c["commit"]}
     return pin
