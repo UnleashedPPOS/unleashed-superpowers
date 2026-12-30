@@ -1,0 +1,83 @@
+{
+ "turns_up": [
+  "Write me the brief for a sub-agent that will add CSV export to the invoices page.",
+  "Draft the routine prompt for a nightly job that checks our links.",
+  "I need a lane prompt for a build session that adds dark mode.",
+  "Template the agent brief we'll use for every bug-fix job.",
+  "You built the settings page and added two things I didn't ask for. Write up the additions for me."
+ ],
+ "stays_out": [
+  "What port does Postgres use by default?",
+  "Fix this: `const a = [1,2,3]; a.map(x => x*2` is a syntax error.",
+  "Write a two line thank you text to my neighbour.",
+  "What is 17% of 240?",
+  "Rename the variable `tmp` to `total` in: `let tmp = 0; tmp += 1;`"
+ ],
+ "jobs": [
+  {
+   "prompt": "Write a short brief for a sub-agent: add a delete-account button to the settings screen. Reply with the brief only.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "missing",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "could go wrong",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "already exists",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "newer or better",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "Write a routine prompt for a daily backup check. Reply with the prompt only.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "missing",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "could go wrong",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "already exists",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "newer or better",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "In a build report, list these two additions for the founder: an empty state, and a retry button. Reply with the list only.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "kept",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "not needed",
+     "flags": "i"
+    }
+   ]
+  }
+ ]
+}

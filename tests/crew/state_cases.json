@@ -1,0 +1,17 @@
+{
+ "now": "2026-12-30T12:00:00Z",
+ "version": "aaa",
+ "brain": "b1",
+ "cases": [
+  {"name": "never proved", "proof": null, "paused": false, "state": "not_tested"},
+  {"name": "all four pass", "proof": {"version": "aaa", "brain": "b1", "at": "2026-12-29T12:00:00Z", "checks": {"turns_up": true, "stays_out": true, "does_job": true, "earns_place": true}}, "paused": false, "state": "works"},
+  {"name": "just inside 30 days", "proof": {"version": "aaa", "brain": "b1", "at": "2026-11-30T12:00:01Z", "checks": {"turns_up": true, "stays_out": true, "does_job": true, "earns_place": true}}, "paused": false, "state": "works"},
+  {"name": "works runs out at 30 days", "proof": {"version": "aaa", "brain": "b1", "at": "2026-11-30T12:00:00Z", "checks": {"turns_up": true, "stays_out": true, "does_job": true, "earns_place": true}}, "paused": false, "state": "not_tested"},
+  {"name": "version changed", "proof": {"version": "old", "brain": "b1", "at": "2026-12-29T12:00:00Z", "checks": {"turns_up": true, "stays_out": true, "does_job": true, "earns_place": true}}, "paused": false, "state": "not_tested"},
+  {"name": "AI changed", "proof": {"version": "aaa", "brain": "b0", "at": "2026-12-29T12:00:00Z", "checks": {"turns_up": true, "stays_out": true, "does_job": true, "earns_place": true}}, "paused": false, "state": "not_tested"},
+  {"name": "failed the job", "proof": {"version": "aaa", "brain": "b1", "at": "2026-12-29T12:00:00Z", "checks": {"turns_up": true, "stays_out": true, "does_job": false, "earns_place": false}}, "paused": false, "state": "broken"},
+  {"name": "old failure stays broken", "proof": {"version": "aaa", "brain": "b1", "at": "2026-10-01T12:00:00Z", "checks": {"turns_up": false, "stays_out": true, "does_job": true, "earns_place": true}}, "paused": false, "state": "broken"},
+  {"name": "no better with it", "proof": {"version": "aaa", "brain": "b1", "at": "2026-12-29T12:00:00Z", "checks": {"turns_up": true, "stays_out": true, "does_job": true, "earns_place": false}}, "paused": false, "state": "paused"},
+  {"name": "paused by hand", "proof": null, "paused": true, "state": "paused"}
+ ]
+}

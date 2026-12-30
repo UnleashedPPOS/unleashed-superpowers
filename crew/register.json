@@ -1,0 +1,6566 @@
+{
+ "entries": [
+  {
+   "does": "Quick sorting inside our own tools",
+   "id": "ai:Bedrock, then Groq",
+   "kind": "ai",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Bedrock, then Groq",
+   "ours": false,
+   "pack": "ai",
+   "pack_version": null,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Not signed in yet",
+   "id": "ai:ChatGPT",
+   "kind": "ai",
+   "licence": null,
+   "maker": "Not known",
+   "name": "ChatGPT",
+   "ours": false,
+   "pack": "ai",
+   "pack_version": null,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Small clear jobs, watching and tidying",
+   "id": "ai:Haiku",
+   "kind": "ai",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Haiku",
+   "ours": false,
+   "pack": "ai",
+   "pack_version": null,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Being chosen for the new server",
+   "id": "ai:Local AI",
+   "kind": "ai",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Local AI",
+   "ours": false,
+   "pack": "ai",
+   "pack_version": null,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Plans, checks and makes the hard calls",
+   "id": "ai:Opus",
+   "kind": "ai",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Opus",
+   "ours": false,
+   "pack": "ai",
+   "pack_version": null,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Builds",
+   "id": "ai:Sonnet",
+   "kind": "ai",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Sonnet",
+   "ours": false,
+   "pack": "ai",
+   "pack_version": null,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Customize a Claude Code plugin for a specific organization's tools and workflows.",
+   "id": "cowork-plugin-management:cowork-plugin-customizer",
+   "kind": "skill",
+   "licence": "Apache-2.0",
+   "maker": "Anthropic",
+   "name": "cowork-plugin-customizer",
+   "ours": false,
+   "pack": "cowork-plugin-management",
+   "pack_version": "0.2.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "d193d5f0061b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Guide users through creating a new plugin from scratch in a cowork session.",
+   "id": "cowork-plugin-management:create-cowork-plugin",
+   "kind": "skill",
+   "licence": "Apache-2.0",
+   "maker": "Anthropic",
+   "name": "create-cowork-plugin",
+   "ours": false,
+   "pack": "cowork-plugin-management",
+   "pack_version": "0.2.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "fb35407ee8d0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time, and consistency metrics",
+   "id": "everything-claude-code:agent-eval",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "agent-eval",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "233845b2477d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates.",
+   "id": "everything-claude-code:agent-harness-construction",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "agent-harness-construction",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c6a3646c524d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Add x402 payment execution to AI agents — per-task budgets, spending controls, and non-custodial wallets via MCP tools.",
+   "id": "everything-claude-code:agent-payment-x402",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "agent-payment-x402",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "40ed667d9171",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Software architecture specialist for system design, scalability, and technical decision-making.",
+   "id": "everything-claude-code:agent:architect",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "architect",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "b92ae41d1926",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Build and TypeScript error resolution specialist.",
+   "id": "everything-claude-code:agent:build-error-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "build-error-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "3cc639ab3ccc",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Personal communication chief of staff that triages email, Slack, LINE, and Messenger.",
+   "id": "everything-claude-code:agent:chief-of-staff",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "chief-of-staff",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "44a91fcefc81",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert code review specialist.",
+   "id": "everything-claude-code:agent:code-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "code-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "63bb2fa57ba6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "C++ build, CMake, and compilation error resolution specialist.",
+   "id": "everything-claude-code:agent:cpp-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ea199278e3cb",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert C++ code reviewer specializing in memory safety, modern C++ idioms, concurrency, and performance.",
+   "id": "everything-claude-code:agent:cpp-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ae7033fea6d3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert C# code reviewer specializing in .NET conventions, async patterns, security, nullable reference types, and performance.",
+   "id": "everything-claude-code:agent:csharp-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "csharp-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "f8edec3ff57d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Dart/Flutter build, analysis, and dependency error resolution specialist.",
+   "id": "everything-claude-code:agent:dart-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "dart-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "57f8bfe1c522",
+   "words_from": "the maker"
+  },
+  {
+   "does": "PostgreSQL database specialist for query optimization, schema design, security, and performance.",
+   "id": "everything-claude-code:agent:database-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "database-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a57eca0e91d1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Documentation and codemap specialist.",
+   "id": "everything-claude-code:agent:doc-updater",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "doc-updater",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "1bea00192666",
+   "words_from": "the maker"
+  },
+  {
+   "does": "When the user asks how to use a library, framework, or API or needs up-to-date code examples, use Context7 MCP to fetch current documentation and return…",
+   "id": "everything-claude-code:agent:docs-lookup",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "docs-lookup",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "98b6672ada21",
+   "words_from": "the maker"
+  },
+  {
+   "does": "End-to-end testing specialist using Vercel Agent Browser (preferred) with Playwright fallback.",
+   "id": "everything-claude-code:agent:e2e-runner",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "e2e-runner",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "b33b4159f5f6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Flutter and Dart code reviewer.",
+   "id": "everything-claude-code:agent:flutter-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "flutter-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b698e5e4d1c1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "GAN Harness — Evaluator agent.",
+   "id": "everything-claude-code:agent:gan-evaluator",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gan-evaluator",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "8a5b31c1d65f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "GAN Harness — Generator agent.",
+   "id": "everything-claude-code:agent:gan-generator",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gan-generator",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3ffe24f12466",
+   "words_from": "the maker"
+  },
+  {
+   "does": "GAN Harness — Planner agent.",
+   "id": "everything-claude-code:agent:gan-planner",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gan-planner",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "da5e81665661",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Go build, vet, and compilation error resolution specialist.",
+   "id": "everything-claude-code:agent:go-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "go-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4280c733b0dd",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert Go code reviewer specializing in idiomatic Go, concurrency patterns, error handling, and performance.",
+   "id": "everything-claude-code:agent:go-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "go-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1e871c16f479",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Analyze and improve the local agent harness configuration for reliability, cost, and throughput.",
+   "id": "everything-claude-code:agent:harness-optimizer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "harness-optimizer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ba30f6b9e0b9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Reviews healthcare application code for clinical safety, CDSS accuracy, PHI compliance, and medical data integrity.",
+   "id": "everything-claude-code:agent:healthcare-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "healthcare-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "21364766d668",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Java/Maven/Gradle build, compilation, and dependency error resolution specialist.",
+   "id": "everything-claude-code:agent:java-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "java-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ee147ddb518d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert Java and Spring Boot code reviewer specializing in layered architecture, JPA patterns, security, and concurrency.",
+   "id": "everything-claude-code:agent:java-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "java-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "296813a663b0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Kotlin/Gradle build, compilation, and dependency error resolution specialist.",
+   "id": "everything-claude-code:agent:kotlin-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "189f3c167fdb",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Kotlin and Android/KMP code reviewer.",
+   "id": "everything-claude-code:agent:kotlin-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a537a9fc7559",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate autonomous agent loops, monitor progress, and intervene safely when loops stall.",
+   "id": "everything-claude-code:agent:loop-operator",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "loop-operator",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b9347af7b7a1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fork any project for open-sourcing.",
+   "id": "everything-claude-code:agent:opensource-forker",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "opensource-forker",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "753582c2be5f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Generate complete open-source packaging for a sanitized project.",
+   "id": "everything-claude-code:agent:opensource-packager",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "opensource-packager",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "97464d54877d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Verify an open-source fork is fully sanitized before release.",
+   "id": "everything-claude-code:agent:opensource-sanitizer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "opensource-sanitizer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "33e8c063e66e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Performance analysis and optimization specialist.",
+   "id": "everything-claude-code:agent:performance-optimizer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "performance-optimizer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "6a44b2e9539a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert planning specialist for complex features and refactoring.",
+   "id": "everything-claude-code:agent:planner",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "planner",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "fdca9be6f06d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance.",
+   "id": "everything-claude-code:agent:python-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "python-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "93026b952d4c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "PyTorch runtime, CUDA, and training error resolution specialist.",
+   "id": "everything-claude-code:agent:pytorch-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pytorch-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "f00531192058",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Dead code cleanup and consolidation specialist.",
+   "id": "everything-claude-code:agent:refactor-cleaner",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "refactor-cleaner",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "b6f9f497057a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Rust build, compilation, and dependency error resolution specialist.",
+   "id": "everything-claude-code:agent:rust-build-resolver",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-build-resolver",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3d55e427e5a0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert Rust code reviewer specializing in ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns.",
+   "id": "everything-claude-code:agent:rust-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "981c13bd5319",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Security vulnerability detection and remediation specialist.",
+   "id": "everything-claude-code:agent:security-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "security-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "de3f2d6ee01c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Test-Driven Development specialist enforcing write-tests-first methodology.",
+   "id": "everything-claude-code:agent:tdd-guide",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "tdd-guide",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "481ced9f979b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Expert TypeScript/JavaScript code reviewer specializing in type safety, async correctness, Node/web security, and idiomatic patterns.",
+   "id": "everything-claude-code:agent:typescript-reviewer",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "typescript-reviewer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "8e5d424d8ec9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing.",
+   "id": "everything-claude-code:agentic-engineering",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "agentic-engineering",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3c189239b9c2",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Engineering operating model for teams where AI agents generate a large share of implementation output.",
+   "id": "everything-claude-code:ai-first-engineering",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "ai-first-engineering",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "9040d755719c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Regression testing strategies for AI-assisted development.",
+   "id": "everything-claude-code:ai-regression-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "ai-regression-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "bb9b5badfee8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Clean Architecture patterns for Android and Kotlin Multiplatform projects — module structure, dependency rules, UseCases, Repositories, and data layer patterns.",
+   "id": "everything-claude-code:android-clean-architecture",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "android-clean-architecture",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "76c39a6d72e7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs.",
+   "id": "everything-claude-code:api-design",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "api-design",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "01666056cd93",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Capture architectural decisions made during Claude Code sessions as structured ADRs.",
+   "id": "everything-claude-code:architecture-decision-records",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "architecture-decision-records",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "24281b185bfe",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand…",
+   "id": "everything-claude-code:article-writing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "article-writing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "f7820d6632ed",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Transform Claude Code into a fully autonomous agent system with persistent memory, scheduled operations, computer use, and task queuing.",
+   "id": "everything-claude-code:autonomous-agent-harness",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "autonomous-agent-harness",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "4efb4941712a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven multi-agent DAG systems.",
+   "id": "everything-claude-code:autonomous-loops",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "autonomous-loops",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "send"
+   ],
+   "version": "4e3a70c20bf6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes.",
+   "id": "everything-claude-code:backend-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "backend-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "aa0618dab901",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill to measure performance baselines, detect regressions before/after PRs, and compare stack alternatives.",
+   "id": "everything-claude-code:benchmark",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "benchmark",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "a09c8b163e70",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Turn a one-line objective into a step-by-step construction plan for multi-session, multi-agent engineering projects.",
+   "id": "everything-claude-code:blueprint",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "blueprint",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "20b373fd4076",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and…",
+   "id": "everything-claude-code:brand-voice",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "brand-voice",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4c98b349ec67",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill to automate visual testing and UI interaction verification using browser automation after deploying features.",
+   "id": "everything-claude-code:browser-qa",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "browser-qa",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3d4ed11f5c10",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Bun as runtime, package manager, bundler, and test runner.",
+   "id": "everything-claude-code:bun-runtime",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "bun-runtime",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "72d37a158ec5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill to monitor a deployed URL for regressions after deploys, merges, or dependency upgrades.",
+   "id": "everything-claude-code:canary-watch",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "canary-watch",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online",
+    "send"
+   ],
+   "version": "aa46f0058dc9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for managing carrier portfolios, negotiating freight rates, tracking carrier performance, allocating freight, and maintaining strategic…",
+   "id": "everything-claude-code:carrier-relationship-management",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "carrier-relationship-management",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3c3d9010b671",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Persistent per-project memory for Claude Code.",
+   "id": "everything-claude-code:ck",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "ck",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "5921f4bc9afe",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Anthropic Claude API patterns for Python and TypeScript.",
+   "id": "everything-claude-code:claude-api",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "claude-api",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "165c2a25687b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Orchestrate multi-agent coding tasks via Claude DevFleet — plan projects, dispatch parallel agents in isolated worktrees, monitor progress, and read structured…",
+   "id": "everything-claude-code:claude-devfleet",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "claude-devfleet",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "405ebce8cc48",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out,…",
+   "id": "everything-claude-code:click-path-audit",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "click-path-audit",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "1d2637fc757a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads.",
+   "id": "everything-claude-code:clickhouse-io",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "clickhouse-io",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "9f8c65eec049",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md.",
+   "id": "everything-claude-code:codebase-onboarding",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "codebase-onboarding",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "86d58343506a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Universal coding standards, best practices, and patterns for TypeScript, JavaScript, React, and Node.js development.",
+   "id": "everything-claude-code:coding-standards",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "coding-standards",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "d561290892d5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Answer a quick side question without interrupting or losing context from the current task.",
+   "id": "everything-claude-code:command:aside",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "aside",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "dc0343a1d99a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:build-fix",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "build-fix",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "56160e4c74d9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:checkpoint",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "checkpoint",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "f1e3736705dc",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the nanoclaw-repl skill.",
+   "id": "everything-claude-code:command:claw",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "claw",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "34f33b222d20",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Code review — local uncommitted changes or GitHub PR (pass PR number/URL for PR mode)",
+   "id": "everything-claude-code:command:code-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "code-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "d30b1a11c899",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the context-budget skill.",
+   "id": "everything-claude-code:command:context-budget",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "context-budget",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8325b6285279",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fix C++ build errors, CMake issues, and linker problems incrementally.",
+   "id": "everything-claude-code:command:cpp-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "7f8bfb6d8077",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Comprehensive C++ code review for memory safety, modern C++ idioms, concurrency, and security.",
+   "id": "everything-claude-code:command:cpp-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "020356560fa1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Enforce TDD workflow for C++.",
+   "id": "everything-claude-code:command:cpp-test",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-test",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "503ee39db4ba",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the claude-devfleet skill.",
+   "id": "everything-claude-code:command:devfleet",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "devfleet",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8bd4aedf279e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the documentation-lookup skill.",
+   "id": "everything-claude-code:command:docs",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "docs",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c08c1fc95445",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the e2e-testing skill.",
+   "id": "everything-claude-code:command:e2e",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "e2e",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "92dca1b4e920",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the eval-harness skill.",
+   "id": "everything-claude-code:command:eval",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "eval",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "fdfd99ddfa3e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Analyze instincts and suggest or generate evolved structures",
+   "id": "everything-claude-code:command:evolve",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "evolve",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "c75631b8c0e5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fix Dart analyzer errors and Flutter build failures incrementally.",
+   "id": "everything-claude-code:command:flutter-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "flutter-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4740e90dad4a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Review Flutter/Dart code for idiomatic patterns, widget best practices, state management, performance, accessibility, and security.",
+   "id": "everything-claude-code:command:flutter-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "flutter-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8d756cf6b23c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Run Flutter/Dart tests, report failures, and incrementally fix test issues.",
+   "id": "everything-claude-code:command:flutter-test",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "flutter-test",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b139322fdce4",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:gan-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gan-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c78d8923e5a4",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:gan-design",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gan-design",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c5590266efe0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fix Go build errors, go vet warnings, and linter issues incrementally.",
+   "id": "everything-claude-code:command:go-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "go-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a2d86e6cebf3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Comprehensive Go code review for idiomatic patterns, concurrency safety, error handling, and security.",
+   "id": "everything-claude-code:command:go-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "go-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3db065654fcd",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Enforce TDD workflow for Go.",
+   "id": "everything-claude-code:command:go-test",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "go-test",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "12ffa313704a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fix Gradle build errors for Android and KMP projects",
+   "id": "everything-claude-code:command:gradle-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gradle-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "dbb5266085b1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:harness-audit",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "harness-audit",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b78bb86db553",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Export instincts from project/global scope to a file",
+   "id": "everything-claude-code:command:instinct-export",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "instinct-export",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "f8186f1846f0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Import instincts from file or URL into project/global scope",
+   "id": "everything-claude-code:command:instinct-import",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "instinct-import",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "159a970053a4",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Show learned instincts (project + global) with confidence",
+   "id": "everything-claude-code:command:instinct-status",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "instinct-status",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4e546a0800c3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Retrieve a Jira ticket, analyze requirements, update status, or add comments.",
+   "id": "everything-claude-code:command:jira",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "jira",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "12541d20fbdd",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fix Kotlin/Gradle build errors, compiler warnings, and dependency issues incrementally.",
+   "id": "everything-claude-code:command:kotlin-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "261b39d737d8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Comprehensive Kotlin code review for idiomatic patterns, null safety, coroutine safety, and security.",
+   "id": "everything-claude-code:command:kotlin-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "625ede7d1eb8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Enforce TDD workflow for Kotlin.",
+   "id": "everything-claude-code:command:kotlin-test",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-test",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "bf9870b306b7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:learn",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "learn",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "292b7f52e422",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Extract reusable patterns from the session, self-evaluate quality before saving, and determine the right save location (Global vs Project).",
+   "id": "everything-claude-code:command:learn-eval",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "learn-eval",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "d7affb7a68ce",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:loop-start",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "loop-start",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "cc5c363bd162",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:loop-status",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "loop-status",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4c9ed2503f12",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:model-route",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "model-route",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8d014bed4e80",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:multi-backend",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "multi-backend",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "04486db00251",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:multi-execute",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "multi-execute",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "08940839efe9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:multi-frontend",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "multi-frontend",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ab6b0e215583",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:multi-plan",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "multi-plan",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "43a2b4f08670",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:multi-workflow",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "multi-workflow",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ed7ede827ec4",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for dmux-workflows and autonomous-agent-harness.",
+   "id": "everything-claude-code:command:orchestrate",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "orchestrate",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ae91aba1dcd0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Restate requirements, assess risks, and create step-by-step implementation plan.",
+   "id": "everything-claude-code:command:plan",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "plan",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "fe21223aca04",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:pm2",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pm2",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "d0d8cb8c77d2",
+   "words_from": "the maker"
+  },
+  {
+   "does": "List known projects and their instinct statistics",
+   "id": "everything-claude-code:command:projects",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "projects",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1f876627c9ec",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Promote project-scoped instincts to global scope",
+   "id": "everything-claude-code:command:promote",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "promote",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4c34da575d4c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the prompt-optimizer skill.",
+   "id": "everything-claude-code:command:prompt-optimize",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prompt-optimize",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3a8ef0f26605",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Quick commit with natural language file targeting — describe what to commit in plain English",
+   "id": "everything-claude-code:command:prp-commit",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prp-commit",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "e473ed3779d3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Execute an implementation plan with rigorous validation loops",
+   "id": "everything-claude-code:command:prp-implement",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prp-implement",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "ffa6ff591040",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Create comprehensive feature implementation plan with codebase analysis and pattern extraction",
+   "id": "everything-claude-code:command:prp-plan",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prp-plan",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4c145024237f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Create a GitHub PR from current branch with unpushed commits — discovers templates, analyzes changes, pushes",
+   "id": "everything-claude-code:command:prp-pr",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prp-pr",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "46e6548b6bcf",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Interactive PRD generator - problem-first, hypothesis-driven product spec with back-and-forth questioning",
+   "id": "everything-claude-code:command:prp-prd",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prp-prd",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4b31832a5dc8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Delete pending instincts older than 30 days that were never promoted",
+   "id": "everything-claude-code:command:prune",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prune",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "758bafdca4a1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Comprehensive Python code review for PEP 8 compliance, type hints, security, and Pythonic idioms.",
+   "id": "everything-claude-code:command:python-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "python-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1c3d209482f5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:quality-gate",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "quality-gate",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "2b2af7bf6bdc",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:refactor-clean",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "refactor-clean",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "daad4f80848f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Load the most recent session file from ~/.claude/session-data/ and resume work with full context from where the last session ended.",
+   "id": "everything-claude-code:command:resume-session",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "resume-session",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "10430c626d83",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the rules-distill skill.",
+   "id": "everything-claude-code:command:rules-distill",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rules-distill",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "028a8c836c1b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Fix Rust build errors, borrow checker issues, and dependency problems incrementally.",
+   "id": "everything-claude-code:command:rust-build",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-build",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "7ffef1d30aa8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Comprehensive Rust code review for ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns.",
+   "id": "everything-claude-code:command:rust-review",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "400b8331bc21",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Enforce TDD workflow for Rust.",
+   "id": "everything-claude-code:command:rust-test",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-test",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "cd7871d8e095",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Adversarial dual-review convergence loop — two independent model reviewers must both approve before code ships.",
+   "id": "everything-claude-code:command:santa-loop",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "santa-loop",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "f073d23548d2",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Save current session state to a dated file in ~/.claude/session-data/ so work can be resumed in a future session with full context.",
+   "id": "everything-claude-code:command:save-session",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "save-session",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ea1be07ec933",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Manage Claude Code session history, aliases, and session metadata.",
+   "id": "everything-claude-code:command:sessions",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "sessions",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3fdd524d8993",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Configure your preferred package manager (npm/pnpm/yarn/bun)",
+   "id": "everything-claude-code:command:setup-pm",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "setup-pm",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "c0c6e102117d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Analyze local git history to extract coding patterns and generate SKILL.md files.",
+   "id": "everything-claude-code:command:skill-create",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "skill-create",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "7be206228cbb",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Show skill portfolio health dashboard with charts and analytics",
+   "id": "everything-claude-code:command:skill-health",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "skill-health",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "19f790a0604b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the tdd-workflow skill.",
+   "id": "everything-claude-code:command:tdd",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "tdd",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "163ad28fefae",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:test-coverage",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "test-coverage",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "fddb54a685e6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:update-codemaps",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "update-codemaps",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "dc551aeb87cf",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Not known",
+   "id": "everything-claude-code:command:update-docs",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "update-docs",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "21310ff9cfbf",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Legacy slash-entry shim for the verification-loop skill.",
+   "id": "everything-claude-code:command:verify",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "verify",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4cac7dc5e2de",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Compose Multiplatform and Jetpack Compose patterns for KMP projects — state management, navigation, theming, performance, and platform-specific UI.",
+   "id": "everything-claude-code:compose-multiplatform-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "compose-multiplatform-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "ae1bc260c31e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Interactive installer for Everything Claude Code — guides users through selecting and installing skills and rules to user-level or project-level directories,…",
+   "id": "everything-claude-code:configure-ecc",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "configure-ecc",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "25ae3dd25053",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Reorganize the user's X and LinkedIn network with review-first pruning, add/follow recommendations, and channel-specific warm outreach drafted in the user's…",
+   "id": "everything-claude-code:connections-optimizer",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "connections-optimizer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "bcf91c0b9e3e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform campaigns.",
+   "id": "everything-claude-code:content-engine",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "content-engine",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "e74868ad0a71",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Cache expensive file processing results using SHA-256 content hashes — path-independent, auto-invalidating, with service layer separation.",
+   "id": "everything-claude-code:content-hash-cache-pattern",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "content-hash-cache-pattern",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "7b6ea8993070",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Audits Claude Code context window consumption across agents, skills, MCP servers, and rules.",
+   "id": "everything-claude-code:context-budget",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "context-budget",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3891bde8b828",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Patterns for continuous autonomous agent loops with quality gates, evals, and recovery controls.",
+   "id": "everything-claude-code:continuous-agent-loop",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "continuous-agent-loop",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "76edc3500e63",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Automatically extract reusable patterns from Claude Code sessions and save them as learned skills for future use.",
+   "id": "everything-claude-code:continuous-learning",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "continuous-learning",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "5fbae0dc7a46",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents.",
+   "id": "everything-claude-code:continuous-learning-v2",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "continuous-learning-v2",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "0cd85fd22967",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching.",
+   "id": "everything-claude-code:cost-aware-llm-pipeline",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cost-aware-llm-pipeline",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "50f38084ba7e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "C++ coding standards based on the C++ Core Guidelines (isocpp.github.io).",
+   "id": "everything-claude-code:cpp-coding-standards",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-coding-standards",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "send"
+   ],
+   "version": "ebb991a034d5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use only when writing/updating/fixing C++ tests, configuring GoogleTest/CTest, diagnosing failing or flaky tests, or adding coverage/sanitizers.",
+   "id": "everything-claude-code:cpp-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "cpp-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a69fe7cbc5e8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky.",
+   "id": "everything-claude-code:crosspost",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "crosspost",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "d36b3b20ca68",
+   "words_from": "the maker"
+  },
+  {
+   "does": "C# and .NET testing patterns with xUnit, FluentAssertions, mocking, integration tests, and test organization best practices.",
+   "id": "everything-claude-code:csharp-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "csharp-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4481c0788813",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate customer billing workflows such as subscriptions, refunds, churn triage, billing-portal recovery, and plan analysis using connected billing tools like…",
+   "id": "everything-claude-code:customer-billing-ops",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "customer-billing-ops",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8f0a0bb7e917",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for customs documentation, tariff classification, duty optimization, restricted party screening, and regulatory compliance across multiple…",
+   "id": "everything-claude-code:customs-trade-compliance",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "customs-trade-compliance",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "fcc33d82f24e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Production-ready Dart and Flutter patterns covering null safety, immutable state, async composition, widget architecture, popular state management frameworks…",
+   "id": "everything-claude-code:dart-flutter-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "dart-flutter-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c1dbc0a05ddf",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything.",
+   "id": "everything-claude-code:data-scraper-agent",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "data-scraper-agent",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "52ea16971713",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Database migration best practices for schema changes, data migrations, rollbacks, and zero-downtime deployments across PostgreSQL, MySQL, and common ORMs…",
+   "id": "everything-claude-code:database-migrations",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "database-migrations",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "b58b1d0b0082",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Multi-source deep research using firecrawl and exa MCPs.",
+   "id": "everything-claude-code:deep-research",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "deep-research",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "a88357335088",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rollback strategies, and production readiness checklists for web…",
+   "id": "everything-claude-code:deployment-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "deployment-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "3bdf388734d6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill to generate or audit design systems, check visual consistency, and review PRs that touch styling.",
+   "id": "everything-claude-code:design-system",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "design-system",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "1d3ca1a982a8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Django architecture patterns, REST API design with DRF, ORM best practices, caching, signals, middleware, and production-grade Django apps.",
+   "id": "everything-claude-code:django-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "django-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "bc71eb4e9ff7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations.",
+   "id": "everything-claude-code:django-security",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "django-security",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "b116d4f9211b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Django testing strategies with pytest-django, TDD methodology, factory_boy, mocking, coverage, and testing Django REST Framework APIs.",
+   "id": "everything-claude-code:django-tdd",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "django-tdd",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "fc84a42fd02c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Verification loop for Django projects: migrations, linting, tests with coverage, security scans, and deployment readiness checks before release or PR.",
+   "id": "everything-claude-code:django-verification",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "django-verification",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "ae5234d0f8b8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Multi-agent orchestration using dmux (tmux pane manager for AI agents).",
+   "id": "everything-claude-code:dmux-workflows",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "dmux-workflows",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "f40bf7091937",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Docker and Docker Compose patterns for local development, container security, networking, volume strategies, and multi-service orchestration.",
+   "id": "everything-claude-code:docker-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "docker-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "68caee965223",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use up-to-date library and framework docs via Context7 MCP instead of training data.",
+   "id": "everything-claude-code:documentation-lookup",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "documentation-lookup",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "d3328f3e516e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications.",
+   "id": "everything-claude-code:dotnet-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "dotnet-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "a1e061c8676a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies.",
+   "id": "everything-claude-code:e2e-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "e2e-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "6c0aaf7a92a9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for electricity and gas procurement, tariff optimization, demand charge management, renewable PPA evaluation, and multi-facility energy cost…",
+   "id": "everything-claude-code:energy-procurement",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "energy-procurement",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "a80e9d93094a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate long-lived agent workloads with observability, security boundaries, and lifecycle management.",
+   "id": "everything-claude-code:enterprise-agent-ops",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "enterprise-agent-ops",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "9fe9bb30390b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Formal evaluation framework for Claude Code sessions implementing eval-driven development (EDD) principles",
+   "id": "everything-claude-code:eval-harness",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "eval-harness",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "22527d72152c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Neural search via Exa MCP for web, code, and company research.",
+   "id": "everything-claude-code:exa-search",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "exa-search",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "7e0ff6cd4432",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Unified media generation via fal.ai MCP — image, video, and audio.",
+   "id": "everything-claude-code:fal-ai-media",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "fal-ai-media",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "83df4b7bc940",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Library-agnostic Flutter/Dart code review checklist covering widget best practices, state management patterns (BLoC, Riverpod, Provider, GetX, MobX, Signals),…",
+   "id": "everything-claude-code:flutter-dart-code-review",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "flutter-dart-code-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "f8d3b8bdef67",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Apple FoundationModels framework for on-device LLM — text generation, guided generation with @Generable, tool calling, and snapshot streaming in iOS 26+.",
+   "id": "everything-claude-code:foundation-models-on-device",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "foundation-models-on-device",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "b11dca8dfcb9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices.",
+   "id": "everything-claude-code:frontend-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "frontend-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4c06b5ec08c3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files.",
+   "id": "everything-claude-code:frontend-slides",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "frontend-slides",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "bc049ecb15c6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "GAN-inspired Generator-Evaluator agent harness for building high-quality applications autonomously.",
+   "id": "everything-claude-code:gan-style-harness",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "gan-style-harness",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "75a8c68a4c2b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Git workflow patterns including branching strategies, commit conventions, merge vs rebase, conflict resolution, and collaborative development best practices…",
+   "id": "everything-claude-code:git-workflow",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "git-workflow",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "3dc7c330c783",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications.",
+   "id": "everything-claude-code:golang-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "golang-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "90e145d643fd",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Go testing patterns including table-driven tests, subtests, benchmarks, fuzzing, and test coverage.",
+   "id": "everything-claude-code:golang-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "golang-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "2625545cfc87",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents.",
+   "id": "everything-claude-code:google-workspace-ops",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "google-workspace-ops",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4bf5c9fde754",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Clinical Decision Support System (CDSS) development patterns.",
+   "id": "everything-claude-code:healthcare-cdss-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "healthcare-cdss-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "55ef206700d7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "EMR/EHR development patterns for healthcare applications.",
+   "id": "everything-claude-code:healthcare-emr-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "healthcare-emr-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "6f4c9dc126bc",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Patient safety evaluation harness for healthcare application deployments.",
+   "id": "everything-claude-code:healthcare-eval-harness",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "healthcare-eval-harness",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "c2f851ea6c9d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Protected Health Information (PHI) and Personally Identifiable Information (PII) compliance patterns for healthcare applications.",
+   "id": "everything-claude-code:healthcare-phi-compliance",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "healthcare-phi-compliance",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "921c9bb2690c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Design, implement, and refactor Ports & Adapters systems with clear domain boundaries, dependency inversion, and testable use-case orchestration across…",
+   "id": "everything-claude-code:hexagonal-architecture",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "hexagonal-architecture",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "2b765231c74d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Audit log all bash commands to ~/.claude/bash-commands.log",
+   "id": "everything-claude-code:hook:posttooluse-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "71c168b33337",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Capture tool use results for continuous learning",
+   "id": "everything-claude-code:hook:posttooluse-10",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-10",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "19b279c45bc1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Cost tracker - log bash tool usage with timestamps",
+   "id": "everything-claude-code:hook:posttooluse-2",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-2",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b9f984e0e372",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Log PR URL and provide review command after PR creation",
+   "id": "everything-claude-code:hook:posttooluse-3",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-3",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "0bc37532bf3f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Example: async hook for build analysis (runs in background without blocking)",
+   "id": "everything-claude-code:hook:posttooluse-4",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-4",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "d953b6953532",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Run quality gate checks after file edits",
+   "id": "everything-claude-code:hook:posttooluse-5",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-5",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "0af300de3cf7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Warn when frontend edits drift toward generic template-looking UI",
+   "id": "everything-claude-code:hook:posttooluse-6",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-6",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ca90faab23f3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Record edited JS/TS file paths for batch format+typecheck at Stop time",
+   "id": "everything-claude-code:hook:posttooluse-7",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-7",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1cd45b7960e5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Warn about console.log statements after edits",
+   "id": "everything-claude-code:hook:posttooluse-8",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-8",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a23567bf7489",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Capture governance events from tool outputs.",
+   "id": "everything-claude-code:hook:posttooluse-9",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttooluse-9",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "cef42112780d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Track failed MCP tool calls, mark unhealthy servers, and attempt reconnect",
+   "id": "everything-claude-code:hook:posttoolusefailure-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "posttoolusefailure-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "01d664168d48",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Save state before context compaction",
+   "id": "everything-claude-code:hook:precompact-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "precompact-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "66fafddb545a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Block git hook-bypass flag to protect pre-commit, commit-msg, and pre-push hooks from being skipped",
+   "id": "everything-claude-code:hook:pretooluse-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a1646927f012",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Capture governance events (secrets, policy violations, approval requests).",
+   "id": "everything-claude-code:hook:pretooluse-10",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-10",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "c8901cfd4eb7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Block modifications to linter/formatter config files.",
+   "id": "everything-claude-code:hook:pretooluse-11",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-11",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "425c54d8d113",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Check MCP server health before MCP tool execution and block unhealthy MCP calls",
+   "id": "everything-claude-code:hook:pretooluse-12",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-12",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "8649382a736c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Auto-start dev servers in tmux with directory-based session names",
+   "id": "everything-claude-code:hook:pretooluse-2",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-2",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "9a2877bd93b4",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Reminder to use tmux for long-running commands",
+   "id": "everything-claude-code:hook:pretooluse-3",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-3",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "0a43fa6e3ade",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Reminder before git push to review changes",
+   "id": "everything-claude-code:hook:pretooluse-4",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-4",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "7124b6ec6f35",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Pre-commit quality check: lint staged files, validate commit message format, detect console.log/debugger/secrets before committing",
+   "id": "everything-claude-code:hook:pretooluse-5",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-5",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "6db531233cfc",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Doc file warning: warn about non-standard documentation files (exit code 0; warns only)",
+   "id": "everything-claude-code:hook:pretooluse-6",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-6",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "86c8010b8992",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Suggest manual compaction at logical intervals",
+   "id": "everything-claude-code:hook:pretooluse-7",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-7",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3ebb65faff1f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Capture tool use observations for continuous learning",
+   "id": "everything-claude-code:hook:pretooluse-8",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-8",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "0ab36b475c64",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Optional InsAIts AI security monitor for Bash/Edit/Write flows.",
+   "id": "everything-claude-code:hook:pretooluse-9",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pretooluse-9",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "030cb4f90ff1",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Session end lifecycle marker (non-blocking)",
+   "id": "everything-claude-code:hook:sessionend-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "sessionend-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "5e2dd838168f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Load previous context and detect package manager on new session",
+   "id": "everything-claude-code:hook:sessionstart-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "sessionstart-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "58838d6c05b4",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Batch format (Biome/Prettier) and typecheck (tsc) all JS/TS files edited this response — runs once at Stop instead of after every Edit",
+   "id": "everything-claude-code:hook:stop-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "stop-1",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3da372d9e54f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Check for console.log in modified files after each response",
+   "id": "everything-claude-code:hook:stop-2",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "stop-2",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "83e8bd8f20f3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Persist session state after each response (Stop carries transcript_path)",
+   "id": "everything-claude-code:hook:stop-3",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "stop-3",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "bb3e76529dce",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Evaluate session for extractable patterns",
+   "id": "everything-claude-code:hook:stop-4",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "stop-4",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "66d273926482",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Track token and cost metrics per session",
+   "id": "everything-claude-code:hook:stop-5",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "stop-5",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1d6ae2323c58",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Send desktop notification (macOS/WSL) with task summary when Claude responds",
+   "id": "everything-claude-code:hook:stop-6",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "stop-6",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "972f6a97a8e0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for demand forecasting, safety stock optimization, replenishment planning, and promotional lift estimation at multi-location retailers.",
+   "id": "everything-claude-code:inventory-demand-planning",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "inventory-demand-planning",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "27b7a8c47f56",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Create and update pitch decks, one-pagers, investor memos, accelerator applications, financial models, and fundraising materials.",
+   "id": "everything-claude-code:investor-materials",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "investor-materials",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "98746d0648a8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising.",
+   "id": "everything-claude-code:investor-outreach",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "investor-outreach",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "969ecf4a5bc9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Pattern for progressively refining context retrieval to solve the subagent context problem",
+   "id": "everything-claude-code:iterative-retrieval",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "iterative-retrieval",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "43754873bd75",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Java coding standards for Spring Boot services: naming, immutability, Optional usage, streams, exceptions, generics, and project layout.",
+   "id": "everything-claude-code:java-coding-standards",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "java-coding-standards",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "9716713e5211",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill when retrieving Jira tickets, analyzing requirements, updating ticket status, adding comments, or transitioning issues.",
+   "id": "everything-claude-code:jira-integration",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "jira-integration",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "95c9a3e7a0e5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "JPA/Hibernate patterns for entity design, relationships, query optimization, transactions, auditing, indexing, pagination, and pooling in Spring Boot.",
+   "id": "everything-claude-code:jpa-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "jpa-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "5349c2d42bb0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error handling, and testing.",
+   "id": "everything-claude-code:kotlin-coroutines-flows",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-coroutines-flows",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "2ee3f13b9c11",
+   "words_from": "the maker"
+  },
+  {
+   "does": "JetBrains Exposed ORM patterns including DSL queries, DAO pattern, transactions, HikariCP connection pooling, Flyway migrations, and repository pattern.",
+   "id": "everything-claude-code:kotlin-exposed-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-exposed-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "89beda914959",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Ktor server patterns including routing DSL, plugins, authentication, Koin DI, kotlinx.serialization, WebSockets, and testApplication testing.",
+   "id": "everything-claude-code:kotlin-ktor-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-ktor-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "073cdef788e0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Idiomatic Kotlin patterns, best practices, and conventions for building robust, efficient, and maintainable Kotlin applications with coroutines, null safety,…",
+   "id": "everything-claude-code:kotlin-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8ee9454c8978",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Kotlin testing patterns with Kotest, MockK, coroutine testing, property-based testing, and Kover coverage.",
+   "id": "everything-claude-code:kotlin-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "kotlin-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "387e9aa3c20c",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Laravel architecture patterns, routing/controllers, Eloquent ORM, service layers, queues, events, caching, and API resources for production apps.",
+   "id": "everything-claude-code:laravel-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "laravel-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "cda06902609f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Discover and evaluate Laravel packages via LaraPlugins.io MCP.",
+   "id": "everything-claude-code:laravel-plugin-discovery",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "laravel-plugin-discovery",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "824d8eca44ca",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Laravel security best practices for authn/authz, validation, CSRF, mass assignment, file uploads, secrets, rate limiting, and secure deployment.",
+   "id": "everything-claude-code:laravel-security",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "laravel-security",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "ab78dcd39a87",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Test-driven development for Laravel with PHPUnit and Pest, factories, database testing, fakes, and coverage targets.",
+   "id": "everything-claude-code:laravel-tdd",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "laravel-tdd",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "7ee259c74ad3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Verification loop for Laravel projects: env checks, linting, static analysis, tests with coverage, security scans, and deployment readiness.",
+   "id": "everything-claude-code:laravel-verification",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "laravel-verification",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b7adc8051f2b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "AI-native lead intelligence and outreach pipeline.",
+   "id": "everything-claude-code:lead-intelligence",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "lead-intelligence",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "68a3cd9d58a3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "iOS 26 Liquid Glass design system — dynamic glass material with blur, reflection, and interactive morphing for SwiftUI, UIKit, and WidgetKit.",
+   "id": "everything-claude-code:liquid-glass-design",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "liquid-glass-design",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "146ba1591d87",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for handling freight exceptions, shipment delays, damages, losses, and carrier disputes.",
+   "id": "everything-claude-code:logistics-exception-management",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "logistics-exception-management",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "607499a3b361",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Build reusable Manim explainers for technical concepts, graphs, system diagrams, and product walkthroughs, then hand off to the wider ECC video stack if needed.",
+   "id": "everything-claude-code:manim-video",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "manim-video",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "3143dfb9b47b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries.",
+   "id": "everything-claude-code:market-research",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "market-research",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "72dbb7a110c0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP.",
+   "id": "everything-claude-code:mcp-server-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "mcp-server-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "c462d020fa45",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate and extend NanoClaw v2, ECC's zero-dependency session-aware REPL built on claude -p.",
+   "id": "everything-claude-code:nanoclaw-repl",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "nanoclaw-repl",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "847c7006299b",
+   "words_from": "the maker"
+  },
+  {
+   "does": "NestJS architecture patterns for modules, controllers, providers, DTO validation, guards, interceptors, config, and production-grade TypeScript backends.",
+   "id": "everything-claude-code:nestjs-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "nestjs-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "7070d9e17810",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Next.js 16+ and Turbopack — incremental bundling, FS caching, dev speed, and when to use Turbopack vs webpack.",
+   "id": "everything-claude-code:nextjs-turbopack",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "nextjs-turbopack",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "8e414c38f1d5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Process, convert, OCR, extract, redact, sign, and fill documents using the Nutrient DWS API.",
+   "id": "everything-claude-code:nutrient-document-processing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "nutrient-document-processing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "15eee6644358",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Nuxt 4 app patterns for hydration safety, performance, route rules, lazy loading, and SSR-safe data fetching with useFetch and useAsyncData.",
+   "id": "everything-claude-code:nuxt4-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "nuxt4-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "e7da6c3d3e2d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "为 OpenClaw AI Agent 锻造完整的龙虾灵魂方案。根据用户偏好或随机抽卡， 输出身份定位、灵魂描述(SOUL.md)、角色化底线规则、名字和头像生图提示词。 如当前环境提供已审核的生图 skill，可自动生成统一风格头像图片。 当用户需要创建、设计或定制 OpenClaw 龙虾灵魂时使用。…",
+   "id": "everything-claude-code:openclaw-persona-forge",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "openclaw-persona-forge",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "8bc7dc1c2eae",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Open-source pipeline: fork, sanitize, and package private projects for safe public release.",
+   "id": "everything-claude-code:opensource-pipeline",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "opensource-pipeline",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "995233b2e323",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Modern Perl 5.36+ idioms, best practices, and conventions for building robust, maintainable Perl applications.",
+   "id": "everything-claude-code:perl-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "perl-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "16bd24177d22",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Comprehensive Perl security covering taint mode, input validation, safe process execution, DBI parameterized queries, web security (XSS/SQLi/CSRF), and…",
+   "id": "everything-claude-code:perl-security",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "perl-security",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4c9ee875912d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Perl testing patterns using Test2::V0, Test::More, prove runner, mocking, coverage with Devel::Cover, and TDD methodology.",
+   "id": "everything-claude-code:perl-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "perl-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "5ad6693908b7",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Write-time code quality enforcement using Plankton — auto-formatting, linting, and Claude-powered fixes on every file edit via hooks.",
+   "id": "everything-claude-code:plankton-code-quality",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "plankton-code-quality",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "2e01402e0d6d",
+   "words_from": "the maker"
+  },
+  {
+   "does": "PostgreSQL database patterns for query optimization, schema design, indexing, and security.",
+   "id": "everything-claude-code:postgres-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "postgres-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "89e3e4f65a16",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill to validate the \"why\" before building, run product diagnostics, and convert vague ideas into specs.",
+   "id": "everything-claude-code:product-lens",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "product-lens",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "9e872096584e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for production scheduling, job sequencing, line balancing, changeover optimization, and bottleneck resolution in discrete and batch…",
+   "id": "everything-claude-code:production-scheduling",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "production-scheduling",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "5ed5e2f2fde3",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Operate execution flow across GitHub and Linear by triaging issues and pull requests, linking active work, and keeping GitHub public-facing while Linear…",
+   "id": "everything-claude-code:project-flow-ops",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "project-flow-ops",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "d8fb9ee55a53",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Example project-specific skill template based on a real production application.",
+   "id": "everything-claude-code:project-guidelines-example",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "project-guidelines-example",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "acd3ea5b3f57",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Analyze raw prompts, identify intent and gaps, match ECC components (skills/commands/agents/hooks), and output a ready-to-paste optimized prompt.",
+   "id": "everything-claude-code:prompt-optimizer",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "prompt-optimizer",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3079ac31e2fe",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Pythonic idioms, PEP 8 standards, type hints, and best practices for building robust, efficient, and maintainable Python applications.",
+   "id": "everything-claude-code:python-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "python-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "3053c23fefdd",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Python testing strategies using pytest, TDD methodology, fixtures, mocking, parametrization, and coverage requirements.",
+   "id": "everything-claude-code:python-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "python-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "e4e6cf657918",
+   "words_from": "the maker"
+  },
+  {
+   "does": "PyTorch deep learning patterns and best practices for building robust, efficient, and reproducible training pipelines, model architectures, and data loading.",
+   "id": "everything-claude-code:pytorch-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "pytorch-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "ea70650fe1e9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for quality control, non-conformance investigation, root cause analysis, corrective action, and supplier quality management in regulated…",
+   "id": "everything-claude-code:quality-nonconformance",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "quality-nonconformance",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "5e7ac27c724f",
+   "words_from": "the maker"
+  },
+  {
+   "does": "RFC-driven multi-agent DAG execution pattern with quality gates, merge queues, and work unit orchestration.",
+   "id": "everything-claude-code:ralphinho-rfc-pipeline",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "ralphinho-rfc-pipeline",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c67e00f788ca",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Decision framework for choosing between regex and LLM when parsing structured text — start with regex, add LLM only for low-confidence edge cases.",
+   "id": "everything-claude-code:regex-vs-llm-structured-text",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "regex-vs-llm-structured-text",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c163ed6af687",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Best practices for Remotion - Video creation in React.",
+   "id": "everything-claude-code:remotion-video-creation",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "remotion-video-creation",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "2532920b70ae",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Cross-stack source code asset audit — classifies every file, detects embedded third-party libraries, and delivers actionable four-level verdicts per module…",
+   "id": "everything-claude-code:repo-scan",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "repo-scan",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "a14111ea2598",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management.",
+   "id": "everything-claude-code:returns-reverse-logistics",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "returns-reverse-logistics",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "0524ac081929",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Scan skills to extract cross-cutting principles and distill them into rules — append, revise, or create new rule files",
+   "id": "everything-claude-code:rules-distill",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rules-distill",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a2d20fadcc63",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe, performant applications.",
+   "id": "everything-claude-code:rust-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "d590da7b85ce",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Rust testing patterns including unit tests, integration tests, async testing, property-based testing, mocking, and coverage.",
+   "id": "everything-claude-code:rust-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "rust-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1231ca7c5552",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill to prevent destructive operations when working on production systems or running agents autonomously.",
+   "id": "everything-claude-code:safety-guard",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "safety-guard",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "bfbade5801d8",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Multi-agent adversarial verification with convergence loop.",
+   "id": "everything-claude-code:santa-method",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "santa-method",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "f576bec26d32",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Research-before-coding workflow.",
+   "id": "everything-claude-code:search-first",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "search-first",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "8338d97c5900",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features.",
+   "id": "everything-claude-code:security-review",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "security-review",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "c2c71e22b0e5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield.",
+   "id": "everything-claude-code:security-scan",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "security-scan",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "81ceb4d2e75e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Visualize whether skills, rules, and agent definitions are actually followed — auto-generates scenarios at 3 prompt strictness levels, runs agents, classifies…",
+   "id": "everything-claude-code:skill-comply",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "skill-comply",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "bdd04dc2cfd0",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use when auditing Claude skills and commands for quality.",
+   "id": "everything-claude-code:skill-stocktake",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "skill-stocktake",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "1e356fddf339",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Weighted social-graph ranking for warm intro discovery, bridge scoring, and network gap analysis across X and LinkedIn.",
+   "id": "everything-claude-code:social-graph-ranker",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "social-graph-ranker",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "c43547572365",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Spring Boot architecture patterns, REST API design, layered services, data access, caching, async processing, and logging.",
+   "id": "everything-claude-code:springboot-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "springboot-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "6cec489cf19a",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate limiting, and dependency security in Java Spring Boot services.",
+   "id": "everything-claude-code:springboot-security",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "springboot-security",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "530887000472",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Test-driven development for Spring Boot using JUnit 5, Mockito, MockMvc, Testcontainers, and JaCoCo.",
+   "id": "everything-claude-code:springboot-tdd",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "springboot-tdd",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "2eb36215ceb9",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Verification loop for Spring Boot projects: build, static analysis, tests with coverage, security scans, and diff review before release or PR.",
+   "id": "everything-claude-code:springboot-verification",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "springboot-verification",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a73970c60366",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction.",
+   "id": "everything-claude-code:strategic-compact",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "strategic-compact",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "5a37b8987708",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Thread-safe data persistence in Swift using actors — in-memory cache with file-backed storage, eliminating data races by design.",
+   "id": "everything-claude-code:swift-actor-persistence",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "swift-actor-persistence",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "5003fca01666",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloading, isolated conformances for main actor types.",
+   "id": "everything-claude-code:swift-concurrency-6-2",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "swift-concurrency-6-2",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "2d6243a851a6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Protocol-based dependency injection for testable Swift code — mock file system, network, and external APIs using focused protocols and Swift Testing.",
+   "id": "everything-claude-code:swift-protocol-di-testing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "swift-protocol-di-testing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "14950b8bb5ab",
+   "words_from": "the maker"
+  },
+  {
+   "does": "SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance optimization, and modern iOS/macOS UI best…",
+   "id": "everything-claude-code:swiftui-patterns",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "swiftui-patterns",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "dec5c231d82e",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Use this skill when writing new features, fixing bugs, or refactoring code.",
+   "id": "everything-claude-code:tdd-workflow",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "tdd-workflow",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1c719ef68e53",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Interactive agent picker for composing and dispatching parallel teams",
+   "id": "everything-claude-code:team-builder",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "team-builder",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4ff6afad4064",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Offers the user an informed choice about how much response depth to consume before answering.",
+   "id": "everything-claude-code:token-budget-advisor",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "token-budget-advisor",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "729f32871502",
+   "words_from": "the maker"
+  },
+  {
+   "does": "A connection to an outside tool that comes with this pack",
+   "id": "everything-claude-code:tool:context7",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "context7",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "86e5798c321f",
+   "words_from": "us"
+  },
+  {
+   "does": "A connection to an outside tool that comes with this pack",
+   "id": "everything-claude-code:tool:exa",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "exa",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "70536ae5fd02",
+   "words_from": "us"
+  },
+  {
+   "does": "A connection to an outside tool that comes with this pack",
+   "id": "everything-claude-code:tool:github",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "github",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "b08681bdcb45",
+   "words_from": "us"
+  },
+  {
+   "does": "A connection to an outside tool that comes with this pack",
+   "id": "everything-claude-code:tool:memory",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "memory",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "ebcb13a40834",
+   "words_from": "us"
+  },
+  {
+   "does": "A connection to an outside tool that comes with this pack",
+   "id": "everything-claude-code:tool:playwright",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "playwright",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "16572cd8e4cb",
+   "words_from": "us"
+  },
+  {
+   "does": "A connection to an outside tool that comes with this pack",
+   "id": "everything-claude-code:tool:sequential-thinking",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "sequential-thinking",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "77b1c746d152",
+   "words_from": "us"
+  },
+  {
+   "does": "Record polished UI demo videos using Playwright.",
+   "id": "everything-claude-code:ui-demo",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "ui-demo",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "9596952e8259",
+   "words_from": "the maker"
+  },
+  {
+   "does": "A comprehensive verification system for Claude Code sessions.",
+   "id": "everything-claude-code:verification-loop",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "verification-loop",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "507a32495bb2",
+   "words_from": "the maker"
+  },
+  {
+   "does": "AI-assisted video editing workflows for cutting, structuring, and augmenting real footage.",
+   "id": "everything-claude-code:video-editing",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "video-editing",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "5f8a3e9802a6",
+   "words_from": "the maker"
+  },
+  {
+   "does": "See, Understand, Act on video and audio.",
+   "id": "everything-claude-code:videodb",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "videodb",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "fc5b07bc2bfc",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Translate visa application documents (images) to English and create a bilingual PDF with original and translation",
+   "id": "everything-claude-code:visa-doc-translate",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "visa-doc-translate",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "f39ceb106eb5",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Audit the active repo, MCP servers, plugins, connectors, env surfaces, and harness setup, then recommend the highest-value ECC-native skills, hooks, agents,…",
+   "id": "everything-claude-code:workspace-surface-audit",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "workspace-surface-audit",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read"
+   ],
+   "version": "7e1632457417",
+   "words_from": "the maker"
+  },
+  {
+   "does": "X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics.",
+   "id": "everything-claude-code:x-api",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Affaan Mustafa",
+   "name": "x-api",
+   "ours": false,
+   "pack": "everything-claude-code",
+   "pack_version": "v1.10.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "2598d7e168fd",
+   "words_from": "the maker"
+  },
+  {
+   "does": "Website hosting",
+   "id": "not-read:Cloudflare",
+   "kind": "pack",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Cloudflare",
+   "ours": false,
+   "pack": "not-read",
+   "pack_version": null,
+   "read": false,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "OpenAI's builder",
+   "id": "not-read:Codex",
+   "kind": "pack",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Codex",
+   "ours": false,
+   "pack": "not-read",
+   "pack_version": null,
+   "read": false,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Keeps long chats quick",
+   "id": "not-read:Context mode",
+   "kind": "pack",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Context mode",
+   "ours": false,
+   "pack": "not-read",
+   "pack_version": null,
+   "read": false,
+   "touches": [],
+   "version": "1.0.103",
+   "words_from": "us"
+  },
+  {
+   "does": "Building phone apps",
+   "id": "not-read:Expo",
+   "kind": "pack",
+   "licence": null,
+   "maker": "Expo",
+   "name": "Expo",
+   "ours": false,
+   "pack": "not-read",
+   "pack_version": null,
+   "read": false,
+   "touches": [],
+   "version": "1.0.0",
+   "words_from": "us"
+  },
+  {
+   "does": "What people are saying online this month",
+   "id": "not-read:Last 30 days",
+   "kind": "pack",
+   "licence": null,
+   "maker": "Not known",
+   "name": "Last 30 days",
+   "ours": false,
+   "pack": "not-read",
+   "pack_version": null,
+   "read": false,
+   "touches": [],
+   "version": "3.26.0",
+   "words_from": "us"
+  },
+  {
+   "does": "Forms, travel, listings, tidying the Mac, finding what is broken",
+   "id": "not-read:Our own skills on the laptop",
+   "kind": "pack",
+   "licence": null,
+   "maker": "Ours",
+   "name": "Our own skills on the laptop",
+   "ours": true,
+   "pack": "not-read",
+   "pack_version": null,
+   "read": false,
+   "touches": [],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Talks an idea through before building it",
+   "id": "superpowers:brainstorming",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "brainstorming",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "cb3b7e2520dc",
+   "words_from": "us"
+  },
+  {
+   "does": "Works out why one of its own runs went wrong",
+   "id": "superpowers:diagnosing-superpowers",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "diagnosing-superpowers",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "1f7f84567d69",
+   "words_from": "us"
+  },
+  {
+   "does": "Splits separate jobs between helpers",
+   "id": "superpowers:dispatching-parallel-agents",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "dispatching-parallel-agents",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read"
+   ],
+   "version": "a3f39e8f9905",
+   "words_from": "us"
+  },
+  {
+   "does": "Works through a written plan",
+   "id": "superpowers:executing-plans",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "executing-plans",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "0ee8bc4bf068",
+   "words_from": "us"
+  },
+  {
+   "does": "Wraps up finished code",
+   "id": "superpowers:finishing-a-development-branch",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "finishing-a-development-branch",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "9903c085bb67",
+   "words_from": "us"
+  },
+  {
+   "does": "Runs by itself at: SessionStart",
+   "id": "superpowers:hook:sessionstart-1",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "sessionstart-1",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "85acfcbfca2f",
+   "words_from": "us"
+  },
+  {
+   "does": "Checks review comments before acting on them",
+   "id": "superpowers:receiving-code-review",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "receiving-code-review",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read"
+   ],
+   "version": "3b257d2f4ace",
+   "words_from": "us"
+  },
+  {
+   "does": "Asks for a second pair of eyes",
+   "id": "superpowers:requesting-code-review",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "requesting-code-review",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "025c4238ff99",
+   "words_from": "us"
+  },
+  {
+   "does": "Builds a plan with one helper per task",
+   "id": "superpowers:subagent-driven-development",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "subagent-driven-development",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "27bc976584a5",
+   "words_from": "us"
+  },
+  {
+   "does": "Finds the cause of a fault before fixing it",
+   "id": "superpowers:systematic-debugging",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "systematic-debugging",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "65e66286ff77",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes the test first, then the code",
+   "id": "superpowers:test-driven-development",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "test-driven-development",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "45e93e5f256c",
+   "words_from": "us"
+  },
+  {
+   "does": "Keeps separate copies so jobs do not clash",
+   "id": "superpowers:using-git-worktrees",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "using-git-worktrees",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "90c17d5d9dfe",
+   "words_from": "us"
+  },
+  {
+   "does": "Tells a chat to look for a skill first",
+   "id": "superpowers:using-superpowers",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "using-superpowers",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "322791a7a83e",
+   "words_from": "us"
+  },
+  {
+   "does": "Makes a chat prove it before saying it is done",
+   "id": "superpowers:verification-before-completion",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "verification-before-completion",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read"
+   ],
+   "version": "0f3689940290",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes the plan before the code",
+   "id": "superpowers:writing-plans",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "writing-plans",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "fc98aba87ea7",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes and tests new skills",
+   "id": "superpowers:writing-skills",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Jesse Vincent",
+   "name": "writing-skills",
+   "ours": false,
+   "pack": "superpowers",
+   "pack_version": "v7.0.2",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "4e8a237b12cb",
+   "words_from": "us"
+  },
+  {
+   "does": "Installs and runs the app's code",
+   "id": "tools:bun",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Oven",
+   "name": "bun",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Runs every chat and job",
+   "id": "tools:claude",
+   "kind": "tool",
+   "licence": "Anthropic's terms",
+   "maker": "Anthropic",
+   "name": "claude",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Runs servers",
+   "id": "tools:fly",
+   "kind": "tool",
+   "licence": "Apache-2.0",
+   "maker": "Fly.io",
+   "name": "fly",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Works with GitHub",
+   "id": "tools:gh",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "GitHub",
+   "name": "gh",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Keeps every version of the code",
+   "id": "tools:git",
+   "kind": "tool",
+   "licence": "GPL-2.0",
+   "maker": "Git project",
+   "name": "git",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Clicks through screens and takes pictures",
+   "id": "tools:playwright",
+   "kind": "tool",
+   "licence": "Apache-2.0",
+   "maker": "Microsoft",
+   "name": "playwright",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Works on the databases",
+   "id": "tools:supabase",
+   "kind": "tool",
+   "licence": "MIT",
+   "maker": "Supabase",
+   "name": "supabase",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Phone numbers, calls and texts",
+   "id": "tools:telnyx",
+   "kind": "tool",
+   "licence": "Not known",
+   "maker": "Telnyx",
+   "name": "telnyx",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Holds keys without showing them",
+   "id": "tools:vault",
+   "kind": "tool",
+   "licence": "Not known",
+   "maker": "Ours",
+   "name": "vault",
+   "ours": true,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Puts websites live",
+   "id": "tools:vercel",
+   "kind": "tool",
+   "licence": "Apache-2.0",
+   "maker": "Vercel",
+   "name": "vercel",
+   "ours": false,
+   "pack": "tools",
+   "pack_version": null,
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": null,
+   "words_from": "us"
+  },
+  {
+   "does": "Small clear jobs, watching and tidying",
+   "id": "unleashed-superpowers:agent:haiku-worker",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "haiku-worker",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "e4ce41d9a53f",
+   "words_from": "us"
+  },
+  {
+   "does": "Plans, checks and hard calls",
+   "id": "unleashed-superpowers:agent:opus-thinker",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "opus-thinker",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "71c5d6383078",
+   "words_from": "us"
+  },
+  {
+   "does": "Builds",
+   "id": "unleashed-superpowers:agent:sonnet-builder",
+   "kind": "agent",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "sonnet-builder",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "9d81f2c40ceb",
+   "words_from": "us"
+  },
+  {
+   "does": "Checks everything you asked in a chat got done before it is closed",
+   "id": "unleashed-superpowers:archive-ready",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "archive-ready",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3639debb346d",
+   "words_from": "us"
+  },
+  {
+   "does": "Builds iPhone shortcuts so you do not tap them together by hand",
+   "id": "unleashed-superpowers:authoring-ios-shortcuts",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "authoring-ios-shortcuts",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "bc151332ba88",
+   "words_from": "us"
+  },
+  {
+   "does": "Looks over an AI design for office-style thinking",
+   "id": "unleashed-superpowers:command:ai-native-reframe",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "ai-native-reframe",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "262a68f08bbb",
+   "words_from": "us"
+  },
+  {
+   "does": "Says whether a chat is safe to close",
+   "id": "unleashed-superpowers:command:archive-ready",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "archive-ready",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "b98f0d0cc03b",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes the documentation for one part of the app",
+   "id": "unleashed-superpowers:command:document-feature-module",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "document-feature-module",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "43d9c2914ae6",
+   "words_from": "us"
+  },
+  {
+   "does": "Fills in the finished checklist",
+   "id": "unleashed-superpowers:command:dod",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "dod",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "7344251a4757",
+   "words_from": "us"
+  },
+  {
+   "does": "Switches short replies on or off",
+   "id": "unleashed-superpowers:command:high-level-mode",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "high-level-mode",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "abc3914cd4cc",
+   "words_from": "us"
+  },
+  {
+   "does": "Turns a correction into something that is checked every time",
+   "id": "unleashed-superpowers:command:learnings",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "learnings",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "7241b10eadc4",
+   "words_from": "us"
+  },
+  {
+   "does": "Attacks the claim that the work is done",
+   "id": "unleashed-superpowers:command:red-team",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "red-team",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "d133ff008969",
+   "words_from": "us"
+  },
+  {
+   "does": "The full check before anything is called finished",
+   "id": "unleashed-superpowers:command:ship-check",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "ship-check",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "4c98895c52f8",
+   "words_from": "us"
+  },
+  {
+   "does": "Gets a panel of different viewpoints on a decision and keeps the answer",
+   "id": "unleashed-superpowers:council",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "council",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "dbf3a975dd64",
+   "words_from": "us"
+  },
+  {
+   "does": "Checks something is really finished before anyone says so",
+   "id": "unleashed-superpowers:definition-of-done",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "definition-of-done",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "1ae0698cb414",
+   "words_from": "us"
+  },
+  {
+   "does": "Stops AI systems being designed like an office of people",
+   "id": "unleashed-superpowers:designing-ai-systems",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "designing-ai-systems",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "f1b886df9159",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes proper documentation for one part of the app",
+   "id": "unleashed-superpowers:document-feature-module",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "document-feature-module",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "506ca0c81490",
+   "words_from": "us"
+  },
+  {
+   "does": "Gives you the exact link and steps when only you can do something",
+   "id": "unleashed-superpowers:founder-handoffs",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "founder-handoffs",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "df631c56a3a7",
+   "words_from": "us"
+  },
+  {
+   "does": "Puts what is missing, risky and already there at the top of every job",
+   "id": "unleashed-superpowers:heads-up-block",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "heads-up-block",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "8d3f2fed5a44",
+   "words_from": "us"
+  },
+  {
+   "does": "Keeps replies short and puts what is open on one page",
+   "id": "unleashed-superpowers:high-level",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "high-level",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "72cee39fb6b8",
+   "words_from": "us"
+  },
+  {
+   "does": "Runs the close-the-chat check before a chat looks finished",
+   "id": "unleashed-superpowers:hook:archive-ready-gate",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "archive-ready-gate",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "send"
+   ],
+   "version": "97d2f1a4a594",
+   "words_from": "us"
+  },
+  {
+   "does": "Makes sure changed code is checked before a chat stops",
+   "id": "unleashed-superpowers:hook:auto-ship-check",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "auto-ship-check",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "send"
+   ],
+   "version": "1bf00365a559",
+   "words_from": "us"
+  },
+  {
+   "does": "Lets a cloud chat report back to you",
+   "id": "unleashed-superpowers:hook:chief-cloud-report",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "chief-cloud-report",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "5dd69e0d0b3b",
+   "words_from": "us"
+  },
+  {
+   "does": "Checks every cloud job really started",
+   "id": "unleashed-superpowers:hook:cloud-launch",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "cloud-launch",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a36b77e3c983",
+   "words_from": "us"
+  },
+  {
+   "does": "Suggests a fresh chat when one has run very long",
+   "id": "unleashed-superpowers:hook:context-size-nudge",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "context-size-nudge",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "ec693e1d1592",
+   "words_from": "us"
+  },
+  {
+   "does": "Stops mistakes you have already corrected",
+   "id": "unleashed-superpowers:hook:correction-checks",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "correction-checks",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "send"
+   ],
+   "version": "5d8f65278b52",
+   "words_from": "us"
+  },
+  {
+   "does": "Puts your past message corrections in front of any chat that writes one",
+   "id": "unleashed-superpowers:hook:draft-lessons-hook",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "draft-lessons-hook",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "send"
+   ],
+   "version": "a37b69656486",
+   "words_from": "us"
+  },
+  {
+   "does": "Holds back a prompt change until it has been scored",
+   "id": "unleashed-superpowers:hook:eval-gate",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "eval-gate",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ],
+   "version": "74eb9ea01df5",
+   "words_from": "us"
+  },
+  {
+   "does": "Stops big jobs from freezing the laptop",
+   "id": "unleashed-superpowers:hook:heavy-gate",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "heavy-gate",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "fe88cef22607",
+   "words_from": "us"
+  },
+  {
+   "does": "Notes a job the laptop had to stop",
+   "id": "unleashed-superpowers:hook:heavy-ledger-hook",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "heavy-ledger-hook",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "17ea8dcf820a",
+   "words_from": "us"
+  },
+  {
+   "does": "Turns short replies on when a chat starts",
+   "id": "unleashed-superpowers:hook:high-level-session-start",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "high-level-session-start",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "d9bdf9a1137a",
+   "words_from": "us"
+  },
+  {
+   "does": "Keeps jobs on the agreed AI and limits helpers",
+   "id": "unleashed-superpowers:hook:model-guard",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "model-guard",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "aacbdc4c015e",
+   "words_from": "us"
+  },
+  {
+   "does": "Stops chats using a skill you paused",
+   "id": "unleashed-superpowers:hook:paused-skills",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "paused-skills",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "4f72711f1032",
+   "words_from": "us"
+  },
+  {
+   "does": "Nudges a chat that is doing things one at a time",
+   "id": "unleashed-superpowers:hook:serial-call-nudge",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "serial-call-nudge",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "460e7c6ca51b",
+   "words_from": "us"
+  },
+  {
+   "does": "Keeps your status page fresh during long work",
+   "id": "unleashed-superpowers:hook:status-page-heartbeat",
+   "kind": "hook",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "status-page-heartbeat",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "a6b91e5762ec",
+   "words_from": "us"
+  },
+  {
+   "does": "Picks which AI service a tool uses and what it falls back to",
+   "id": "unleashed-superpowers:llm-provider-chain",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "llm-provider-chain",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "fc2789875a4a",
+   "words_from": "us"
+  },
+  {
+   "does": "Finds why the laptop is slow or full and sorts it",
+   "id": "unleashed-superpowers:mac-tuneup",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "mac-tuneup",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "38555eba711f",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes messages that sound like you and checks them first",
+   "id": "unleashed-superpowers:outreach-voice",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "outreach-voice",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "046b1973c91d",
+   "words_from": "us"
+  },
+  {
+   "does": "Tries to prove that 'it works' is wrong",
+   "id": "unleashed-superpowers:red-team",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "red-team",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "1489c4a6b22a",
+   "words_from": "us"
+  },
+  {
+   "does": "Saves research once so it is never done twice",
+   "id": "unleashed-superpowers:research-memory",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "research-memory",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "46639936d0e8",
+   "words_from": "us"
+  },
+  {
+   "does": "Holds the full wording behind the short house rules",
+   "id": "unleashed-superpowers:rule-details",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "rule-details",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read"
+   ],
+   "version": "3fefb209d32d",
+   "words_from": "us"
+  },
+  {
+   "does": "Helps your websites get found in search and by AI answers",
+   "id": "unleashed-superpowers:seo-geo",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "seo-geo",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "fd57d3cd82c5",
+   "words_from": "us"
+  },
+  {
+   "does": "Writes a note so a new chat carries on where this one stopped",
+   "id": "unleashed-superpowers:session-handoff",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "session-handoff",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "71e707ca26ed",
+   "words_from": "us"
+  },
+  {
+   "does": "Works on the databases from the command line",
+   "id": "unleashed-superpowers:supabase-cli",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "supabase-cli",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "1c3242dd5064",
+   "words_from": "us"
+  },
+  {
+   "does": "Decides where each job runs and checks it really started",
+   "id": "unleashed-superpowers:where-work-runs",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "where-work-runs",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.21.0",
+   "touches": [
+    "read",
+    "online"
+   ],
+   "version": "6cd442ca9afd",
+   "words_from": "us"
+  }
+ ],
+ "who": [
+  {
+   "does": "Plans, checks and makes the hard calls",
+   "name": "Opus"
+  },
+  {
+   "does": "Builds",
+   "name": "Sonnet"
+  },
+  {
+   "does": "Small clear jobs, watching and tidying",
+   "name": "Haiku"
+  },
+  {
+   "does": "Quick sorting inside our own tools",
+   "name": "Bedrock, then Groq"
+  },
+  {
+   "does": "Not signed in yet",
+   "name": "ChatGPT"
+  },
+  {
+   "does": "Being chosen for the new server",
+   "name": "Local AI"
+  }
+ ]
+}
