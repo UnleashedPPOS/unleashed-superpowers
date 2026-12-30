@@ -513,6 +513,20 @@ class Loopholes(Fixture):
         self.ran("bash -c 'npm run eval:triage'", d)
         self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
 
+    def test_an_eval_behind_the_heavy_run_queue_is_recorded(self):
+        d = self.model_change()
+        run = "/Users/me/bin/heavy-run --budget=30 npm run eval:triage"
+        for out in ("heavy-run: still queued after 30s (place 1/2 kept).", "heavy-run: cannot run npm: 1/1",
+                    "12/12\nheavy-run: the memory brake stopped `npm run eval:triage`; re-queuing"):
+            self.ran(run, d, stdout=out)
+            self.assertFalse(os.path.exists(self.state), out)
+        self.ran("/Users/me/bin/heavy-run --budget=30 grep eval:triage f", d)
+        self.assertFalse(os.path.exists(self.state), "a grep is not an eval run")
+        self.ran(run, d, stdout="heavy-run: waiting, 2/2 slots busy\n")
+        self.assertIsNotNone(self.bash("git commit -am 'perf: x'", d), "the queue's own numbers are not a score")
+        self.ran(run, d)
+        self.assertIsNone(self.bash("git commit -am 'perf: x'", d))
+
     def test_wrapper_flag_values_are_skipped(self):
         d = self.model_change()
         for cmd in ("sudo -u me npm run eval:triage", "nice -n 5 npm run eval:triage",

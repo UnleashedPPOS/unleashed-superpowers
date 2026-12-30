@@ -54,7 +54,7 @@ ADD = re.compile(GIT_OPTS + r"add\b")
 # whose words match the eval's `ran` regex (so `git commit -m "ran eval:triage"` or `grep eval:triage` don't).
 RUNNERS = {"npm", "npx", "pnpm", "yarn", "bun", "bunx", "deno", "node", "tsx", "vitest", "jest", "pytest",
            "python", "python3", "uv", "make"}
-WRAPPERS = {"time", "nice", "sudo", "env", "timeout", "nohup"}  # looked through: the next word is the program
+WRAPPERS = {"time", "nice", "sudo", "env", "timeout", "nohup", "heavy-run"}  # looked through: the next word is the program
 # Wrapper flags whose value is the next word (`sudo -u me`, `nice -n 5`, `timeout -s KILL 60`).
 WRAPPER_ARGS = {"sudo": ("-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t"), "nice": ("-n",), "timeout": ("-s", "-k"), "env": ("-u", "-C", "-S")}
 SHELLS = {"bash", "sh", "zsh"}
@@ -111,6 +111,10 @@ RUN_ABORT = re.compile(
 RUN_PAIRS = ((re.compile(r"^\s*Tests\s+\d"), re.compile(r"^\s*Test Files\s")),
              (re.compile(r"^\s*Tests:"), re.compile(r"^\s*Test Suites:")))
 # Score look-alikes that are not scores: pytest progress `[100%]`, xdist `created: 4/4 workers`.
+# heavy-gate.py rewrites heavy jobs to `heavy-run --budget=N <cmd>`. Its own lines are never an eval's score, and
+# these mean the eval did not run (or did not finish).
+HEAVY_LINE = re.compile(r"^heavy-run:[^\n]*\n?", re.M)
+HEAVY_NOT_RUN = re.compile(r"^heavy-run: (?:still queued|cannot run|the memory brake stopped)", re.M)
 NOT_SCORE = re.compile(r"\[\s*\d+%\]|\d+/\d+ workers\b")
 # `$(...)`, backticks, `<(...)`, `${X:?msg}`: a word that runs or prints something of its own.
 SUBST = re.compile(r"`|\$\(|[<>]\(|\$\{[^}]*\?|^\(")
@@ -724,6 +728,9 @@ def post(tool, inp, resp, cwd, reg):
             code = code if code else 130
     elif isinstance(resp, str):
         out = resp
+    if HEAVY_NOT_RUN.search(out):
+        return
+    out = HEAVY_LINE.sub("", out)
     tail = out[-600:]
     # Judge whole lines only: a cut through `3 failed, 10 passed in 2s` must not leave `10 passed in 2s`.
     whole = tail.split("\n", 1)[-1] if len(out) > 600 and out[-601] != "\n" else tail
