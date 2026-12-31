@@ -176,7 +176,8 @@ class RiskyTaps(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node is not installed")
     def test_buttons_that_act_need_test_data(self):
         for tap in ("Book table", "Confirm", "Submit", "Transfer", "Place order", "Unsubscribe", "Reserve", "Apply now",
-                    "Approve", "Donate", "Register", "Accept", "Deactivate", "Sign up", "Withdraw", "Refund", "Reply", "Save changes"):
+                    "Approve", "Donate", "Register", "Accept", "Deactivate", "Sign up", "Withdraw", "Refund", "Reply", "Save changes",
+                    "Message Bob", "Email me", "Hire", "Place bid", "Claim now", "Call now", "Finish", "Proceed", "Go"):
             with self.subTest(tap):
                 self.assertTrue(self.refused(tap))
         for tap in ("Export contacts", "Print", "Show more", "Next", "Settings", "Bookmarks", "Order history", "Open menu"):
@@ -231,18 +232,22 @@ class Ledger(unittest.TestCase):
         for proof in ("flag export_enabled=0 in live settings", "EXPO_PUBLIC_EXPORT=no on Vercel", "launched dark, flag at 0",
                       "export_enabled: 0", "live settings read back export = null", 'live settings {"export": "n"}',
                       "EXPORT=none in 3 places", "export is not on, checked 5d6e7f8", "export isn't live, 12 rows",
-                      "rollout is 0 percent", "flag set to 0", "export_on='' in live settings, 5d6e7f8", "export=on for 0 users"):
+                      "rollout is 0 percent", "flag set to 0", "export_enabled missing from Vercel env, read 3 names", "EXPORT absent in production, 41 listed",
+                      "kill switch export_kill=1 is engaged", "export=true in staging", "export_enabled=0.0", "deactivated, export=2", "export_on='' in live settings, 5d6e7f8", "export=on for 0 users"):
             with self.subTest(proof):
                 self.refused("switched on", f"DONE | {proof}", "says it is off")
         for proof in ("live settings read back export=1", "export=yes, 0 errors", "flag at 100%", "rollout 10%, export_enabled=0.1",
-                      "export=true, no errors in 20 calls", "EXPORT=1 on Vercel, 200 rows", "export=on for 40 users"):
+                      "export=true, no errors in 20 calls", "EXPORT=1 on Vercel, 200 rows", "export=on for 40 users",
+                      "export=true; no downtime, no one affected"):
             with self.subTest(proof):
                 self.assertEqual(self.swap("switched on", f"DONE | {proof}"), (0, [], []))
 
     def test_proof_that_says_the_opposite(self):
         for step, proof in (
             ("merged", "PR #12 is open"), ("merged", "PR #12 closed without merging"), ("merged", "5d6e7f8 is not in origin/main"),
-            ("merged", "PR #12 is a draft"), ("merged", "#12 has merge conflicts"), ("merged", "unmerged, 5d6e7f8"),
+            ("merged", "PR #12 is a draft"), ("merged", "#12 has merge conflicts"), ("merged", "PR #12 closed"), ("merged", "1a2b3c4 merged to develop"),
+            ("reviewed", "verdict on 1a2b3c4: do not ship"), ("ship-checked", "a/b.md verdict: stop"),
+            ("deployed", "https://app.example.com/version returns the old build 1111111"), ("merged", "unmerged, 5d6e7f8"),
             ("reviewed", "second reader on 1a2b3c4, 3 blockers open"), ("reviewed", "1a2b3c4, one blocker left"),
             ("reviewed", "REVIEW: NO on 1a2b3c4"), ("reviewed", "1a2b3c4, open: 2"), ("reviewed", "1a2b3c4, changes requested"),
             ("reviewed", "nobody has read 1a2b3c4"), ("reviewed", "2 findings unresolved on 1a2b3c4"),
@@ -268,7 +273,7 @@ class Ledger(unittest.TestCase):
             ("reviewed", "1a2b3c4, open source licence checked"), ("reviewed", "1a2b3c4, none of 4 findings open"),
             ("ship-checked", "a/b.md: SHIPPABLE, 407 passed, 0 failed"), ("ship-checked", "a/b.md, no failures"),
             ("ship-checked", "a/b.md, failed: 0"),
-            ("merged", "https://github.com/a/b/pull/12 merged as 5d6e7f8"), ("merged", "PR #12 closed by merge 5d6e7f8"),
+            ("merged", "https://github.com/a/b/pull/12 merged as 5d6e7f8"), ("merged", "PR #12 closed by merge 5d6e7f8"), ("merged", "PR #12 merged to main as 5d6e7f8"),
             ("migrated", "20261231_add_failed_logins applied, 0 pending"), ("migrated", "20261231_drop_errors_table applied"),
             ("deployed", "https://app.example.com/version returns 200 and 5d6e7f8"), ("deployed", "https://app.example.com, build 500 live"),
             ("deployed", "https://app.example.com/version returns 5d6e7f8, no errors"),

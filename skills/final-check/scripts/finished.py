@@ -40,7 +40,7 @@ TROUBLE = (r"(?:open|left|remaining|outstanding|unresolved|unfixed|pending|block
            r"|fail(?:s|ed|ing|ures?)?|errors?|crash(?:es|ed)?|regressions?|drift)")
 FILLER = r"(?:(?!but\b|and\b|with\b|\d)[\w-]+\s+){0,2}"
 GOOD_NEWS = re.compile(
-    r"\bnone of (?:the )?(?:\w+\s+){1,2}" + TROUBLE + r"\b(?:\s+" + TROUBLE + r"\b)*"
+    r"\bno (?:downtime|one (?:was )?affected)\b|\bnone of (?:the )?(?:\w+\s+){1,2}" + TROUBLE + r"\b(?:\s+" + TROUBLE + r"\b)*"
     r"|\b(?:0|no|none|zero|nothing|without)\s+" + FILLER + TROUBLE + r"\b(?:\s+" + TROUBLE + r"\b)*"
     r"|\b(?:" + TROUBLE + r"|exit(?: code)?)\s*[:=]\s*(?:0|none)\b(?!\.\d)"
     r"|\b\d+\s+" + FILLER + TROUBLE + r",?\s+(?:all\s+|both\s+|now\s+)*(?:fixed|resolved|closed|cleared)\b", re.I)
@@ -59,13 +59,14 @@ WENT_WRONG = re.compile(
 STILL_OPEN = re.compile(
     r"\b(?!0\b)(?:\d+|one|two|three|four|five|some|several|many)\s+(?:[\w-]+\s+){0,3}(?:open|left|remain(?:s|ing)?)\b(?! source)"
     r"|\b(?:open|left|remaining|blockers?)\s*[:=]\s*(?!0\b)\w|\b(?:is|are|still) open\b"
-    r"|\bchanges? requested\b|\brequest(?:s|ed) changes\b|\b(?:review|verdict|answer|result)\s*(?:[:=]|is|was)\s*(?:no|fail)\b|\bsaid no\b", re.I)
+    r"|\bchanges? requested\b|\brequest(?:s|ed) changes\b|\b(?:review|verdict|answer|result)\s*(?:[:=]|is|was)\s*(?:no|fail)\b|\bsaid no\b"
+    r"|\bdo(?: not|n['\u2019]t) (?:ship|merge)\b|\bverdict\s*[:=]\s*(?:stop|hold|reject)|\b(?:returns?|shows?|serves?) (?:the |an )?old\b", re.I)
 COUNTED = re.compile(r"\b(?!0\b)\d+\s+(?:[\w-]+\s+)?blockers?\b|\b(?!0\b)\d+\s+(?:critical|major|serious|high|blocking)\s+(?:findings?|issues?|bugs?|problems?)\b", re.I)
 BAD_ANSWER = re.compile(r"https?://[^\s,;)]+\s+(?:->\s*)?[45]\d\d\b")
-NOT_MERGED = re.compile(r"\b(?:open|draft|queued|awaiting|waiting|without merging|closed without)\b", re.I)
-NOTHING = r"(?:0|zero|no|none|null|nil|undefined)"
+NOT_MERGED = re.compile(r"\b(?:open|draft|queued|awaiting|waiting|without merging|closed without)\b|\bclosed\b(?! (?:by|as|with|after) merg| when merged)|\b(?:merged|squashed) (?:in)?to (?!(?:origin/)?(?:main|master)\b)[a-z]\S*", re.I)
+NOTHING = r"(?:0(?:\.0+)?|zero|no|none|null|nil|undefined)"
 IS_OFF = re.compile(
-    r"\b(?:off|false|disabled|inactive|paused|unset|not set|empty|no one|nobody|dark(?! (?:mode|theme)))(?![\w-])"
+    r"\b(?:off|false|disabled|inactive|paused|unset|not set|empty|no one|nobody|dark(?! (?:mode|theme))|missing|absent|deactivated|staging|preview|kill switch)(?![\w-])"
     r"|\b(?:0|zero|no)(?: ?%| (?:percent|users?|people|members?|customers?|accounts?)\b)"
     r"|[=:]\s*[\"']?(?:" + NOTHING + r"|n|f)[\"']?(?![\w%-]|\.\d)|=\s*(?:\"\"|'')"
     r"|\b(?:at|to|is|are|was|reads?|returns?|returned|equals?)\s+" + NOTHING + r"(?![\w-]|\.\d)", re.I)

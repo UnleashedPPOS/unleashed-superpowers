@@ -28,6 +28,7 @@ const RISKY = new RegExp(`\\b(${[
   'book|reserve|apply|enrol|enroll|register|join|subscribe|unsubscribe|sign ?up|start (my |your |a )?(free )?(trial|plan)',
   'accept|agree|consent|allow|approve|reject|decline|confirm|authori[sz]e|ok|yes',
   'add|create|save|update|change|import|enable|disable|install|connect|disconnect|log ?out|sign ?out',
+  'message|e-?mail (me|us|them|him|her)|call (now|me|us|them)|hire|bid|claim|finish|proceed|go',
   'delete|remove|erase|clear|reset|revoke|deactivate|cancel(?!\\s*$)|(close|end|leave) (my |your |the |this )?\\w+',
 ].join('|')})\\b`, 'i');
 const refuse = (name) => new Error(`"${name}" may send, spend, change or delete. Use a test account with --test-data, or leave it out and say so`);
