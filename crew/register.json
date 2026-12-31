@@ -5896,7 +5896,7 @@
    "words_from": "us"
   },
   {
-   "does": "Compare old with new (model, instructions, branch or screen) and get one plain verdict before anything changes.",
+   "does": "Puts the old and new way side by side and says which to keep",
    "id": "unleashed-superpowers:command:compare",
    "kind": "command",
    "licence": "MIT",
@@ -5909,7 +5909,7 @@
     "read"
    ],
    "version": "275b0069dc36",
-   "words_from": "the maker"
+   "words_from": "us"
   },
   {
    "does": "Writes the documentation for one part of the app",
@@ -6075,7 +6075,7 @@
    "words_from": "us"
   },
   {
-   "does": "The last look before anyone says finished: a fresh agent that did not build or review the work gets only the founder's words and the live result, uses it for…",
+   "does": "Has someone fresh try the finished thing before you are told it is done",
    "id": "unleashed-superpowers:final-check",
    "kind": "skill",
    "licence": "MIT",
@@ -6089,7 +6089,7 @@
     "change"
    ],
    "version": "46dab6e4a182",
-   "words_from": "the maker"
+   "words_from": "us"
   },
   {
    "does": "Gives you the exact link and steps when only you can do something",
@@ -6404,7 +6404,7 @@
    "words_from": "us"
   },
   {
-   "does": "A self-learning loop for anything done many times that can be scored: record every result, compare, test ONE change beside the old way, then keep or drop it,…",
+   "does": "Tests a new way beside the old one and keeps whichever scores better",
    "id": "unleashed-superpowers:learning-loop",
    "kind": "skill",
    "licence": "MIT",
@@ -6418,7 +6418,7 @@
     "change"
    ],
    "version": "b6d25e30ed51",
-   "words_from": "the maker"
+   "words_from": "us"
   },
   {
    "does": "Picks which AI service a tool uses and what it falls back to",
@@ -6587,7 +6587,7 @@
    "words_from": "us"
   },
   {
-   "does": "Find, choose, design and test products to sell, on proof that people already pay, not on what sounds clever.",
+   "does": "Checks people really buy a thing before we make our own version",
    "id": "unleashed-superpowers:winning-products",
    "kind": "skill",
    "licence": "MIT",
@@ -6602,7 +6602,7 @@
     "online"
    ],
    "version": "fb3db63707b1",
-   "words_from": "the maker"
+   "words_from": "us"
   }
  ],
  "who": [
