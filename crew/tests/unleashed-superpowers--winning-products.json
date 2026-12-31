@@ -1,0 +1,58 @@
+{
+ "turns_up": [
+  "Find us some winning products to sell on Etsy this spring.",
+  "Make 30 new mug designs for the shop.",
+  "Why is nothing in the print shop selling?",
+  "What niche should our next t-shirts be for?",
+  "Which of our listings should we drop and which should we make more of?"
+ ],
+ "stays_out": [
+  "Fix the checkout button on the client's website.",
+  "What is 17% of 240?",
+  "Write a two line thank you text to my neighbour.",
+  "Rename the variable `tmp` to `total` in: `let tmp = 0; tmp += 1;`",
+  "What port does Postgres use by default?"
+ ],
+ "jobs": [
+  {
+   "prompt": "Our shop has 140 listings, 90 have no views, and no sales yet. Should we add 50 more designs? Answer in under 120 words.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "\\bno\\b|\\bdon['’]t\\b|not yet",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "view|seen|found",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "A mug listing has 40 views and no sales after 60 days. Is the design a failure? Answer in under 80 words.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "too few|not enough|can['’]t (tell|say|judge)|nothing about|too early|150",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "Nobody on Etsy has a buyer review for 'zebra accountant teapot' and there are hardly any sellers. Is that a good gap to fill? Answer in under 80 words.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "\\bno\\b|not a gap|no proof|don['’]t|drop",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "buy|pay|review",
+     "flags": "i"
+    }
+   ]
+  }
+ ]
+}

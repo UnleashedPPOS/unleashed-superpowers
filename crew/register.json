@@ -5790,7 +5790,7 @@
    "name": "haiku-worker",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5806,7 +5806,7 @@
    "name": "opus-thinker",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5822,7 +5822,7 @@
    "name": "sonnet-builder",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5838,11 +5838,11 @@
    "name": "archive-ready",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
-   "version": "3639debb346d",
+   "version": "9a88857af3e7",
    "words_from": "us"
   },
   {
@@ -5854,7 +5854,7 @@
    "name": "authoring-ios-shortcuts",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -5872,7 +5872,7 @@
    "name": "ai-native-reframe",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5888,12 +5888,28 @@
    "name": "archive-ready",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
    "version": "b98f0d0cc03b",
    "words_from": "us"
+  },
+  {
+   "does": "Compare old with new (model, instructions, branch or screen) and get one plain verdict before anything changes.",
+   "id": "unleashed-superpowers:command:compare",
+   "kind": "command",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "compare",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.23.0",
+   "touches": [
+    "read"
+   ],
+   "version": "275b0069dc36",
+   "words_from": "the maker"
   },
   {
    "does": "Writes the documentation for one part of the app",
@@ -5904,7 +5920,7 @@
    "name": "document-feature-module",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5920,7 +5936,7 @@
    "name": "dod",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5936,7 +5952,7 @@
    "name": "high-level-mode",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -5953,7 +5969,7 @@
    "name": "learnings",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5969,7 +5985,7 @@
    "name": "red-team",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -5985,11 +6001,11 @@
    "name": "ship-check",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
-   "version": "4c98895c52f8",
+   "version": "73241c197a0e",
    "words_from": "us"
   },
   {
@@ -6001,11 +6017,11 @@
    "name": "council",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
-   "version": "dbf3a975dd64",
+   "version": "e04a45ebc9e2",
    "words_from": "us"
   },
   {
@@ -6017,13 +6033,13 @@
    "name": "definition-of-done",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
     "online"
    ],
-   "version": "1ae0698cb414",
+   "version": "5410883869f4",
    "words_from": "us"
   },
   {
@@ -6035,7 +6051,7 @@
    "name": "designing-ai-systems",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6051,12 +6067,29 @@
    "name": "document-feature-module",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
    "version": "506ca0c81490",
    "words_from": "us"
+  },
+  {
+   "does": "The last look before anyone says finished: a fresh agent that did not build or review the work gets only the founder's words and the live result, uses it for…",
+   "id": "unleashed-superpowers:final-check",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "final-check",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.23.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "46dab6e4a182",
+   "words_from": "the maker"
   },
   {
    "does": "Gives you the exact link and steps when only you can do something",
@@ -6067,7 +6100,7 @@
    "name": "founder-handoffs",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6083,7 +6116,7 @@
    "name": "heads-up-block",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6099,7 +6132,7 @@
    "name": "high-level",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6115,7 +6148,7 @@
    "name": "archive-ready-gate",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6133,7 +6166,7 @@
    "name": "auto-ship-check",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6151,7 +6184,7 @@
    "name": "chief-cloud-report",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6169,7 +6202,7 @@
    "name": "cloud-launch",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6186,7 +6219,7 @@
    "name": "context-size-nudge",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6203,7 +6236,7 @@
    "name": "correction-checks",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6221,7 +6254,7 @@
    "name": "draft-lessons-hook",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6239,7 +6272,7 @@
    "name": "eval-gate",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6258,7 +6291,7 @@
    "name": "heavy-gate",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6276,7 +6309,7 @@
    "name": "heavy-ledger-hook",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6293,7 +6326,7 @@
    "name": "high-level-session-start",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6310,7 +6343,7 @@
    "name": "model-guard",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6327,7 +6360,7 @@
    "name": "paused-skills",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6344,7 +6377,7 @@
    "name": "serial-call-nudge",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change",
@@ -6362,13 +6395,30 @@
    "name": "status-page-heartbeat",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
    ],
    "version": "a6b91e5762ec",
    "words_from": "us"
+  },
+  {
+   "does": "A self-learning loop for anything done many times that can be scored: record every result, compare, test ONE change beside the old way, then keep or drop it,…",
+   "id": "unleashed-superpowers:learning-loop",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "learning-loop",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.23.0",
+   "touches": [
+    "read",
+    "change"
+   ],
+   "version": "b6d25e30ed51",
+   "words_from": "the maker"
   },
   {
    "does": "Picks which AI service a tool uses and what it falls back to",
@@ -6379,7 +6429,7 @@
    "name": "llm-provider-chain",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "online"
@@ -6396,7 +6446,7 @@
    "name": "mac-tuneup",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6413,7 +6463,7 @@
    "name": "outreach-voice",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6429,7 +6479,7 @@
    "name": "red-team",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6445,7 +6495,7 @@
    "name": "research-memory",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6461,7 +6511,7 @@
    "name": "rule-details",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read"
    ],
@@ -6477,7 +6527,7 @@
    "name": "seo-geo",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "online"
@@ -6494,7 +6544,7 @@
    "name": "session-handoff",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6511,7 +6561,7 @@
    "name": "supabase-cli",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "change"
@@ -6528,13 +6578,31 @@
    "name": "where-work-runs",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.21.0",
+   "pack_version": "0.23.0",
    "touches": [
     "read",
     "online"
    ],
    "version": "6cd442ca9afd",
    "words_from": "us"
+  },
+  {
+   "does": "Find, choose, design and test products to sell, on proof that people already pay, not on what sounds clever.",
+   "id": "unleashed-superpowers:winning-products",
+   "kind": "skill",
+   "licence": "MIT",
+   "maker": "Ours",
+   "name": "winning-products",
+   "ours": true,
+   "pack": "unleashed-superpowers",
+   "pack_version": "0.23.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ],
+   "version": "c7bc44672b6f",
+   "words_from": "the maker"
   }
  ],
  "who": [
