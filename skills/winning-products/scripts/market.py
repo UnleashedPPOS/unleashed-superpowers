@@ -11,9 +11,12 @@ Every number is public data. A verdict here is a reason to look closer, never pr
 """
 import argparse
 import datetime as dt
+import html
+import http.client
 import json
 import os
 import pathlib
+import re
 import statistics
 import sys
 import time
@@ -47,14 +50,19 @@ def get(url, headers=None, tries=4):
         except OSError:  # no connection, or a slow reply (socket.timeout is not a TimeoutError before Python 3.10)
             if n == tries - 1:
                 raise
+        except (http.client.HTTPException, ValueError) as e:  # cut off midway, or a web page instead of data
+            if n == tries - 1:
+                raise OSError(f"unreadable reply ({type(e).__name__})") from None
         time.sleep(2 ** n)
 
 
 def etsy(path):
     try:
-        key = f"{os.environ['ETSY_API_KEY']}:{os.environ['ETSY_SHARED_SECRET']}"
+        key = ":".join(os.environ[k].strip() for k in ("ETSY_API_KEY", "ETSY_SHARED_SECRET"))
     except KeyError as e:
         sys.exit(f"missing {e.args[0]} in the environment")
+    if not re.fullmatch(r"[!-~]+", key):  # Python's own error for this would print the key
+        sys.exit("ETSY_API_KEY or ETSY_SHARED_SECRET holds a space, line break or odd character: save it again")
     return get(API + path, {"x-api-key": key})
 
 
@@ -108,7 +116,7 @@ def rivals(phrase, look=20, now=None):
         rev = etsy(f"listings/{l['listing_id']}/reviews?limit=1&min_created={since}")
         p = l["price"]
         made = l.get("original_creation_timestamp") or l.get("created_timestamp") or now
-        return {"id": l["listing_id"], "shop": l["shop_id"], "title": l["title"][:80], "url": l.get("url"),
+        return {"id": l["listing_id"], "shop": l["shop_id"], "title": html.unescape(l["title"])[:80], "url": l.get("url"),
                 "price": round(p["amount"] / p["divisor"], 2), "currency": p["currency_code"],
                 "views": l.get("views") or 0, "favourites": l.get("num_favorers") or 0,
                 "age_days": int((now - made) / DAY), "reviews_year": rev["count"]}
@@ -118,7 +126,8 @@ def rivals(phrase, look=20, now=None):
     gbp = [r["price"] for r in rows if r["currency"] == "GBP"]
     return {"phrase": phrase, "checked": dt.date.fromtimestamp(now).isoformat(), "listings": d["count"],
             "looked_at": len(rows), "verdict": verdict, "why": why,
-            "middle_price_gbp": statistics.median(gbp) if gbp else None, "rows": rows}
+            "middle_price_gbp": statistics.median(gbp) if gbp else None,
+            "priced_in_gbp": len(gbp), "rows": rows}
 
 
 # ---------------------------------------------------------------- margin
@@ -153,7 +162,7 @@ NEXT = {
     "TOO NEW": "wait",
     "NOT FOUND": "search words or demand problem: re-check the phrase, then change title, tags and photo 1, or let it expire",
     "TOO FEW VIEWS": "says nothing about the design yet: get it seen",
-    "SALES UNKNOWN": "look up its orders, then pass --sold ID=N",
+    "SALES UNKNOWN": "look up its orders, then pass --sold ID=N for each that sold",
     "SEEN, NOT BOUGHT": "change ONE of photo 1, price or postage",
     "DROP": "let it expire; do not make more like it",
 }
@@ -168,12 +177,13 @@ def results(shop_id, sold=None, now=None):
         page = etsy(f"shops/{shop_id}/listings/active?limit=100&sort_on=created&sort_order={order}")
         found.update({l["listing_id"]: l for l in page["results"]})
     total = shop.get("transaction_sold_count") or 0
+    rest = 0 if sum(sold.values()) >= total else None  # every sale accounted for: the others sold nothing
     rows = []
     for l in found.values():
-        n = sold.get(l["listing_id"], 0 if total == 0 else None)
+        n = sold.get(l["listing_id"], rest)
         age = int((now - (l.get("original_creation_timestamp") or l["created_timestamp"])) / DAY)
         views = l.get("views") or 0
-        rows.append({"id": l["listing_id"], "title": l["title"][:70], "age_days": age, "views": views,
+        rows.append({"id": l["listing_id"], "title": html.unescape(l["title"])[:70], "age_days": age, "views": views,
                      "favourites": l.get("num_favorers") or 0, "sold": n, "verdict": judge_listing(age, views, n)})
     rows.sort(key=lambda r: -r["views"])
     return {"at": dt.datetime.fromtimestamp(now).isoformat(timespec="seconds"), "shop": shop_id, "sales": total,
@@ -218,9 +228,9 @@ def main(argv=None):
                 continue
             slug = "".join(c if c.isalnum() else "-" for c in phrase.lower())
             path = save(a.save, f"rivals-{slug}-{r['checked']}.json", r)
-            price = f"£{r['middle_price_gbp']:.2f}" if r["middle_price_gbp"] else "no GBP prices"
+            price = f"£{r['middle_price_gbp']:.2f} (from {r['priced_in_gbp']} of {r['looked_at']})" if r["middle_price_gbp"] else "no GBP prices"
             print(f"{r['verdict']:13} {phrase}: {r['why']}; middle price {price}")
-            for x in sorted(r["rows"], key=lambda x: -x["reviews_year"])[:3]:
+            for x in sorted(r["rows"], key=lambda x: -x["reviews_year"])[:5]:
                 print(f"              {x['reviews_year']} reviews this year, {x['views']} views, "
                       f"{x['price']} {x['currency']}: {x['title']}")
             print(f"              saved {path}")
@@ -230,8 +240,14 @@ def main(argv=None):
         print(f"£{m:.2f} left per sale: {'OK' if m >= a.floor else f'TOO THIN (floor £{a.floor:.2f})'}")
         return 0 if m >= a.floor else 1
     else:
+        if not all(re.fullmatch(r"\d+=\d+", s) for s in a.sold):
+            ap.error("--sold takes LISTING=N, for example --sold 123456=1")
         sold = {int(k): int(v) for k, v in (s.split("=") for s in a.sold)}
-        r = results(a.shop, sold)
+        try:
+            r = results(a.shop, sold)
+        except OSError as e:
+            print(f"NOT CHECKED   shop {a.shop}: {e}")
+            return 1
         folder = pathlib.Path(a.save).expanduser()
         before = sorted(folder.glob(f"results-{a.shop}-*.json"))
         path = save(folder, f"results-{a.shop}-{r['at'].replace(':', '')}.json", r)

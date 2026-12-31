@@ -1,5 +1,6 @@
 """winning-products: no buyers is never a green light, and too few views is never a verdict."""
 import contextlib
+import http.client
 import io
 import json
 import os
@@ -95,6 +96,24 @@ class Fetch(unittest.TestCase):
                 market.get("https://x.test")
         self.assertEqual(len(self.asked), 1)
 
+    def test_a_cut_off_reply_or_a_web_page_is_retried_then_said(self):
+        with self.reply(http.client.IncompleteRead(b"{"), b"<html>", b'{"count": 7}'), mock.patch.object(market.time, "sleep"):
+            self.assertEqual(market.get("https://x.test"), {"count": 7})
+        with self.reply(*[b"<html>"] * 4), mock.patch.object(market.time, "sleep"):
+            with self.assertRaises(OSError):
+                market.get("https://x.test")
+
+    def test_a_badly_saved_key_is_never_printed(self):
+        def ask(key):
+            with self.reply(b"{}"), mock.patch.dict(os.environ, {"ETSY_API_KEY": key, "ETSY_SHARED_SECRET": "b\n"}):
+                market.etsy("shops/1")
+            return self.asked[0].get_header("X-api-key")
+        self.assertEqual(ask("hush\n"), "hush:b")
+        for bad in ("hu\nsh", "hu sh", "hush\u2019"):
+            with self.assertRaises(SystemExit) as e:
+                ask(bad)
+            self.assertNotIn("hu", str(e.exception).replace("character", ""))
+
     def test_sends_the_key(self):
         with self.reply(b"{}"), mock.patch.dict(os.environ, {"ETSY_API_KEY": "a", "ETSY_SHARED_SECRET": "b"}):
             market.etsy("shops/1")
@@ -152,6 +171,22 @@ class Results(unittest.TestCase):
         with self.shop(4, [listing(1, 400), listing(2, 400)]):
             r = market.results(5, {2: 0}, now=NOW)
         self.assertEqual({x["id"]: x["verdict"] for x in r["rows"]}, {1: "SALES UNKNOWN", 2: "DROP"})
+
+    def test_once_every_sale_is_placed_the_rest_sold_nothing(self):
+        with self.shop(2, [listing(1, 400), listing(2, 400)]):
+            some, every = market.results(5, {1: 1}, now=NOW), market.results(5, {1: 2}, now=NOW)
+        self.assertEqual([x["sold"] for x in some["rows"]], [1, None])
+        self.assertEqual([x["sold"] for x in every["rows"]], [2, 0])
+
+    def test_no_reply_is_said_and_a_bad_sold_is_refused(self):
+        def down(path):
+            raise socket.timeout("slow")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(market, "etsy", down), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(market.main(["results", "--shop", "5", "--save", d]), 1)
+            with self.assertRaises(SystemExit):
+                market.main(["results", "--shop", "5", "--save", d, "--sold", "12"])
+        self.assertIn("NOT CHECKED", out.getvalue())
 
     def test_reads_both_ends_and_counts_the_unseen(self):
         def fake(path):
