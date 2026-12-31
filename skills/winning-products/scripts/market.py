@@ -63,7 +63,10 @@ def etsy(path):
         sys.exit(f"missing {e.args[0]} in the environment")
     if not re.fullmatch(r"[!-~]+", key):  # Python's own error for this would print the key
         sys.exit("ETSY_API_KEY or ETSY_SHARED_SECRET holds a space, line break or odd character: save it again")
-    return get(API + path, {"x-api-key": key})
+    d = get(API + path, {"x-api-key": key})
+    if "error" in d:
+        raise OSError(f"Etsy said: {d['error']}")
+    return d
 
 
 def save(folder, name, data):
@@ -177,7 +180,9 @@ def results(shop_id, sold=None, now=None):
         page = etsy(f"shops/{shop_id}/listings/active?limit=100&sort_on=created&sort_order={order}")
         found.update({l["listing_id"]: l for l in page["results"]})
     total = shop.get("transaction_sold_count") or 0
-    rest = 0 if sum(sold.values()) >= total else None  # every sale accounted for: the others sold nothing
+    if sum(sold.values()) > total:
+        sys.exit(f"--sold adds up to {sum(sold.values())}, but the shop has made {total} sales: check the numbers")
+    rest = 0 if sum(sold.values()) == total else None  # every sale accounted for: the others sold nothing
     rows = []
     for l in found.values():
         n = sold.get(l["listing_id"], rest)
@@ -255,6 +260,9 @@ def main(argv=None):
               f"{r['views']} views, {r['never_viewed']} never viewed")
         if r["active"] and r["read"] < r["active"]:
             print(f"NOTE: {r['active'] - r['read']} live listings were not returned, so they are missing below")
+        gone = [str(i) for i in sold if i not in {x["id"] for x in r["rows"]}]
+        if gone:
+            print(f"NOTE: --sold {', '.join(gone)} not among the listings read: taken down, or a mistyped number")
         groups = {}
         for x in r["rows"]:
             groups.setdefault(x["verdict"], []).append(x)

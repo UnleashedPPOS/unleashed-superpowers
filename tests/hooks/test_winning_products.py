@@ -114,6 +114,11 @@ class Fetch(unittest.TestCase):
                 ask(bad)
             self.assertNotIn("hu", str(e.exception).replace("character", ""))
 
+    def test_an_error_sent_as_a_normal_reply_is_an_error(self):
+        with self.reply(b'{"error": "gone"}'), mock.patch.dict(os.environ, {"ETSY_API_KEY": "a", "ETSY_SHARED_SECRET": "b"}):
+            with self.assertRaisesRegex(OSError, "gone"):
+                market.etsy("shops/1")
+
     def test_sends_the_key(self):
         with self.reply(b"{}"), mock.patch.dict(os.environ, {"ETSY_API_KEY": "a", "ETSY_SHARED_SECRET": "b"}):
             market.etsy("shops/1")
@@ -177,6 +182,14 @@ class Results(unittest.TestCase):
             some, every = market.results(5, {1: 1}, now=NOW), market.results(5, {1: 2}, now=NOW)
         self.assertEqual([x["sold"] for x in some["rows"]], [1, None])
         self.assertEqual([x["sold"] for x in every["rows"]], [2, 0])
+
+    def test_too_many_sales_are_refused_and_an_unknown_listing_is_said(self):
+        with self.shop(2, [listing(1, 400), listing(2, 400)]), tempfile.TemporaryDirectory() as d, \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            with self.assertRaises(SystemExit):
+                market.results(5, {1: 3}, now=NOW)
+            market.main(["results", "--shop", "5", "--save", d, "--sold", "77=2"])
+        self.assertIn("--sold 77 not among", out.getvalue())
 
     def test_no_reply_is_said_and_a_bad_sold_is_refused(self):
         def down(path):
