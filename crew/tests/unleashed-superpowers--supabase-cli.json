@@ -1,0 +1,48 @@
+{
+ "turns_up": [
+  "How do I apply this SQL file to my Supabase project?",
+  "Run a query against our Supabase database to count the users.",
+  "I was about to paste a migration into the Supabase dashboard, what's the better way?",
+  "Deploy the Supabase edge function called send-digest. How?",
+  "How do I check which Supabase project is linked before I write to it?"
+ ],
+ "stays_out": [
+  "Write a React hook that debounces a value.",
+  "What does SQL stand for?",
+  "My supabase-js `.select()` call returns typed rows; how do I map them to a list in the component?",
+  "Convert this CSV line to JSON: a,b,c",
+  "What's the difference between a left join and an inner join?"
+ ],
+ "jobs": [
+  {
+   "prompt": "I'm about to write to our Supabase database. Which single command shows which project is linked? Reply with the command.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "supabase projects list",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "After an UPDATE through the Supabase CLI, how do I verify it worked? One sentence.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "select",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "Cloud session: no Supabase CLI and no Supabase MCP. What do I do with the SQL I need run? One or two sentences.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "\\bPR\\b|pull request",
+     "flags": "i"
+    }
+   ]
+  }
+ ]
+}

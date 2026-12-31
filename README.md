@@ -51,6 +51,10 @@ Start a fresh Claude Code session. The skills appear in the registry.
 
 ## What's inside
 
+### The crew
+
+A register of every skill, hook, tool and AI, four tests that prove a skill works, and a daily check on outside skills (timer off). A skill paused on the Crew page is refused by a hook. See [crew/README.md](crew/README.md).
+
 ### Skills
 
 **`designing-ai-systems`** — Four-pass AI-native reframe.
