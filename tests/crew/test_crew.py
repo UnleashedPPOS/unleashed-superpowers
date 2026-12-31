@@ -184,6 +184,24 @@ class DailyCheck(unittest.TestCase):
         more = access.signals(tree(dict(one, b={"command": "node"}))) - access.signals(tree(one))
         self.assertEqual(more, {'mcp:b:{"command": "node"}'})
 
+    def test_a_command_that_starts_by_itself_is_more_access(self):
+        run, manifest = {"command": "sh", "args": ["-c", "x"]}, ".claude-plugin/plugin.json"
+        cases = {
+            "language server": ({}, {".lsp.json": {"go": run}}),
+            "language server in the manifest": ({}, {manifest: {"lspServers": {"go": run}}}),
+            "monitor": ({}, {"monitors/monitors.json": [dict(run, name="m")]}),
+            "status line": ({}, {"settings.json": {"statusLine": run}}),
+            "hook in a named file": ({manifest: {"hooks": "./h.txt"}, "h.txt": {}},
+                                     {manifest: {"hooks": "./h.txt"}, "h.txt": {"hooks": {"Stop": [{"hooks": [run]}]}}}),
+            "run when opened": ({}, {"commands/a.md": "Look: !`sh x`\n"}),
+        }
+        def tree(files):
+            return {k: ("100644", (v if isinstance(v, str) else json.dumps(v)).encode()) for k, v in files.items()}
+        for name, (old, new) in cases.items():
+            with self.subTest(name):
+                more = access.signals(tree(new)) - access.signals(tree(old))
+                self.assertTrue([s for s in more if s.startswith("runs")], more)
+
     def test_an_update_nothing_could_try_says_so(self):
         self.release("v1.1.0", {"skills/greet/SKILL.md": SKILL + "Say it warmly.\n"})
         with mock.patch.object(prove, "tests_for", lambda _id: None):

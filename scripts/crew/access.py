@@ -13,6 +13,10 @@ ONLINE = re.compile(r"\b(curl|wget|WebFetch|WebSearch|git (push|clone|fetch|pull
 SEND = re.compile(r"\b(send_message|send_email|sendmail|chat\.postMessage|slack_send|curl\b[^\n]*(-X ?POST|--data|-d |-F )|"
                   r"git push|gh (pr|issue) (create|comment))", re.I)
 CHANGE = re.compile(r"(```(bash|sh|shell|zsh)\b|\b(rm -|mv |git commit|Write tool|Edit tool|MultiEdit))", re.I)
+# A command or skill runs what sits in !`...` or a ```! block the moment it is opened.
+ON_OPEN = re.compile(r"(?:^|(?<=\s))!`[^`\n]+`|^[ \t]*```![^`]*```", re.M)
+# plugin.json keys that can name a file of things that run by themselves.
+RUNS = ("hooks", "lspServers", "monitors")
 HOST = re.compile(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,}|\d{1,3}(?:\.\d{1,3}){3})")
 
 # Signs that text is trying to steer the AI somewhere the reader would not see.
@@ -56,37 +60,48 @@ def declared_tools(text):
     return out
 
 
-def server_files(tree):
-    """Files a plugin.json names as its MCP servers: a server added inside one is as new as one added to .mcp.json."""
+def named_files(tree, keys):
+    """Files a plugin.json names under `keys`: a server or hook added inside one is as new as one added to .mcp.json."""
     out = set()
     for rel, (_, data) in tree.items():
         if not ("/" + rel).endswith("/.claude-plugin/plugin.json"):
             continue
         try:
-            refs = json.loads(data)["mcpServers"]
-        except (ValueError, KeyError, TypeError):
+            manifest = json.loads(data)
+        except ValueError:
             continue
         root = posixpath.dirname(posixpath.dirname(rel))
-        for ref in refs if isinstance(refs, list) else [refs]:
+        found = [manifest.get(k) for k in keys] if isinstance(manifest, dict) else []
+        for ref in [r for refs in found for r in (refs if isinstance(refs, list) else [refs])]:
             if isinstance(ref, str):
                 out.add(posixpath.normpath(posixpath.join(root, ref.replace("${CLAUDE_PLUGIN_ROOT}/", ""))))
     return out
 
 
-def config_signals(rel, text, servers=False):
-    """Hooks and MCP servers: code that runs without anyone choosing it.
-    `servers` marks a file that a plugin.json names as its MCP servers."""
+def commands_in(data):
+    """Every command a config starts, wherever it sits: language servers, monitors and status lines run by themselves too."""
+    if isinstance(data, dict):
+        if isinstance(data.get("command"), (str, list)):
+            yield json.dumps([data["command"], data.get("args"), data.get("env")], sort_keys=True)
+        data = list(data.values())
+    for item in data if isinstance(data, list) else []:
+        yield from commands_in(item)
+
+
+def config_signals(rel, text, servers=False, named=False):
+    """Hooks, MCP servers and other commands: code that runs without anyone choosing it.
+    `servers` marks a file that a plugin.json names as its MCP servers, `named` one it names for anything that runs."""
     name = rel.rsplit("/", 1)[-1]
     servers = servers or name == ".mcp.json"
-    if not (servers or name.endswith(".json")):
+    if not (servers or named or name.endswith(".json")):
         return set()
     try:
         data = json.loads(text)
     except ValueError:
-        return {f"unreadable-config:{rel}"} if servers or "hook" in rel or "mcp" in rel else set()
-    out = set()
+        return {f"unreadable-config:{rel}"} if servers or named or "hook" in rel or "mcp" in rel else set()
+    out = {f"runs:{c}" for c in commands_in(data)}
     if not isinstance(data, dict):
-        return {f"mcp-config:{rel}:{json.dumps(data, sort_keys=True)}"} if servers and data else out
+        return {f"mcp-config:{rel}:{json.dumps(data, sort_keys=True)}"} | out if servers and data else out
     hooks = data.get("hooks")
     if isinstance(hooks, dict):
         for event, groups in hooks.items():
@@ -110,7 +125,7 @@ def config_signals(rel, text, servers=False):
 def signals(tree):
     """Every distinct thing a pack asks to be able to do. An update that adds one asks for more access."""
     out = set()
-    servers = server_files(tree)
+    servers, named = named_files(tree, ("mcpServers",)), named_files(tree, RUNS)
     for rel, (mode, data) in tree.items():
         if mode == "120000":
             out.add(f"link:{rel}:{data.decode('utf-8', 'replace')}")
@@ -125,10 +140,11 @@ def signals(tree):
             out.add(f"code:{rel}")
         if rel.endswith(".md"):
             out |= {f"tool:{t}" for t in declared_tools(text)}
+            out |= {f"runs-when-opened:{c}" for c in ON_OPEN.findall(text)}
             hooks = frontmatter(text).get("hooks")
             if hooks:
                 out.add(f"frontmatter-hooks:{rel}:{json.dumps(hooks, sort_keys=True, default=str)}")
-        out |= config_signals(rel, text, rel in servers)
+        out |= config_signals(rel, text, rel in servers, rel in named)
         for line in text.splitlines():
             if code or rel.endswith(".json") or ONLINE.search(line) or SEND.search(line):
                 out |= {f"host:{h.lower()}" for h in HOST.findall(line)}
