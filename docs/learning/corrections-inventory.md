@@ -9,7 +9,7 @@ Every founder correction from the always-loaded rules and the High-Level output 
 - **eval**: behaviour a regex can't judge; a `claude plugin eval` case under `evals/`.
 - **prose**: judgement; stays as a rule line. The *Home* column is the one place it lives.
 
-Totals: 112 corrections; 41 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
+Totals: 113 corrections; 42 checks, 10 evals, 61 prose. Always-loaded word count: `python3 scripts/corrections.py words`.
 
 | ID | Rule | Class | Enforced by | Home | Source |
 |---|---|---|---|---|---|
@@ -49,6 +49,7 @@ Totals: 112 corrections; 41 checks, 10 evals, 61 prose. Always-loaded word count
 | `narration-while-working` | No narration while working: zero chat text between tool calls. | check | `narration-while-working` (turn → warn) | `output-styles/high-level.md` | output-styles/high-level.md (founder 2026-10-15) |
 | `status-in-chat` | Once a status page exists, status goes only on the page, not in chat. | check | `status-in-chat` (reply → block) | `output-styles/high-level.md` | output-styles/high-level.md (2026-10-10) + brief |
 | `status-page-heartbeat` | Long work republishes the status page about every 30 min. | check | cloud-kit/hooks/status-page-heartbeat.py | `output-styles/high-level.md` | output-styles/high-level.md |
+| `finished-means-on` | Finished means reviewed, ship-checked, merged, migrated, deployed and switched on, with proof for each. | check | skills/final-check/scripts/finished.py | `skills/definition-of-done/SKILL.md` | skills/definition-of-done/SKILL.md |
 | `prompt-change-needs-eval` | A commit or PR that changes an LLM prompt or model in a product repo runs that repo's eval first; the PR body carries the score. | check | cloud-kit/hooks/eval-gate.py | `skills/llm-provider-chain/SKILL.md` | council audit 2026-11-16 section 5 (outcome hooks) |
 | `draft-corrections-saved` | A correction to a draft is saved the same turn and never repeated by another chat. | check | cloud-kit/hooks/draft-lessons-hook.py | `skills/outreach-voice/SKILL.md` | founder 2026-12-27 ("none of them learning from its old mistakes") |
 | `no-replies-claim-unchecked` | Never say nobody replied without checking every channel with `replies` first. | check | `no-replies-claim-unchecked` (reply, write → block) | `skills/outreach-voice/SKILL.md` | founder 2026-12-13 (told "no replies" on 2026-11-25 while WhatsApp leads were waiting) |

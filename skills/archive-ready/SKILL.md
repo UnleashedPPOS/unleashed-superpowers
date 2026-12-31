@@ -61,6 +61,8 @@ For each piece of code, config, data or content the chat produced, check the one
    back from the running system (not the saved config).
 7. Secrets in the vault, never in files or chat. Scheduled jobs or routines created here are
    enabled, correct, and have a matching review routine where the rules require one.
+8. Features: the final check said YES and `skills/final-check/scripts/finished.py` prints FINISHED.
+   Merged but switched off is OPEN.
 
 ### Pass 4: nothing left hanging
 1. Side sessions and sub-agents started from this chat have finished, and their results were checked.

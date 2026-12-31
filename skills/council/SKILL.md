@@ -14,7 +14,7 @@ Each chat used to invent its council, so seats drifted. This skill is the one ro
 The founder names a council or panel, asks for several viewpoints, or a legal, pricing, pay, UI or AI-design call needs a second opinion.
 
 ## How to run
-1. **Default: ONE Opus agent plays every seat** of the chosen panel (`opus-thinker`, `model: opus`, never Fable). Each seat answers in 2 to 4 lines: position, what it checks, veto yes/no. Then a **Dissent** block, separate from the verdict. Back to the parent as short as the evidence allows.
+1. **Default: ONE Opus agent plays every seat** of the chosen panel (`opus-thinker`, `model: opus`, never Fable). Each seat answers in 2 to 4 lines: position, what it checks, veto yes/no. Then one line on what every seat missed, and a **Dissent** block, separate from the verdict. Back to the parent as short as the evidence allows.
 2. **One agent per seat ONLY for legal, money or irreversible calls** (agreements, privacy, terms, pay and commission, pricing sent to customers, deletes, sends, deploys that cannot be undone). Each seat is its own Opus sub-agent, runs read-only and returns a graded finding list.
 3. **Any legal change** (agreement, policy, privacy, terms, recording, minors, data): run the **4-lawyer panel** below, one agent per lawyer, BEFORE merge or deploy. This is the rule `feedback-legal-changes-need-lawyer-panel` points to.
 4. State the question in one line, give each seat the same facts, no leading. A seat may veto only inside its own "vetoes" list.

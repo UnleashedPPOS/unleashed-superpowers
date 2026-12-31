@@ -55,7 +55,7 @@ class ReloadSize(unittest.TestCase):
         self.assertIn(gate, cmd)
         with open(os.path.join(ROOT, gate)) as f:
             text = f.read()
-        for stage in ("# Stage 1", "# Stage 2", "# Stage 3", "# Stage 4", "## Hard Rules"):
+        for stage in ("# Stage 1", "# Stage 2", "# Stage 3", "# Stage 4", "# Stage 5", "## Hard Rules"):
             self.assertIn("\n" + stage, text)
         with open(os.path.join(ROOT, "cloud-kit", "MANIFEST")) as f:
             self.assertIn(gate, f.read())  # cloud chats get the gate file too
