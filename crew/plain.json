@@ -23,6 +23,7 @@
   },
   "command": {
    "ai-native-reframe": "Looks over an AI design for office-style thinking",
+   "compare": "Tests the old way against the new way and says which is better",
    "archive-ready": "Says whether a chat is safe to close",
    "document-feature-module": "Writes the documentation for one part of the app",
    "dod": "Fills in the finished checklist",
