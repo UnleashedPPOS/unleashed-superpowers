@@ -284,6 +284,7 @@ class EventTest(TempHome):
         self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "deny")
         self.assertIn("empty-commit-ci-restart", out["hookSpecificOutput"]["permissionDecisionReason"])
 
+    @mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE": ""})  # a cloud run denies instead of asking
     def test_pre_tool_asks(self):
         with mock.patch.dict(os.environ, {"CLAUDE_CODE_REMOTE": ""}):
             out = self.call({"hook_event_name": "PreToolUse", "tool_name": "Bash",

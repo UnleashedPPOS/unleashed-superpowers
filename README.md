@@ -100,6 +100,7 @@ To make it permanent, run **`/high-level-mode on`** once. That writes a flag fil
 | `/ai-native-reframe` | Mid-session audit. Takes the current AI-system design and produces structured output with five sections: ENGINE, PRESENTATION, BRIDGE, GAPS, 48-HOUR PROTOTYPE. |
 | `/document-feature-module <target>` | Thin wrapper that invokes the `document-feature-module` skill against a target module. |
 | `/learnings [notes\|unenforced\|prune]` | Turns each founder correction into an enforced check or eval case plus a one-line rule, in one step, filed in the corrections registry and inventory. `unenforced` lists corrections still prose-only; `prune` runs the monthly prune. |
+| `/compare <what to compare>` | Old against new (model, instructions, branch or screen) on the same examples, with one plain verdict and a results page. Changes nothing. See [compare/README.md](compare/README.md). |
 
 `/red-team` and `/dod` stay available standalone for sessions that want just one stage — `scripts/check-command-sync.sh` fails the build if either command (or `/ship-check`) drifts out of sync with its source-of-truth skill.
 
@@ -119,7 +120,7 @@ Reply truth: [`cloud-kit/bin/replies`](cloud-kit/bin/replies) reads the one inbo
 
 Heavy-job gate: [`cloud-kit/bin/heavy-run`](cloud-kit/bin/heavy-run) makes jest/tsc/eslint/builds wait their turn (2 slots, memory-aware) on the 8 GB Mac; [`heavy-gate.py`](cloud-kit/hooks/heavy-gate.py) routes bare heavy commands through it, and [`heavy-ledger-hook.py`](cloud-kit/hooks/heavy-ledger-hook.py) makes sure a job the memory brake killed is re-run before a chat claims tests pass. Details in `skills/mac-tuneup/REFERENCE.md`.
 
-Tests: `python3 -m unittest discover -s tests/hooks && python3 -m unittest discover -s tests/learning`.
+Tests: `python3 -m unittest discover -s tests/hooks && python3 -m unittest discover -s tests/learning && python3 -m unittest discover -s tests/compare`.
 
 ## Definition of Done
 

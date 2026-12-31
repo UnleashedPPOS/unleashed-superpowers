@@ -1,0 +1,5 @@
+{
+ "old": {"*": "FAKE ANSWER (old side)."},
+ "new": {"*": "FAKE ANSWER (new side)."},
+ "judge": {"*": "{\"pass\": true, \"why\": \"fake judge\"}"}
+}
