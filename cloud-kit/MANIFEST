@@ -46,9 +46,14 @@ skills/definition-of-done/SKILL.md
 skills/definition-of-done/ship-check.md
 skills/designing-ai-systems/SKILL.md
 skills/document-feature-module/SKILL.md
+skills/final-check/SKILL.md
+skills/final-check/scripts/finished.py
+skills/final-check/scripts/look.js
 skills/founder-handoffs/SKILL.md
 skills/heads-up-block/SKILL.md
 skills/high-level/SKILL.md
+skills/learning-loop/SKILL.md
+skills/learning-loop/scripts/loop.py
 skills/llm-provider-chain/SKILL.md
 skills/mac-tuneup/REFERENCE.md
 skills/mac-tuneup/SKILL.md

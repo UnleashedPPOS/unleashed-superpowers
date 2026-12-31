@@ -1537,6 +1537,15 @@
     "the AI should check replies for tone",
     "did you build it"
    ]
+  },
+  {
+   "id": "finished-means-on",
+   "rule": "Finished means reviewed, ship-checked, merged, migrated, deployed and switched on, with proof for each.",
+   "source": "skills/definition-of-done/SKILL.md",
+   "class": "check",
+   "home": "skills/definition-of-done/SKILL.md",
+   "anchor": "Merged but switched off is NOT DONE",
+   "check": "external:skills/final-check/scripts/finished.py"
   }
  ]
 }
