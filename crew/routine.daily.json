@@ -1,0 +1,44 @@
+{
+ "note": "Booking definition for the daily crew check (RemoteTrigger create input). The prompt is the ```text block in crew/daily.md. The timer is OFF.",
+ "tool": "RemoteTrigger",
+ "action": "create",
+ "prompt_file": "crew/daily.md",
+ "body": {
+  "name": "Crew daily check (unleashed-superpowers)",
+  "cron_expression": "CRON_TZ=Europe/London 23 5 * * *",
+  "enabled": false,
+  "job_config": {
+   "ccr": {
+    "session_context": {
+     "model": "sonnet",
+     "allowed_tools": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep"
+     ],
+     "sources": [
+      {
+       "git_repository": {
+        "url": "https://github.com/UnleashedPPOS/unleashed-superpowers"
+       }
+      }
+     ]
+    },
+    "events": [
+     {
+      "data": {
+       "type": "user",
+       "message": {
+        "role": "user",
+        "content": "<the text block from prompt_file>"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

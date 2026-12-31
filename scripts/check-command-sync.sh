@@ -69,6 +69,10 @@ if ! grep -q "skills/definition-of-done/SKILL.md" skills/definition-of-done/ship
   echo "FAIL: skills/definition-of-done/ship-check.md does not reference skills/definition-of-done/SKILL.md for Stage 3"
   fail=1
 fi
+if ! grep -q "skills/final-check/SKILL.md" skills/definition-of-done/ship-check.md; then
+  echo "FAIL: skills/definition-of-done/ship-check.md does not reference skills/final-check/SKILL.md for Stage 5"
+  fail=1
+fi
 
 bash scripts/build-cloud-manifest.sh --check || fail=1
 

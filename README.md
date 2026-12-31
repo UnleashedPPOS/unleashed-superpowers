@@ -51,6 +51,10 @@ Start a fresh Claude Code session. The skills appear in the registry.
 
 ## What's inside
 
+### The crew
+
+A register of every skill, hook, tool and AI, four tests that prove a skill works, and a daily check on outside skills (timer off). A skill paused on the Crew page is refused by a hook. See [crew/README.md](crew/README.md).
+
 ### Skills
 
 **`designing-ai-systems`** — Four-pass AI-native reframe.
@@ -74,6 +78,18 @@ Golden rule: **every factual claim resolves to a grepable symbol.** If you can't
 
 The 7-step workflow (project instructions, About My Business, buyer-question gaps, audit, strategy, week-1 implementation, Monday dashboard) wired to the unleashed-funnel-factory engine (`seo-audit`, `indexnow`, `seo-playbook`, `seo-weekly`). Truth rule: no invented stats, rankings or reviews; absent providers are "not connected". Reference files cover AI-bot robots rules, backlinks and distilled open-seo methods.
 
+**`final-check`** — Is it really on, and does it work?
+
+After the merge, one agent that neither built nor reviewed the work gets only the founder's words and the live address. It uses the screen at phone and desktop width ([`look.js`](skills/final-check/scripts/look.js): missing features, cut-off words, uneven boxes, slow or dead buttons), opens every picture, and answers yes or no. [`finished.py`](skills/final-check/scripts/finished.py) then refuses "finished" unless reviewed, ship-checked, merged, migrated, deployed and switched on each have proof.
+
+**`learning-loop`** — Record, compare, test one change, keep or drop.
+
+For anything done many times that can be scored (messages, prompts, prices, rankings). [`loop.py`](skills/learning-loop/scripts/loop.py) fixes the rules before the test, splits old and new fairly, sizes a yes/no test from how often it happens now, and gives no verdict under 30 results each. Taken from what works in the Money Printer.
+
+**`winning-products`** — Proof that people pay, before anyone designs.
+
+For anything made to sell on a marketplace. [`market.py`](skills/winning-products/scripts/market.py) lists the phrases buyers type, counts shops with a recent buyer review on that kind of listing, works out what is left per sale, and sorts a shop's own listings into not found, too few views to judge, seen but not bought, and winners. At most 5 products at a time, and three separate AI buyers must say yes. Its cut-offs are starting guesses, and it says so.
+
 **`high-level`** — High-Level mode: end-state-only reporting.
 
 Like caveman mode, but you keep normal sentences and drop everything the reader doesn't need. No narration while the agent works, then one status page that lists only open items (Needs you first, count headline, finished items moved to a done log) and a one-line chat reply. One line per item, each fact said once, three short lines at most in chat, with open items kept on the page. Say "high-level mode" (or `/high-level`) to turn it on and "normal mode" to turn it off.
@@ -88,7 +104,7 @@ To make it permanent, run **`/high-level-mode on`** once. That writes a flag fil
 
 | Command | What it does |
 |---|---|
-| `/ship-check` | The whole ship gate, one command. Runs, in order, and refuses to report success if any stage fails: **1. Verify** (repo's own gates — typecheck, lint, FULL test suite, build/export — plus the review/cleanup chain and smoke checks), **2. Red-Team** (adversarial falsification — same `red-team` skill `/red-team` uses standalone, includes the AI-native-coverage and voice-coverage attack lanes), **3. Definition of Done** (fills the ledger from `skills/definition-of-done/SKILL.md`, verdict line first — same skill `/dod` uses standalone), **4. Ship** (pre-merge verdict + automatic merge of this session's isolated PRs). `--no-merge` stops before the merge phase; `--scope=<freeform>` overrides the inferred session intent. |
+| `/ship-check` | The whole ship gate, one command. Runs, in order, and refuses to report success if any stage fails: **1. Verify** (repo's own gates — typecheck, lint, FULL test suite, build/export — plus the review/cleanup chain and smoke checks), **2. Red-Team** (adversarial falsification — same `red-team` skill `/red-team` uses standalone, includes the AI-native-coverage and voice-coverage attack lanes), **3. Definition of Done** (fills the ledger from `skills/definition-of-done/SKILL.md`, verdict line first — same skill `/dod` uses standalone), **4. Ship** (pre-merge verdict + automatic merge of this session's isolated PRs), **5. Final Check** (a fresh agent uses the live result and says yes or no with pictures, `skills/final-check/SKILL.md`). `--no-merge` stops before the merge phase; `--scope=<freeform>` overrides the inferred session intent. |
 | `/red-team [scope]` | Standalone adversarial falsification pass — attacks every "it's done" claim from this session with a disconfirming experiment, fixes what cracks, reports only when clean. Also runs as `/ship-check` Stage 2 — both invoke `skills/red-team/SKILL.md`, one source of truth. |
 | `/dod <feature>` | Standalone Definition-of-Done ledger fill, verdict line first. Also runs as `/ship-check` Stage 3 — both invoke `skills/definition-of-done/SKILL.md`, one source of truth. |
 | `/archive-ready` | Can this chat be archived? Re-reads every ask, hunts gaps and unknown unknowns, checks ship-check, tests, merge, migrations, deploys, status page, memory and founder to-dos, fixes what it can, then ends with one verdict line (ARCHIVE-READY or NOT READY) and files ready chats under the sidebar section "Ready to archive". The `archive-ready-gate` hook asks for it before a finishing `wrap_up` in a turn that changed things. Source: `skills/archive-ready/SKILL.md`. |
@@ -96,6 +112,7 @@ To make it permanent, run **`/high-level-mode on`** once. That writes a flag fil
 | `/ai-native-reframe` | Mid-session audit. Takes the current AI-system design and produces structured output with five sections: ENGINE, PRESENTATION, BRIDGE, GAPS, 48-HOUR PROTOTYPE. |
 | `/document-feature-module <target>` | Thin wrapper that invokes the `document-feature-module` skill against a target module. |
 | `/learnings [notes\|unenforced\|prune]` | Turns each founder correction into an enforced check or eval case plus a one-line rule, in one step, filed in the corrections registry and inventory. `unenforced` lists corrections still prose-only; `prune` runs the monthly prune. |
+| `/compare <what to compare>` | Old against new (model, instructions, branch or screen) on the same examples, with one plain verdict and a results page. Changes nothing. See [compare/README.md](compare/README.md). |
 
 `/red-team` and `/dod` stay available standalone for sessions that want just one stage — `scripts/check-command-sync.sh` fails the build if either command (or `/ship-check`) drifts out of sync with its source-of-truth skill.
 
@@ -115,11 +132,11 @@ Reply truth: [`cloud-kit/bin/replies`](cloud-kit/bin/replies) reads the one inbo
 
 Heavy-job gate: [`cloud-kit/bin/heavy-run`](cloud-kit/bin/heavy-run) makes jest/tsc/eslint/builds wait their turn (2 slots, memory-aware) on the 8 GB Mac; [`heavy-gate.py`](cloud-kit/hooks/heavy-gate.py) routes bare heavy commands through it, and [`heavy-ledger-hook.py`](cloud-kit/hooks/heavy-ledger-hook.py) makes sure a job the memory brake killed is re-run before a chat claims tests pass. Details in `skills/mac-tuneup/REFERENCE.md`.
 
-Tests: `python3 -m unittest discover -s tests/hooks && python3 -m unittest discover -s tests/learning`.
+Tests: `python3 -m unittest discover -s tests/hooks && python3 -m unittest discover -s tests/learning && python3 -m unittest discover -s tests/compare`.
 
 ## Definition of Done
 
-`skills/definition-of-done/SKILL.md` is the ledger every "ship it" must fill: intent, front end, back end, integrations, payments, security, verification, ship, aftercare. `/dod <feature>` prints it with the verdict first, and it runs as `/ship-check` Stage 3. Rows are DONE · N/A · OWNER · NOT DONE, never "deferred".
+`skills/definition-of-done/SKILL.md` is the ledger every "ship it" must fill: intent, front end, back end, integrations, payments, security, verification, ship, aftercare. `/dod <feature>` prints it with the verdict first, and it runs as `/ship-check` Stage 3. Rows are DONE · N/A · OWNER · NOT DONE, never "deferred". Finished means on: only legal wording, sending to people, spending and deleting may wait for the founder.
 
 ## Red-Team
 

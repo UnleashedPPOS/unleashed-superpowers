@@ -7,7 +7,7 @@ description: The Unleashed definition of "shipped". Use whenever the founder say
 
 "Done" is a ledger, not a feeling. A feature is DONE only when every row below is one of
 `DONE` · `N/A (why)` · `OWNER (who, what)`. Anything else is NOT DONE, and the summary
-must say so in the first line. Never write "deferred". Write what is blocking and who owns it.
+must say so in the first line. Section 8 has its own stricter words. Never write "deferred". Write what is blocking and who owns it.
 
 Fill the ledger in the PR body or the wave summary. One row per line, the state in caps first.
 
@@ -77,11 +77,19 @@ Founder, after 2b passed and these still shipped: five identical "New place" car
 - [ ] On-device / on-host verification done, or the exact unverified paths are listed under `OWNER`.
 - [ ] CI on the PR head is green, or each red check has a one-comment root cause on the PR.
 
-## 8 · Ship
-- [ ] PR merged (or the row names who merges and why not yet).
-- [ ] Migrations applied and edge functions / containers deployed, or the exact command + who runs it.
-- [ ] Feature flags / providers enabled (e.g. Supabase Auth providers) or `OWNER`.
-- [ ] Build produced where users get it (dev client, TestFlight, web) or `OWNER`.
+## 8 · Ship: finished means on
+Finished means reviewed, ship-checked, merged, migrated, deployed and switched on, with proof for each. Merged but switched off is NOT DONE.
+- [ ] **Reviewed:** a second reader on the final commit, nothing open.
+- [ ] **Ship-checked:** the report file for that commit.
+- [ ] **Merged:** the commit is in `origin/main`.
+- [ ] **Migrated:** the new column, table or policy read back from the live database. `N/A` only when nothing in the database changed.
+- [ ] **Deployed:** the version read back from where users get it (web, TestFlight, edge function, container). `N/A` only when nothing deploys.
+- [ ] **Switched on:** the flag, provider, schedule or key read back from the running system, not from the saved setting or the PR.
+- [ ] **Final check:** `YES` from `skills/final-check/SKILL.md`, by an agent that neither built nor reviewed it.
+
+Only four things may wait on the founder, each written `WAITING <reason>`: **legal** wording, **sending** to people, **spending** money, **deleting**. Everything up to that point is still done, so one yes finishes it. A login, a store step or a missing key is `OWNER`: not finished, and on Needs you. `skills/final-check/scripts/finished.py` reads these lines and refuses the rest.
+
+Inside `/ship-check`, Stage 3 runs before the merge: write these rows as `AFTER MERGE`, and Stage 5 closes them.
 
 ## 9 · Aftercare
 - [ ] Docs: feature-module doc or README updated; `tasks/<wave>-summary.md` written; `tasks/lessons.md` gets any genuinely new failure mode.

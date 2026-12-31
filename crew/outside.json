@@ -1,0 +1,31 @@
+{
+ "packs": {
+  "superpowers": {
+   "repo": "https://github.com/obra/superpowers",
+   "maker": "Jesse Vincent",
+   "licence": "MIT",
+   "current": {"ref": "v7.0.2", "commit": "22f0b463e7a5e579904dd6211a520321035526f7"},
+   "previous": null,
+   "candidate": null,
+   "refused": []
+  },
+  "everything-claude-code": {
+   "repo": "https://github.com/affaan-m/everything-claude-code",
+   "maker": "Affaan Mustafa",
+   "licence": "MIT",
+   "current": {"ref": "v1.10.0", "commit": "846ffb75da9a5f4e677d927af1ad4a1951652267"},
+   "previous": null,
+   "candidate": null,
+   "refused": []
+  },
+  "cowork-plugin-management": {
+   "repo": null,
+   "maker": "Anthropic",
+   "licence": "Apache-2.0",
+   "current": {"ref": "0.2.2", "commit": null},
+   "previous": null,
+   "candidate": null,
+   "refused": []
+  }
+ }
+}

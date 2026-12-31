@@ -1,11 +1,11 @@
-# /ship-check — Verify → Red-Team → Definition of Done → Ship
+# /ship-check — Verify → Red-Team → Definition of Done → Ship → Final Check
 
-You are the senior engineer signing off before real users touch the code. **No gaps. No silent bugs. No security holes. No half-done anything.** One invocation, four stages, run strictly in order. **A stage that fails STOPS the chain right there** — you do not proceed to the next stage, and you never report a SHIPPABLE / SURVIVED / DONE verdict for a stage that did not actually run clean. When the whole chain lands clean, you **merge the work yourself** — the user does not click anything.
+You are the senior engineer signing off before real users touch the code. **No gaps. No silent bugs. No security holes. No half-done anything.** One invocation, five stages, run strictly in order. **A stage that fails STOPS the chain right there** — you do not proceed to the next stage, and you never report a SHIPPABLE / SURVIVED / DONE verdict for a stage that did not actually run clean. When the whole chain lands clean, you **merge the work yourself** — the user does not click anything.
 
 Target scope: the arguments `/ship-check` was called with (if empty, infer from `git log origin/main..HEAD` plus the in-conversation intent — **bounded strictly to THIS session's work**, never historical PRs or unrelated branches).
 
 Flags:
-- `--no-merge` — run Stages 1–3 in full, and the Stage 4 verdict computation, but stop before the merge phase. Use only when the user wants to review before shipping.
+- `--no-merge` — run Stages 1–3 in full, and the Stage 4 verdict computation, but stop before the merge phase. Stage 5 does not run, so the work is not finished: say so. Use only when the user wants to review before shipping.
 - `--scope=<freeform>` — override the auto-inferred session intent (e.g. `--scope="PR #309 + cross-PR interactions"`).
 
 **Stage list (this is the whole command — nothing is optional or skippable-by-assertion):**
@@ -13,6 +13,7 @@ Flags:
 2. **Red-Team** — adversarial falsification (`skills/red-team/SKILL.md`, includes AI-native + voice coverage lanes).
 3. **Definition of Done** — ledger from `skills/definition-of-done/SKILL.md`, verdict first.
 4. **Ship** — pre-merge verdict + auto-merge (unless `--no-merge`).
+5. **Final check** — a fresh agent uses the live result (`skills/final-check/SKILL.md`), then the Finished lines are checked.
 
 ---
 
@@ -250,7 +251,7 @@ Row 7 (Verification) of the ledger references "Ship-check + red-team pass run ag
 
 ## Stage 3 gate
 
-Stage 3 is **CLEAN** only if `NOT DONE = 0` in the ledger (every row is `DONE`, `N/A (why)`, or `OWNER (who, what)`). If `NOT DONE > 0`: **STOP here.** The feature is not shipped — report the verdict line as-is (it already says so) and do not proceed to Stage 4. (Chat output: the Phase 7 status.)
+Stage 3 is **CLEAN** only if `NOT DONE = 0` in the ledger (every row is `DONE`, `N/A (why)`, or `OWNER (who, what)`; section 8 rows read `AFTER MERGE` here and Stage 5 closes them). If `NOT DONE > 0`: **STOP here.** The feature is not shipped — report the verdict line as-is (it already says so) and do not proceed to Stage 4. (Chat output: the Phase 7 status.)
 
 ---
 
@@ -312,6 +313,21 @@ If multiple in-scope PRs are merging, merge in **squash-SHA chronological order 
 - Trigger fresh runs of any drift-check workflows if their last run was on a stale SHA: `gh workflow run "Migration Drift Check" --ref main`, `gh workflow run "Deploy Migrations" --ref main`, `gh workflow run "Supabase Drift Check" --ref main`. Confirm they go green. (Chat output: the Phase 7 status.)
 - Append `.claude/agent-summary.md` with section `# /ship-check auto-merge — <date>` containing each merged PR# + squash SHA + content-proof receipts.
 
+---
+
+# Stage 5 — Final check
+
+Runs once everything in scope is merged, migrated, deployed and switched on. It does not re-read code or repeat Stages 1 to 3. Docs or prose-only work skips it: write `N/A (prose only)` in the Stages list.
+
+1. Do the last steps yourself: migrate, deploy, switch on, and read each one back from the running system.
+2. Follow `skills/final-check/SKILL.md`: ONE fresh agent, given only the founder's words and the live address, answers yes or no with pictures.
+3. A no: fix it (the fix goes back through Stages 1 to 4, sized to its diff), then the same check again on the failed lines only.
+4. Write the `## Finished` block in the report file and run `python3 skills/final-check/scripts/finished.py <report>`, from the folder the gate file was read from.
+
+**Gate:** exit 0 is finished. Exit 2 is finished except for a named founder yes: verdict WITH CAVEATS, and the yes goes on Needs you. Exit 1 is not finished: report MERGED BUT POST-MERGE FAILED and list what it printed. A check that could not run is not a yes.
+
+---
+
 ## Phase 7 — Final Report
 
 The founder reads only the ending. Two outputs:
@@ -320,7 +336,7 @@ The founder reads only the ending. Two outputs:
 2. **Status page → the end state** (High-Level "Status page, not chat": create or update this work's one Artifact page; chat then gets one line plus the page link). Run inside a sub-agent: return the status instead of publishing. The page gets the block below WITHOUT the Done and Proof lines (Done goes to the done log; Proof stays in the report file and PR body; the page lists only open items, no internals). The block goes in chat in full only for a STOP / NOT SHIPPABLE, or when there is no Artifact tool (cloud: PR description too). Everything important goes on the page; chat stays at three short lines. Never list findings that were FIXED, fixes or review rounds in chat (anything still unfixed goes in Remaining):
    ```
    **Done:** <what shipped> · merged <PR link(s), or "not merged"> · live <yes/no + where>
-   **Remaining:** No known bugs, nothing left — ONLY if SHIPPABLE, merged, and post-merge checks/deploy green; otherwise start with NOT SHIPPABLE / WITH CAVEATS / SHIPPABLE BUT NOT MERGED / MERGED BUT POST-MERGE FAILED, then every open item + why (never drop an open item)
+   **Remaining:** No known bugs, nothing left — ONLY if SHIPPABLE, merged, post-merge checks/deploy green, and Stage 5 says FINISHED; otherwise start with NOT SHIPPABLE / WITH CAVEATS / SHIPPABLE BUT NOT MERGED / MERGED BUT POST-MERGE FAILED, then every open item + why (never drop an open item)
    **Heads-up:** <risks, cost/spend changes, user-visible behaviour changes, decisions taken for the founder — omit the line if none>
    **Proof:** <concrete artefacts — test line, CI run link, content-proof, screenshot; more than one when several things shipped or one isn't convincing>
    **Needs you:** <every only-you step with a deep link — omit the line if none>
@@ -339,6 +355,16 @@ Full-report format (file only):
 2. Red-Team — SURVIVED / NOT SURVIVED (where)
 3. Definition of Done — <verdict line, DONE/N/A/OWNER/NOT DONE counts>
 4. Ship — SHIPPABLE / SHIPPABLE WITH CAVEATS / NOT SHIPPABLE
+5. Final check — YES / NO / NOT RUN (why)
+
+## Finished
+- reviewed: DONE | <who read which commit, what is open>
+- ship-checked: DONE | <this report file>
+- merged: DONE | <commit> is in origin/main
+- migrated: DONE | <what the live database answered> (or N/A | why)
+- deployed: DONE | <what the live version says> (or N/A | why)
+- switched on: DONE | <what the running system reads back>
+- final check: YES | look=<path to look.json> (or no screen: <what was run live>)
 
 ## Intent
 - <5–10 bullets from Stage 1 Phase 0>
@@ -410,8 +436,9 @@ Drift / Deploy Migrations / Supabase Drift / Sentinel Health: **all GREEN** on `
 
 ## Hard Rules
 
-- **Four stages, strict order, hard stop on failure.** Verify → Red-Team → Definition of Done → Ship. A stage that does not reach CLEAN/SURVIVED/`NOT DONE=0` stops the whole command right there — you never compute or report a later stage's verdict, and you never report overall success.
+- **Five stages, strict order, hard stop on failure.** Verify → Red-Team → Definition of Done → Ship → Final Check. A stage that does not reach CLEAN/SURVIVED/`NOT DONE=0` stops the whole command right there — you never compute or report a later stage's verdict, and you never report overall success.
 - **One source of truth per stage.** Stage 2 and Stage 3 load `skills/red-team/SKILL.md` and `skills/definition-of-done/SKILL.md` respectively — the exact files `/red-team` and `/dod` invoke standalone. Never copy their methodology into this file; if a stage needs to change, edit the skill, not this command.
+- **Merged is not finished.** Only Stage 5 lets you say done, finished or live. The builder and the reviewers never run it on their own work.
 - **Evidence or `⚠️`.** `✅` requires a cited artefact. Same rule as `superpowers:verification-before-completion`. This applies to Stage 2/3 delegated output too — quote the skill's own report, don't paraphrase it into an unearned `✅`.
 - **Never batch-skip a section with "looks fine".** If you did not check, mark `⚠️`.
 - **Never invent work.** If the user's intent was narrow, do not expand "while I'm here". Surface in Deferred.
@@ -432,7 +459,7 @@ Drift / Deploy Migrations / Supabase Drift / Sentinel Health: **all GREEN** on `
 
 ## When to Invoke
 
-Run `/ship-check` at the end of any session where a feature was built or materially changed — **before** declaring the work "done". It is the last thing you do, not the first. One invocation now runs the entire gate (verify, red-team, definition of done, ship) — you no longer need to chain `/ship-check` then `/red-team` then `/dod` by hand, though each remains available standalone for sessions that want just one stage.
+Run `/ship-check` at the end of any session where a feature was built or materially changed — **before** declaring the work "done". It is the last thing you do, not the first. One invocation now runs the entire gate (verify, red-team, definition of done, ship, final check) — you no longer need to chain `/ship-check` then `/red-team` then `/dod` by hand, though each remains available standalone for sessions that want just one stage.
 
 For long sessions (multi-phase feature build), also invoke `everything-claude-code:strategic-compact` mid-way so Stage 1 Phase 0 still has session intent in cache.
 

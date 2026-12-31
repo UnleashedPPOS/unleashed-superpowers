@@ -1,5 +1,5 @@
 {
-  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the cloud-launch check (every cloud job really started), and the archive-ready, ship-check and status-page gates on wrap_up. Plus draft lessons: his past corrections in front of any chat that writes a message.",
+  "description": "High-Level mode session rules, plus the founder-correction checks (cloud-kit/hooks/correction-checks.py) on tool calls, replies and prompts. Also the heavy-job gate (heavy-run) and brake-ledger hooks for the 8 GB Mac. Plus the cloud-launch check (every cloud job really started), and the archive-ready, ship-check and status-page gates on wrap_up. Plus draft lessons: his past corrections in front of any chat that writes a message. Plus paused-skills: a skill paused on the Crew page is not used.",
   "hooks": {
     "SessionStart": [
       {
@@ -13,6 +13,16 @@
       }
     ],
     "PreToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/paused-skills.py\"",
+            "timeout": 5
+          }
+        ]
+      },
       {
         "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|Agent|Task",
         "hooks": [

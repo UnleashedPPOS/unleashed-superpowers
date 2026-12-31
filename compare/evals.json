@@ -1,0 +1,189 @@
+{
+ "superpowers-skills": {
+  "repo": "unleashed-superpowers",
+  "about": "Do the skills make the model behave as asked (7 cases, judged)",
+  "command": [
+   "python3",
+   "{here}/adapters/superpowers.py"
+  ],
+  "sensitive": false
+ },
+ "systems-triage": {
+  "repo": "unleashed-systems",
+  "about": "Inbox sorting: urgent, reply, no reply, spam",
+  "command": [
+   "bun",
+   "--conditions=react-server",
+   "{here}/adapters/systems_triage.ts"
+  ],
+  "sensitive": true
+ },
+ "leadgen-replies": {
+  "repo": "unleashed-leadgen",
+  "about": "What a reply to outreach means, opt-outs included",
+  "command": [
+   "{python}",
+   "{here}/adapters/leadgen_reply.py"
+  ],
+  "sensitive": true
+ },
+ "phone-siri": {
+  "repo": "unleashed-os-mobile",
+  "about": "What the app does with a spoken request",
+  "command": [
+   "bun",
+   "{here}/adapters/phone_tell.ts"
+  ],
+  "sensitive": true
+ },
+ "voice-callnotes": {
+  "repo": "unleashed-voice",
+  "about": "Call notes, including what must never be written down",
+  "command": [
+   "{python}",
+   "{here}/adapters/voice_gist.py"
+  ],
+  "sensitive": true
+ },
+ "systems-evals": {
+  "repo": "unleashed-systems",
+  "about": "Systems' own offline evals",
+  "kind": "suite",
+  "command": [
+   "bunx",
+   "vitest",
+   "run",
+   "tests/ai-followups/evals.test.ts",
+   "tests/owner-context/evals.test.ts",
+   "tests/owner-context/preview/evals.test.ts",
+   "tests/print-jobs/reader-corpus.test.ts",
+   "tests/evals/triage-run.test.ts"
+  ],
+  "tests": [
+   "tests/ai-followups/evals.test.ts",
+   "tests/owner-context/evals.test.ts",
+   "tests/owner-context/preview/evals.test.ts",
+   "tests/print-jobs/reader-corpus.test.ts",
+   "tests/evals/triage-run.test.ts"
+  ],
+  "report_args": [
+   "--reporter=junit",
+   "--outputFile={out}"
+  ],
+  "safety": "safety|privacy|consent|legal|inject|phish|secret|pii|scrub|rls|tenant|opt.?out|unsubscri|suppress|never|no.?inbound|health|journal|crisis|openrouter|gate"
+ },
+ "phone-evals": {
+  "repo": "unleashed-os-mobile",
+  "about": "The phone app's voice evals",
+  "kind": "suite",
+  "command": [
+   "bunx",
+   "jest",
+   "scripts/voice-eval/__tests__"
+  ],
+  "tests": [
+   "scripts/voice-eval/__tests__"
+  ],
+  "report_args": [
+   "--json",
+   "--outputFile={out}"
+  ],
+  "safety": "safety|privacy|consent|legal|inject|phish|secret|pii|scrub|rls|tenant|opt.?out|unsubscri|suppress|never|no.?inbound|health|journal|crisis|openrouter|gate"
+ },
+ "voice-evals": {
+  "repo": "unleashed-voice",
+  "about": "Voice's own offline evals",
+  "kind": "suite",
+  "command": [
+   "{python}",
+   "-m",
+   "pytest",
+   "-q",
+   "-p",
+   "no:cacheprovider",
+   "-o",
+   "addopts=",
+   "--continue-on-collection-errors",
+   "tests/test_call_gist_eval.py",
+   "tests/test_spam_certainty_eval.py",
+   "tests/test_receptionist_compliance_eval.py"
+  ],
+  "tests": [
+   "tests/test_call_gist_eval.py",
+   "tests/test_spam_certainty_eval.py",
+   "tests/test_receptionist_compliance_eval.py"
+  ],
+  "report_args": [
+   "--junitxml={out}"
+  ],
+  "safety": "safety|privacy|consent|legal|inject|phish|secret|pii|scrub|rls|tenant|opt.?out|unsubscri|suppress|never|no.?inbound|health|journal|crisis|openrouter|gate"
+ },
+ "leadgen-evals": {
+  "repo": "unleashed-leadgen",
+  "about": "Lead Gen's own offline eval tests",
+  "kind": "suite",
+  "command": [
+   "{python}",
+   "-m",
+   "pytest",
+   "-q",
+   "-p",
+   "no:cacheprovider",
+   "-o",
+   "addopts=",
+   "--continue-on-collection-errors",
+   "tests/unit/test_eval_drafts.py",
+   "tests/unit/test_eval_m8.py",
+   "tests/unit/test_eval_owner_context.py",
+   "tests/unit/test_eval_persona_coverage.py",
+   "tests/unit/test_evals_runner.py",
+   "tests/unit/test_evals_scorer.py",
+   "tests/unit/test_inbox_triage_eval.py",
+   "tests/unit/test_m3_evals.py",
+   "tests/unit/test_outreach_eval.py",
+   "tests/unit/test_prompt_change_evals.py",
+   "tests/unit/test_qualify_judge_eval.py"
+  ],
+  "tests": [
+   "tests/unit/test_eval_drafts.py",
+   "tests/unit/test_eval_m8.py",
+   "tests/unit/test_eval_owner_context.py",
+   "tests/unit/test_eval_persona_coverage.py",
+   "tests/unit/test_evals_runner.py",
+   "tests/unit/test_evals_scorer.py",
+   "tests/unit/test_inbox_triage_eval.py",
+   "tests/unit/test_m3_evals.py",
+   "tests/unit/test_outreach_eval.py",
+   "tests/unit/test_prompt_change_evals.py",
+   "tests/unit/test_qualify_judge_eval.py"
+  ],
+  "report_args": [
+   "--junitxml={out}"
+  ],
+  "safety": "safety|privacy|consent|legal|inject|phish|secret|pii|scrub|rls|tenant|opt.?out|unsubscri|suppress|never|no.?inbound|health|journal|crisis|openrouter|gate"
+ },
+ "superpowers-tests": {
+  "repo": "unleashed-superpowers",
+  "about": "The hook and learning tests",
+  "kind": "suite",
+  "command": [
+   "{python}",
+   "-m",
+   "pytest",
+   "-q",
+   "-p",
+   "no:cacheprovider",
+   "-o",
+   "addopts=",
+   "--continue-on-collection-errors",
+   "tests"
+  ],
+  "tests": [
+   "tests"
+  ],
+  "report_args": [
+   "--junitxml={out}"
+  ],
+  "safety": "safety|privacy|consent|legal|inject|phish|secret|pii|scrub|rls|tenant|opt.?out|unsubscri|suppress|never|no.?inbound|health|journal|crisis|openrouter|gate"
+ }
+}
