@@ -5790,7 +5790,7 @@
    "name": "haiku-worker",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5806,7 +5806,7 @@
    "name": "opus-thinker",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5822,7 +5822,7 @@
    "name": "sonnet-builder",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5838,7 +5838,7 @@
    "name": "archive-ready",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5854,7 +5854,7 @@
    "name": "authoring-ios-shortcuts",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -5872,7 +5872,7 @@
    "name": "ai-native-reframe",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5888,7 +5888,7 @@
    "name": "archive-ready",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5904,7 +5904,7 @@
    "name": "compare",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5920,7 +5920,7 @@
    "name": "document-feature-module",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5936,7 +5936,7 @@
    "name": "dod",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5952,7 +5952,7 @@
    "name": "high-level-mode",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -5969,7 +5969,7 @@
    "name": "learnings",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -5985,7 +5985,7 @@
    "name": "red-team",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6001,7 +6001,7 @@
    "name": "ship-check",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6017,7 +6017,7 @@
    "name": "council",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6033,7 +6033,7 @@
    "name": "definition-of-done",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6051,7 +6051,7 @@
    "name": "designing-ai-systems",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6067,7 +6067,7 @@
    "name": "document-feature-module",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6083,7 +6083,7 @@
    "name": "final-check",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6100,7 +6100,7 @@
    "name": "founder-handoffs",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6116,7 +6116,7 @@
    "name": "heads-up-block",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6132,7 +6132,7 @@
    "name": "high-level",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6148,7 +6148,7 @@
    "name": "archive-ready-gate",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6166,7 +6166,7 @@
    "name": "auto-ship-check",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6184,7 +6184,7 @@
    "name": "chief-cloud-report",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6202,7 +6202,7 @@
    "name": "cloud-launch",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6219,7 +6219,7 @@
    "name": "context-size-nudge",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6236,7 +6236,7 @@
    "name": "correction-checks",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6254,7 +6254,7 @@
    "name": "draft-lessons-hook",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6272,7 +6272,7 @@
    "name": "eval-gate",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6291,7 +6291,7 @@
    "name": "heavy-gate",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6309,7 +6309,7 @@
    "name": "heavy-ledger-hook",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6326,7 +6326,7 @@
    "name": "high-level-session-start",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6343,7 +6343,7 @@
    "name": "model-guard",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6360,7 +6360,7 @@
    "name": "paused-skills",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6377,7 +6377,7 @@
    "name": "serial-call-nudge",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
@@ -6395,7 +6395,7 @@
    "name": "status-page-heartbeat",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6412,7 +6412,7 @@
    "name": "learning-loop",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6429,7 +6429,7 @@
    "name": "llm-provider-chain",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "online"
@@ -6446,7 +6446,7 @@
    "name": "mac-tuneup",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6463,7 +6463,7 @@
    "name": "outreach-voice",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6479,7 +6479,7 @@
    "name": "red-team",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6495,7 +6495,7 @@
    "name": "research-memory",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6511,7 +6511,7 @@
    "name": "rule-details",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read"
    ],
@@ -6527,7 +6527,7 @@
    "name": "seo-geo",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "online"
@@ -6544,7 +6544,7 @@
    "name": "session-handoff",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6561,7 +6561,7 @@
    "name": "supabase-cli",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change"
@@ -6578,7 +6578,7 @@
    "name": "where-work-runs",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "online"
@@ -6595,13 +6595,13 @@
    "name": "winning-products",
    "ours": true,
    "pack": "unleashed-superpowers",
-   "pack_version": "0.23.0",
+   "pack_version": "0.23.1",
    "touches": [
     "read",
     "change",
     "online"
    ],
-   "version": "fb3db63707b1",
+   "version": "01a7ce48fd67",
    "words_from": "us"
   }
  ],

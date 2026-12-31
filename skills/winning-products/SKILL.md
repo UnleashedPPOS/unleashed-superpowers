@@ -36,7 +36,7 @@ The commands below start `market.py`; run it as `python3 "<folder this SKILL.md 
 | WORTH A LOOK | Buyers and room. Carry on. |
 
 1. Open the three best rivals. Write down price with postage, first photo, what buyers praise and moan about. If the site blocks you, say so; do not guess.
-2. Read the titles it prints. Reviews on a different kind of product do not count.
+2. Read the titles it prints. Reviews on a different kind of product, or on foreign-language listings, do not count: if fewer than 3 of the five printed are really yours, open the saved file and count shops yourself.
 3. Reviews undercount sales, and foreign listings are mixed in. Treat it as a filter, not a forecast.
 
 ## Pass 4: score it, then pick few
@@ -44,7 +44,7 @@ A candidate goes on only if every line is yes, with the proof beside it.
 
 - **Paid for:** Pass 3 passed, on the narrow phrase.
 - **Better:** one sentence, "I'd pick this over <named rival> because <something seen before paying>".
-- **Money:** `market.py margin --price P --cost C --post D --charged <postage the buyer pays> --floor <4 for small items, 6 for clothes>` says OK. Use the printer's live cost, not a remembered one. The fees are Etsy UK, December 2026, with VAT on them (`--vat-registered` takes that off) and without Offsite Ads: check them.
+- **Money:** `market.py margin --price P --cost C --post D --charged <postage the buyer pays> --floor <4 for small items, 6 for clothes>` says OK. Use the printer's live cost, not a remembered one, **with VAT in it**: if the printer adds VAT at checkout, multiply cost and postage by 1.2 first. Not sure which: work it out both ways and go only if both say OK. The fees are Etsy UK, December 2026, with VAT on them (`--vat-registered` takes that off) and without Offsite Ads: check them.
 - **In time:** live at least 6 weeks before the date, with the printer's last order day checked. Too late: save it for next year. (Christmas designs that go up a week before the cut-off are wasted.)
 - **Allowed:** no characters, film or song lines, brands, clubs or real people, and check the phrase itself is not a registered mark. Check the shop's current AI rules; they change.
 - **Sellable today:** in stock where the buyer lives, in every size shown. Hand-made or personalised orders have a named person to do them.
@@ -71,7 +71,7 @@ Listing is not marketing. Before publishing, name one place this buyer already g
 | TOO FEW VIEWS | Under 150. **No sale here says nothing about the product.** Even when 2 in 100 visitors buy, 150 views end with no sale about 1 time in 20. |
 | SEEN, NOT BOUGHT | 150 or more. Change ONE thing: first photo, price or postage. |
 | DROP | 300 views, no sale. Let it expire, make no more like it. |
-| SALES UNKNOWN | The shop has sales but this listing's are not known. Look up the orders and run again with `--sold <listing id>=<number> ...`, giving 0 for the rest you want judged. |
+| SALES UNKNOWN | The shop has sales but this listing's are not known. Look up the orders and run again with `--sold <listing id>=<number> ...` for each one that sold, including any since taken down. Once they add up to the shop's total, the rest count as 0. |
 | FIRST SALE / WINNER | One sale: two close versions. Three: 5 to 10 versions (other relatives, breeds, jobs, products). |
 
 The cut-offs are starting guesses from arithmetic, not measurements. For a proper test of old against new, use `learning-loop`; it needs far more traffic than a new shop has.
