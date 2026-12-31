@@ -9,7 +9,7 @@ This comes from a shop that did it backwards: dozens of designs were made in one
 
 Three things are easy to mix up. **People type it** (suggestions) is not **people buy it** (recent buyer reviews on rivals), and neither is **people will find ours** (views).
 
-`M="python3 ${CLAUDE_PLUGIN_ROOT:-$HOME/.claude}/skills/winning-products/scripts/market.py"`. `rivals` and `results` need `ETSY_API_KEY` and `ETSY_SHARED_SECRET` in the environment; run them through your secrets tool, never by typing a key. Save everything to a lasting folder, never a temp one.
+The commands below start `market.py`; run it as `python3 "<folder this SKILL.md is in>/scripts/market.py" ...`, with the full path each time. `rivals` and `results` need `ETSY_API_KEY` and `ETSY_SHARED_SECRET` in the environment; run them through your secrets tool, never by typing a key. Save everything to a lasting folder, never a temp one.
 
 ## When this fires
 - Someone wants new products, designs or listings, or asks what to sell.
@@ -22,12 +22,12 @@ Three things are easy to mix up. **People type it** (suggestions) is not **peopl
 
 ## Pass 2: find candidates, wide
 1. Start from things people already pay for. A gap with no sellers usually means no buyers.
-2. `$M phrases "<seed>" ...` for the words buyers type. Seeds: who it is for, the occasion, the hobby, the job, the pet. It proves a phrase exists, not how often it is typed.
+2. `market.py phrases "<seed>" ...` for the words buyers type. Seeds: who it is for, the occasion, the hobby, the job, the pet. It proves a phrase exists, not how often it is typed.
 3. Add what suggestions cannot show: the marketplace's own search report (Etsy: Shop Manager, Stats, Marketplace Insights; 15 free searches a week when last checked), Google Trends, Pinterest Trends, and recent buyer reviews saying what they wished for.
 4. Aim for 20 or more phrases before choosing. Say which sources you could not open.
 
 ## Pass 3: prove people pay
-`$M rivals "<phrase>" ... --save <folder>` reads the first 100 Etsy results and counts reviews from the last year on the 20 most viewed.
+`market.py rivals "<phrase>" ... --save <folder>` reads the first 100 Etsy results and counts reviews from the last year on the 20 most viewed.
 
 | It says | Do |
 |---|---|
@@ -44,7 +44,7 @@ A candidate goes on only if every line is yes, with the proof beside it.
 
 - **Paid for:** Pass 3 passed, on the narrow phrase.
 - **Better:** one sentence, "I'd pick this over <named rival> because <something seen before paying>".
-- **Money:** `$M margin --price P --cost C --post D --charged <postage the buyer pays>` clears the floor (£4 small items, £6 clothes). Use the printer's live cost, not a remembered one. The fee default is Etsy UK, December 2026: check it.
+- **Money:** `market.py margin --price P --cost C --post D --charged <postage the buyer pays> --floor <4 for small items, 6 for clothes>` says OK. Use the printer's live cost, not a remembered one. The fees are Etsy UK, December 2026, with VAT on them (`--vat-registered` takes that off) and without Offsite Ads: check them.
 - **In time:** live at least 6 weeks before the date, with the printer's last order day checked. Too late: save it for next year. (Christmas designs that go up a week before the cut-off are wasted.)
 - **Allowed:** no characters, film or song lines, brands, clubs or real people, and check the phrase itself is not a registered mark. Check the shop's current AI rules; they change.
 - **Sellable today:** in stock where the buyer lives, in every size shown. Hand-made or personalised orders have a named person to do them.
@@ -62,7 +62,7 @@ Then make **at most 5 products for one buyer**, not 50 for everyone. Five for on
 ## Pass 6: get it seen, then read the result
 Listing is not marketing. Before publishing, name one place this buyer already gathers and who will post there. If nobody will, say plainly that the shop is relying on search alone.
 
-`$M results --shop <id> --save <folder>` every two weeks. It keeps each reading, shows what gained, and sorts listings:
+`market.py results --shop <id> --save <folder>` every two weeks. It keeps each reading, shows what gained, and sorts listings:
 
 | It says | Meaning |
 |---|---|
@@ -71,6 +71,7 @@ Listing is not marketing. Before publishing, name one place this buyer already g
 | TOO FEW VIEWS | Under 150. **No sale here says nothing about the product.** Even when 2 in 100 visitors buy, 150 views end with no sale about 1 time in 20. |
 | SEEN, NOT BOUGHT | 150 or more. Change ONE thing: first photo, price or postage. |
 | DROP | 300 views, no sale. Let it expire, make no more like it. |
+| SALES UNKNOWN | The shop has sales but this listing's are not known. Look up the orders and run again with `--sold <listing id>=<number> ...`, giving 0 for the rest you want judged. |
 | FIRST SALE / WINNER | One sale: two close versions. Three: 5 to 10 versions (other relatives, breeds, jobs, products). |
 
 The cut-offs are starting guesses from arithmetic, not measurements. For a proper test of old against new, use `learning-loop`; it needs far more traffic than a new shop has.

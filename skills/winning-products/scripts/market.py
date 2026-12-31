@@ -3,7 +3,7 @@
 
   market.py phrases "gift for beekeeper" ...          free, no key: Google + Amazon UK suggestions
   market.py rivals "beekeeper mug" ...  --save DIR    Etsy listings for a phrase, with recent buyer reviews
-  market.py margin --price 15.99 --cost 3.69 --post 3.96 [--charged 0] [--floor 4]
+  market.py margin --price 15.99 --cost 3.69 --post 3.96 [--charged 0] [--floor 4] [--vat-registered]
   market.py results --shop ID --save DIR [--sold LISTING=N ...]
 
 rivals and results need ETSY_API_KEY (keystring) and ETSY_SHARED_SECRET in the environment.
@@ -44,7 +44,7 @@ def get(url, headers=None, tries=4):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503) or n == tries - 1:
                 raise
-        except (urllib.error.URLError, TimeoutError):
+        except OSError:  # no connection, or a slow reply (socket.timeout is not a TimeoutError before Python 3.10)
             if n == tries - 1:
                 raise
         time.sleep(2 ** n)
@@ -123,9 +123,11 @@ def rivals(phrase, look=20, now=None):
 
 # ---------------------------------------------------------------- margin
 
-def margin(price, cost, post, charged=0.0, pct=10.98, fixed=0.36):
-    """Etsy UK fees: 6.5% + 4% + 0.48% of everything the buyer pays, 20p a payment and 16p a listing."""
-    return round((price + charged) * (1 - pct / 100) - fixed - cost - post, 2)
+def margin(price, cost, post, charged=0.0, pct=10.98, fixed=0.36, vat=20):
+    """Etsy UK fees: 6.5% + 4% + 0.48% of everything the buyer pays, 20p a payment and 16p a listing, plus VAT
+    on those fees unless the seller is VAT-registered. Leaves out Offsite Ads (12-15% of sales they bring)."""
+    paid = price + charged
+    return round(paid - (paid * pct / 100 + fixed) * (1 + vat / 100) - cost - post, 2)
 
 
 # ---------------------------------------------------------------- results
@@ -136,12 +138,12 @@ def judge_listing(age, views, sold):
         return "WINNER" if sold >= WINNER_SALES else "FIRST SALE"
     if age < SETTLE_DAYS:
         return "TOO NEW"
+    if sold is None:  # it may be the one that sold
+        return "SALES UNKNOWN"
     if views < UNSEEN:
         return "NOT FOUND"
     if views < JUDGE_VIEWS:
         return "TOO FEW VIEWS"
-    if sold is None:
-        return "SALES UNKNOWN"
     return "DROP" if views >= DROP_VIEWS else "SEEN, NOT BOUGHT"
 
 
@@ -198,6 +200,7 @@ def main(argv=None):
         p.add_argument(f"--{a}", type=float, required=True)
     p.add_argument("--charged", type=float, default=0.0, help="postage the buyer pays")
     p.add_argument("--floor", type=float, default=4.0)
+    p.add_argument("--vat-registered", action="store_true", help="no VAT on Etsy's fees")
     p = sub.add_parser("results"); p.add_argument("--shop", type=int, required=True); p.add_argument("--save", required=True)
     p.add_argument("--sold", nargs="*", default=[], metavar="LISTING=N")
     a = ap.parse_args(argv)
@@ -209,7 +212,7 @@ def main(argv=None):
         for phrase in a.phrases:
             try:
                 r = rivals(phrase)
-            except (urllib.error.URLError, TimeoutError) as e:  # one dropped line must not lose the rest
+            except OSError as e:  # one dropped line must not lose the rest
                 failed = 1
                 print(f"NOT CHECKED   {phrase}: {e}")
                 continue
@@ -223,7 +226,7 @@ def main(argv=None):
             print(f"              saved {path}")
         return failed
     elif a.cmd == "margin":
-        m = margin(a.price, a.cost, a.post, a.charged)
+        m = margin(a.price, a.cost, a.post, a.charged, vat=0 if a.vat_registered else 20)
         print(f"£{m:.2f} left per sale: {'OK' if m >= a.floor else f'TOO THIN (floor £{a.floor:.2f})'}")
         return 0 if m >= a.floor else 1
     else:

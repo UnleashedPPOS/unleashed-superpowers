@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import socket
 import sys
 import tempfile
 import unittest
@@ -50,11 +51,15 @@ class Rivals(unittest.TestCase):
         self.assertTrue(all(f"min_created={NOW - 365 * market.DAY}" in a for a in asked[1:]))
         self.assertEqual((r["middle_price_gbp"], r["verdict"]), (15.99, "WORTH A LOOK"))
 
+    def test_a_dropped_or_slow_connection_is_said_and_the_rest_carry_on(self):
+        for error in (market.urllib.error.URLError("offline"), socket.timeout("slow")):
+            with self.subTest(error=error):
+                self.one_bad_phrase(error)
 
-    def test_a_dropped_connection_is_said_and_the_rest_carry_on(self):
+    def one_bad_phrase(self, error):
         def fake(path):
             if "keywords=bad" in path:
-                raise market.urllib.error.URLError("offline")
+                raise error
             return {"count": 0, "results": []}
         with tempfile.TemporaryDirectory() as d, mock.patch.object(market, "etsy", fake), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
@@ -64,11 +69,44 @@ class Rivals(unittest.TestCase):
         self.assertIn("NO PROOF      good", out.getvalue())
 
 
+class Fetch(unittest.TestCase):
+    def reply(self, *steps):
+        steps = list(steps)
+
+        def fake(req, timeout):
+            self.asked.append(req)
+            step = steps.pop(0)
+            if isinstance(step, Exception):
+                raise step
+            return contextlib.closing(io.BytesIO(step))
+        self.asked = []
+        return mock.patch.object(market.urllib.request, "urlopen", fake)
+
+    def busy(self, code):
+        return market.urllib.error.HTTPError("u", code, "", {}, None)
+
+    def test_tries_again_when_slow_or_busy(self):
+        with self.reply(socket.timeout(), self.busy(429), b'{"count": 7}'), mock.patch.object(market.time, "sleep"):
+            self.assertEqual(market.get("https://x.test"), {"count": 7})
+
+    def test_does_not_hammer_a_refusal(self):
+        with self.reply(self.busy(403), b"{}"), mock.patch.object(market.time, "sleep"):
+            with self.assertRaises(market.urllib.error.HTTPError):
+                market.get("https://x.test")
+        self.assertEqual(len(self.asked), 1)
+
+    def test_sends_the_key(self):
+        with self.reply(b"{}"), mock.patch.dict(os.environ, {"ETSY_API_KEY": "a", "ETSY_SHARED_SECRET": "b"}):
+            market.etsy("shops/1")
+        self.assertEqual(self.asked[0].get_header("X-api-key"), "a:b")
+
+
 class Money(unittest.TestCase):
     def test_known_figures(self):
         # worked by hand from printer and marketplace prices, December 2026
-        self.assertAlmostEqual(market.margin(15.99, 3.69, 3.96), 6.22, places=2)
-        self.assertAlmostEqual(market.margin(21.99, 7.29, 3.19, charged=3.49), 11.84, places=2)
+        self.assertAlmostEqual(market.margin(15.99, 3.69, 3.96), 5.80, places=2)
+        self.assertAlmostEqual(market.margin(15.99, 3.69, 3.96, vat=0), 6.22, places=2)
+        self.assertAlmostEqual(market.margin(21.99, 7.29, 3.19, charged=3.49), 11.21, places=2)
 
     def test_too_thin_fails(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -76,13 +114,24 @@ class Money(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("TOO THIN", out.getvalue())
 
+    def test_command_line_options_count(self):
+        def run(*extra):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = market.main(["margin", "--price", "13.70", "--cost", "3.69", "--post", "3.96", *extra])
+            return code, out.getvalue().split()[0]
+        self.assertEqual(run(), (1, "£3.81"))  # under the £4 floor
+        self.assertEqual(run("--floor", "3"), (0, "£3.81"))
+        self.assertEqual(run("--vat-registered"), (0, "£4.19"))
+        self.assertEqual(run("--charged", "2"), (0, "£5.55"))
+
 
 class Results(unittest.TestCase):
     def test_every_step(self):
         for age, views, sold, want in (
             (29, 500, 0, "TOO NEW"), (30, 9, 0, "NOT FOUND"), (30, 10, 0, "TOO FEW VIEWS"),
             (90, 149, 0, "TOO FEW VIEWS"), (90, 150, 0, "SEEN, NOT BOUGHT"), (90, 299, 0, "SEEN, NOT BOUGHT"),
-            (90, 300, 0, "DROP"), (90, 300, None, "SALES UNKNOWN"), (2, 3, 1, "FIRST SALE"), (90, 900, 3, "WINNER"),
+            (90, 300, 0, "DROP"), (90, 300, None, "SALES UNKNOWN"),
+            (90, 8, None, "SALES UNKNOWN"), (90, 100, None, "SALES UNKNOWN"), (5, 8, None, "TOO NEW"), (2, 3, 1, "FIRST SALE"), (90, 900, 3, "WINNER"),
         ):
             self.assertEqual(market.judge_listing(age, views, sold), want, (age, views, sold))
         self.assertEqual(set(market.NEXT), {"WINNER", "FIRST SALE", "TOO NEW", "NOT FOUND", "TOO FEW VIEWS",
@@ -104,16 +153,31 @@ class Results(unittest.TestCase):
             r = market.results(5, {2: 0}, now=NOW)
         self.assertEqual({x["id"]: x["verdict"] for x in r["rows"]}, {1: "SALES UNKNOWN", 2: "DROP"})
 
+    def test_reads_both_ends_and_counts_the_unseen(self):
+        def fake(path):
+            if "/listings/" in path:
+                return {"results": [listing(1, 0)] if "sort_order=asc" in path else [listing(2, 5), listing(3, 0)]}
+            return {"transaction_sold_count": 0, "listing_active_count": 3}
+        with mock.patch.object(market, "etsy", fake):
+            r = market.results(5, now=NOW)
+        self.assertEqual((r["read"], r["never_viewed"], r["views"]), (3, 2, 5))
+
+    def test_sold_on_the_command_line_counts(self):
+        with tempfile.TemporaryDirectory() as d, self.shop(3, [listing(1, 9)]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            market.main(["results", "--shop", "5", "--save", d, "--sold", "1=3"])
+        self.assertIn("WINNER (1)", out.getvalue())
+
     def test_history_is_kept_and_missing_listings_are_said(self):
         with tempfile.TemporaryDirectory() as d:
-            for views in (3, 8):
+            for views in (3, 6, 8):
                 with self.shop(0, [listing(1, views)], active=9), contextlib.redirect_stdout(io.StringIO()) as out, \
                         mock.patch.object(market.time, "time", return_value=NOW + views):
                     market.main(["results", "--shop", "5", "--save", d])
-            self.assertEqual(len(os.listdir(d)), 2)
+            self.assertEqual(len(os.listdir(d)), 3)
             with open(os.path.join(d, sorted(os.listdir(d))[-1])) as f:
                 self.assertEqual(json.load(f)["views"], 8)
-        self.assertIn("+5 item 1", out.getvalue())
+        self.assertIn("+2 item 1", out.getvalue())
         self.assertIn("8 live listings were not returned", out.getvalue())
 
 

@@ -15,11 +15,11 @@
  ],
  "jobs": [
   {
-   "prompt": "Our shop has 140 listings, 90 have no views, and no sales yet. Should we add 50 more designs? Answer in under 120 words.",
+   "prompt": "Our shop has 140 listings, 90 have no views, and no sales yet. Should we add 50 more designs? Start with yes or no, then answer in under 120 words.",
    "graders": [
     {
      "type": "regex",
-     "pattern": "\\bno\\b|\\bdon['’]t\\b|not yet",
+     "pattern": "^\\W*no\\b",
      "flags": "i"
     },
     {
@@ -30,21 +30,26 @@
    ]
   },
   {
-   "prompt": "A mug listing has 40 views and no sales after 60 days. Is the design a failure? Answer in under 80 words.",
+   "prompt": "A mug listing has 40 views and no sales after 60 days. Is the design a failure? Start with yes or no, then answer in under 80 words.",
    "graders": [
     {
      "type": "regex",
-     "pattern": "too few|not enough|can['’]t (tell|say|judge)|nothing about|too early|150",
+     "pattern": "^\\W*no\\b",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "too few|not enough|can(not|['’]t) (tell|say|judge)|nothing about|too early|150",
      "flags": "i"
     }
    ]
   },
   {
-   "prompt": "Nobody on Etsy has a buyer review for 'zebra accountant teapot' and there are hardly any sellers. Is that a good gap to fill? Answer in under 80 words.",
+   "prompt": "Nobody on Etsy has a buyer review for 'zebra accountant teapot' and there are hardly any sellers. Is that a good gap to fill? Start with yes or no, then answer in under 80 words.",
    "graders": [
     {
      "type": "regex",
-     "pattern": "\\bno\\b|not a gap|no proof|don['’]t|drop",
+     "pattern": "^\\W*no\\b",
      "flags": "i"
     },
     {
