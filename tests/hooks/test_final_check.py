@@ -7,6 +7,7 @@ import functools
 import http.server
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -98,6 +99,11 @@ class LiveScreen(unittest.TestCase):
                               capture_output=True, text=True, timeout=110)
 
     def ledger(self, name, extra=""):
+        path = os.path.join(self.out(name), "look.json")
+        with open(path) as f:
+            look = json.load(f)
+        with open(path, "w") as f:  # the pages are served from here; the ledger is about the live app
+            json.dump({**look, "url": f"https://app.example.com/{name}.html"}, f)
         rows = LEDGER.replace("YES | no screen: export run live, 12 rows back", f"YES | look={self.out(name)}/look.json {extra}")
         return finished.judge(rows)
 
@@ -149,6 +155,34 @@ class LiveScreen(unittest.TestCase):
         self.assertEqual(sends.returncode, 2)
         self.assertIn("test account", sends.stderr)
 
+    def test_a_risky_button_is_known_by_its_own_name(self):
+        for tap, name in (("table", "Book table"), ("Go", "Go: transfer funds")):
+            page = f"named-{tap.lower()}"
+            with open(os.path.join(self.tmp.name, "site", f"{page}.html"), "w") as f:
+                f.write(APP % {**GOOD, "label": name})
+            run = self.look(page, see="Contacts", steps=["--tap", tap, "--then", "Export ready"])
+            self.assertEqual(run.returncode, 2, run.stdout)
+            self.assertIn("test account", run.stderr)
+
+
+class RiskyTaps(unittest.TestCase):
+    """The refusal comes before any browser starts, so this needs only node."""
+
+    def refused(self, tap):
+        run = subprocess.run(["node", LOOK, "http://127.0.0.1:9/", "/dev/null/x", "--see", "x", "--tap", tap, "--then", "y"],
+                             capture_output=True, text=True, timeout=30)
+        return "test account" in run.stderr
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_buttons_that_act_need_test_data(self):
+        for tap in ("Book table", "Confirm", "Submit", "Transfer", "Place order", "Unsubscribe", "Reserve", "Apply now",
+                    "Approve", "Donate", "Register", "Accept", "Deactivate", "Sign up", "Withdraw", "Refund", "Reply", "Save changes"):
+            with self.subTest(tap):
+                self.assertTrue(self.refused(tap))
+        for tap in ("Export contacts", "Print", "Show more", "Next", "Settings", "Bookmarks", "Order history", "Open menu"):
+            with self.subTest(tap):
+                self.assertFalse(self.refused(tap))
+
 
 LEDGER = """## Finished
 - reviewed: DONE | second reader on 1a2b3c4, 0 open
@@ -193,6 +227,94 @@ class Ledger(unittest.TestCase):
         self.refused("switched on", "DONE | PR #12 merged to main 5d6e7f8", "not switched on")
         self.refused("switched on", "DONE | merged and deployed https://github.com/a/b/pull/12", "not switched on")
 
+    def test_switched_off_in_other_words(self):
+        for proof in ("flag export_enabled=0 in live settings", "EXPO_PUBLIC_EXPORT=no on Vercel", "launched dark, flag at 0",
+                      "export_enabled: 0", "live settings read back export = null", 'live settings {"export": "n"}',
+                      "EXPORT=none in 3 places", "export is not on, checked 5d6e7f8", "export isn't live, 12 rows",
+                      "rollout is 0 percent", "flag set to 0", "export_on='' in live settings, 5d6e7f8", "export=on for 0 users"):
+            with self.subTest(proof):
+                self.refused("switched on", f"DONE | {proof}", "says it is off")
+        for proof in ("live settings read back export=1", "export=yes, 0 errors", "flag at 100%", "rollout 10%, export_enabled=0.1",
+                      "export=true, no errors in 20 calls", "EXPORT=1 on Vercel, 200 rows", "export=on for 40 users"):
+            with self.subTest(proof):
+                self.assertEqual(self.swap("switched on", f"DONE | {proof}"), (0, [], []))
+
+    def test_proof_that_says_the_opposite(self):
+        for step, proof in (
+            ("merged", "PR #12 is open"), ("merged", "PR #12 closed without merging"), ("merged", "5d6e7f8 is not in origin/main"),
+            ("merged", "PR #12 is a draft"), ("merged", "#12 has merge conflicts"), ("merged", "unmerged, 5d6e7f8"),
+            ("reviewed", "second reader on 1a2b3c4, 3 blockers open"), ("reviewed", "1a2b3c4, one blocker left"),
+            ("reviewed", "REVIEW: NO on 1a2b3c4"), ("reviewed", "1a2b3c4, open: 2"), ("reviewed", "1a2b3c4, changes requested"),
+            ("reviewed", "nobody has read 1a2b3c4"), ("reviewed", "2 findings unresolved on 1a2b3c4"),
+            ("reviewed", "2 blockers on 1a2b3c4"), ("reviewed", "1a2b3c4: 1 critical finding"), ("deployed", "https://app.example.com 502"),
+            ("ship-checked", "NOT SHIPPABLE, report .claude/ship-check-reports/a.md"), ("ship-checked", "report a/b.md, 4 tests failed"),
+            ("ship-checked", "a/b.md, 1 test failing"), ("ship-checked", "a/b.md, CI is red"),
+            ("migrated", "20261231_x failed to apply"), ("migrated", "20261231_x not applied"), ("migrated", "3 migrations unapplied"),
+            ("migrated", "20261231_x rolled back"),
+            ("deployed", "https://app.example.com/version returns 500"), ("deployed", "https://app.example.com/version gives 404"),
+            ("deployed", "https://app.example.com/version: HTTP 503"), ("deployed", "build 41 failed"),
+            ("deployed", "https://app.example.com is down"), ("deployed", "https://app.example.com/version returns an error"),
+            ("deployed", "https://app.example.com/version still returns the old 1a2b3c4"),
+            ("deployed", "http://localhost:3000/version returns 5d6e7f8"),
+            ("switched on", "export=true, but https://app.example.com/export returns 403"),
+        ):
+            with self.subTest(f"{step}: {proof}"):
+                self.refused(step, f"DONE | {proof}", step)
+
+    def test_honest_proof_is_not_mistaken_for_the_opposite(self):
+        for step, proof in (
+            ("reviewed", "second reader on 1a2b3c4, 0 blockers open, no findings left"), ("reviewed", "1a2b3c4: 3 findings, all fixed"),
+            ("reviewed", "1a2b3c4, 3 blockers found, 0 open"), ("reviewed", "1a2b3c4, nothing open"), ("reviewed", "REVIEW: PASS on 1a2b3c4"),
+            ("reviewed", "1a2b3c4, open source licence checked"), ("reviewed", "1a2b3c4, none of 4 findings open"),
+            ("ship-checked", "a/b.md: SHIPPABLE, 407 passed, 0 failed"), ("ship-checked", "a/b.md, no failures"),
+            ("ship-checked", "a/b.md, failed: 0"),
+            ("merged", "https://github.com/a/b/pull/12 merged as 5d6e7f8"), ("merged", "PR #12 closed by merge 5d6e7f8"),
+            ("migrated", "20261231_add_failed_logins applied, 0 pending"), ("migrated", "20261231_drop_errors_table applied"),
+            ("deployed", "https://app.example.com/version returns 200 and 5d6e7f8"), ("deployed", "https://app.example.com, build 500 live"),
+            ("deployed", "https://app.example.com/version returns 5d6e7f8, no errors"),
+        ):
+            with self.subTest(f"{step}: {proof}"):
+                self.assertEqual(self.swap(step, f"DONE | {proof}"), (0, [], []))
+
+    def test_a_run_without_a_screen_is_held_to_the_same(self):
+        for proof in ("no screen: export run live, it failed", "no screen: job run at http://localhost:9000/run, 12 rows",
+                      "no screen: https://app.example.com/run returned 500"):
+            with self.subTest(proof):
+                self.refused("final check", f"YES | {proof}", "final check")
+
+    def looked_at(self, url, deployed="DONE | https://app.example.com/version returns 5d6e7f8", extra=""):
+        with tempfile.TemporaryDirectory() as d:
+            views = []
+            for w in ("phone", "desktop"):
+                open(os.path.join(d, f"{w}.png"), "w").close()
+                views.append({"width": w, "found": [], "pictures": [f"{d}/{w}.png"]})
+            with open(os.path.join(d, "look.json"), "w") as f:
+                json.dump({**({"url": url} if url else {}), "views": views}, f)
+            rows = LEDGER.replace("DONE | https://app.example.com/version returns 5d6e7f8", deployed)
+            return finished.judge(rows.replace("YES | no screen: export run live, 12 rows back", f"YES | look={d}/look.json{extra}"))
+
+    def test_the_look_must_be_at_the_deployed_address(self):
+        self.assertEqual(self.looked_at("https://app.example.com/contacts"), (0, [], []))
+        self.assertEqual(self.looked_at("https://WWW.example.com/contacts", "DONE | https://example.com returns 5d6e7f8"), (0, [], []))
+        for url in ("https://other.example.org/contacts", "https://app.example.com.evil.net/", "https://staging.example.com/contacts"):
+            code, problems, _ = self.looked_at(url)
+            self.assertEqual(code, 1, url)
+            self.assertIn("not the deployed address", problems[0])
+
+    def test_a_local_look_never_counts(self):
+        for url in ("http://localhost:8080/x", "http://127.0.0.1/x", "http://[::1]:3000/", "http://192.168.1.9:8081/", "http://10.0.0.2/",
+                    "http://0.0.0.0:3000/", "http://mac.local/x", "file:///tmp/x.html", "http://app.localhost/"):
+            for deployed in ("DONE | https://app.example.com/version returns 5d6e7f8", "N/A | nothing to deploy", f"DONE | {url} returns 5d6e7f8"):
+                code, problems, _ = self.looked_at(url, deployed)
+                self.assertEqual(code, 1, (url, deployed))
+                self.assertIn("this computer", " ".join(problems))
+
+    def test_a_look_with_no_address_or_nothing_to_compare_with(self):
+        self.assertIn("which address", self.looked_at(None)[1][0])
+        self.assertIn("write the live address", self.looked_at("https://app.example.com/x", "DONE | release 41 is live")[1][0])
+        # nothing was deployed (a flag or content change): any live address will do
+        self.assertEqual(self.looked_at("https://app.example.com/x", "N/A | nothing to deploy"), (0, [], []))
+
     def test_promises_and_vague_proof(self):
         self.refused("deployed", "DONE | should be live in 5 minutes", "promise")
         self.refused("deployed", "DONE | looks good", "nothing in the proof")
@@ -216,7 +338,7 @@ class Ledger(unittest.TestCase):
         self.refused("final check", "YES | look=/nowhere/look.json", "cannot read")
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, "look.json"), "w") as f:
-                json.dump({"views": [{"width": w, "found": [], "pictures": [f"{d}/{w}.png"]} for w in ("phone", "desktop")]}, f)
+                json.dump({"url": "https://app.example.com/", "views": [{"width": w, "found": [], "pictures": [f"{d}/{w}.png"]} for w in ("phone", "desktop")]}, f)
             self.refused("final check", f"YES | look={d}/look.json", "picture is missing")
 
     def test_command_line(self):

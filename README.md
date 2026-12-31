@@ -80,7 +80,7 @@ After the merge, one agent that neither built nor reviewed the work gets only th
 
 **`learning-loop`** — Record, compare, test one change, keep or drop.
 
-For anything done many times that can be scored (messages, prompts, prices, rankings). [`loop.py`](skills/learning-loop/scripts/loop.py) fixes the rules before the test, splits old and new fairly, and gives no verdict under 30 results each. Taken from what works in the Money Printer.
+For anything done many times that can be scored (messages, prompts, prices, rankings). [`loop.py`](skills/learning-loop/scripts/loop.py) fixes the rules before the test, splits old and new fairly, sizes a yes/no test from how often it happens now, and gives no verdict under 30 results each. Taken from what works in the Money Printer.
 
 **`high-level`** — High-Level mode: end-state-only reporting.
 

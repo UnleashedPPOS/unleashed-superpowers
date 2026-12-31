@@ -7,7 +7,7 @@
 // --see    words the founder asked for; they must be visible on the opened page. At least one is needed.
 // --tap    press this button or link, then --then must newly appear. Steps run in order, once at EACH width.
 // --login  a saved Playwright sign-in (storageState) for a test account. Never put a password in a command.
-// --test-data  allows taps that look like sending, paying or deleting. Only for a test account with test data.
+// --test-data  allows taps that look like sending, paying, booking, saving or deleting. Only for a test account with test data.
 //
 // Writes <outDir>/phone.png, desktop.png, one picture after each tap, and look.json.
 // Exit 0 nothing found, 1 something is wrong, 2 could not look. "Nothing found" is not a yes: open the pictures.
@@ -21,7 +21,16 @@ const WIDTHS = [
 const FIRST_SIGN_MS = 1000; // a tap must show some change by then (a spinner counts)
 const RESULT_MS = 5000; // and the result by then
 const WAIT_MS = 10000;
-const RISKY = /\b(pay|buy|purchase|order now|checkout|subscribe|upgrade|send|publish|post|invite|delete|remove|erase|cancel (my )?(plan|subscription))\b/i;
+// Anything that sends, spends, books, agrees, saves or deletes. Judged on the words given AND on the button really found.
+const RISKY = new RegExp(`\\b(${[
+  'send|post|publish|submit|share|reply|comment|invite|follow|like|vote|upload',
+  'pay|buy|purchase|check ?out|donate|transfer|withdraw|deposit|refund|redeem|upgrade|downgrade|renew|place|order(?! (history|details|status|summary|by)\\b)',
+  'book|reserve|apply|enrol|enroll|register|join|subscribe|unsubscribe|sign ?up|start (my |your |a )?(free )?(trial|plan)',
+  'accept|agree|consent|allow|approve|reject|decline|confirm|authori[sz]e|ok|yes',
+  'add|create|save|update|change|import|enable|disable|install|connect|disconnect|log ?out|sign ?out',
+  'delete|remove|erase|clear|reset|revoke|deactivate|cancel(?!\\s*$)|(close|end|leave) (my |your |the |this )?\\w+',
+].join('|')})\\b`, 'i');
+const refuse = (name) => new Error(`"${name}" may send, spend, change or delete. Use a test account with --test-data, or leave it out and say so`);
 
 function readArgs(argv) {
   const o = { see: [], steps: [], login: null, testData: false, rest: [] };
@@ -49,7 +58,7 @@ function readArgs(argv) {
   for (const s of o.steps) {
     if (!s.tap) continue;
     if (!s.then) throw new Error(`--tap "${s.tap}" needs a --then: what should appear`);
-    if (RISKY.test(s.tap) && !o.testData) throw new Error(`"${s.tap}" may send, spend or delete. Use a test account with --test-data, or leave it out and say so`);
+    if (RISKY.test(s.tap) && !o.testData) throw refuse(s.tap);
   }
   [o.url, o.out] = o.rest;
   return o;
@@ -205,6 +214,14 @@ async function findTap(page, name) {
   return null;
 }
 
+// What the thing about to be pressed calls itself: "table" may have found "Book table".
+const pressed = (target) => target.evaluate((el) => {
+  const b = el.closest('button,a,label,input,summary,[role]') || el;
+  const name = [b.innerText, b.getAttribute('aria-label'), b.value, b.title].filter((x) => typeof x === 'string').join(' ').replace(/\s+/g, ' ').trim();
+  const sends = b.form && b.form.method === 'post' && /^(submit|image)$/.test(b.type);
+  return { name: name.slice(0, 200), sends };
+});
+
 async function lookAt(browser, o, name, device) {
   const context = await browser.newContext({ ...device, reducedMotion: 'reduce', ...(o.login ? { storageState: o.login } : {}) });
   const page = await context.newPage();
@@ -238,6 +255,8 @@ async function lookAt(browser, o, name, device) {
       }
       const target = await findTap(page, s.tap);
       if (!target) { add('not there', `there is no "${s.tap}" to press`); break; }
+      const button = await pressed(target);
+      if (!o.testData && (button.sends || RISKY.test(button.name))) throw refuse(button.name || s.tap);
       const before = await words(page), url = page.url();
       if (has(before, s.then)) throw new Error(`"${s.then}" was already on the screen before pressing "${s.tap}", so it proves nothing`);
       const start = Date.now();

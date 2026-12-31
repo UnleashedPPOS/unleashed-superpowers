@@ -33,6 +33,8 @@ Never press anything that sends, spends or deletes for real.
 4. **No screen** (a job, a message, a command): run the real thing against the live system with test data and read the result back where it lands.
 5. **Is it on?** Seen working as an ordinary user, not an admin or a preview. A merged PR, a saved setting or a 200 is not proof.
 
+6. **Buttons that act** (send, pay, book, submit, confirm, save, delete and the like) are refused without `--test-data`, by the name you give and by the name on the button found. Use that only with a test account.
+
 ## Pass 3: answer
 ```
 VERDICT: YES | NO | NOT RUN (why)
@@ -52,7 +54,7 @@ Fix: <what goes wrong, for whom>      (one line each; none is a fine answer)
 ## Limits
 - `look.js` reads web pages. For a phone app, check its web build, and look at simulator or device pictures by eye for the rest.
 - It does not see words cut off inside pictures or canvas, or colours that are hard to read. Your eyes do.
-- `finished.py` reads what was written. It catches missing and contradictory proof, not a lie.
+- `finished.py` reads what was written. It catches missing proof and proof that says the opposite (a flag at 0, a pull request still open, blockers left, a page answering 500, a look at another site or at a copy on this computer), not a lie. If it refuses an honest line, write the line more plainly.
 
 ## Works with
 `definition-of-done` owns what finished means. `red-team` attacks claims before the merge; this looks at the result after it. `archive-ready` asks for this verdict before a chat is closed.
