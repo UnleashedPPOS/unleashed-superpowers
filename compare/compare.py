@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -43,7 +45,7 @@ def main(argv=None) -> int:
             result = core.run(args.eval, args.old, args.new, repos_dir=args.repos_dir, out=args.out,
                               recorded=args.recorded, record=args.record, repeats=args.repeats, cap=args.cap,
                               min_examples=args.min_examples)
-    except (ValueError, RuntimeError, OSError) as err:
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError, ET.ParseError) as err:
         print(f"compare: {err}", file=sys.stderr)
         return 2
     print(f"{result['headline'].upper()}: {result['why']}")

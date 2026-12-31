@@ -6,9 +6,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "compare"))
+import compare as cli  # noqa: E402
 import core  # noqa: E402
 import gateway as gw  # noqa: E402
 import screens  # noqa: E402
@@ -166,6 +168,97 @@ class Branches(unittest.TestCase):
         result = core.run("t", "branch=main", "branch=change", registry=registry, out=tmp / "out")
         self.assertEqual(result["verdict"], "worse")
         self.assertEqual(len(result["safety_worse"]), 1)
+
+
+def toy_repo(case, n=12):
+    tmp = Path(tempfile.mkdtemp())
+    case.addCleanup(shutil.rmtree, tmp)
+    (tmp / "repo").mkdir()
+    (tmp / "repo" / "cases.json").write_text(json.dumps([{"id": f"c{i}", "safety": False} for i in range(n)]))
+    registry = {"toy": {"repo_path": str(tmp / "repo"), "about": "toy", "command": [
+        "python3", str(ROOT / "tests/compare/fixtures/toy.py"), str(ROOT / "compare/adapters")]}}
+    return tmp, registry
+
+
+class ReviewFindings(unittest.TestCase):
+    def test_a_safety_test_already_failing_on_the_old_side_is_never_a_pass(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        (tmp / "repo").mkdir()
+        (tmp / "repo" / "test_rule.py").write_text(
+            "import os\n\ndef test_consent_is_asked():\n    assert False\n\n"
+            "def test_git_will_not_sign():\n    assert os.environ['GIT_CONFIG_VALUE_0'] == 'false'\n\n" +
+            "".join(f"def test_{i}():\n    pass\n\n" for i in range(15)))
+        registry = {"t": {"repo_path": str(tmp / "repo"), "about": "t", "kind": "suite", "tests": ["test_rule.py"],
+                          "command": [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "test_rule.py"],
+                          "report_args": ["--junitxml={out}"], "safety": "consent"}}
+        result = core.run("t", "current", "current", registry=registry, out=tmp / "out")
+        self.assertEqual((result["verdict"], result["examples"], len(result["unscored"])), ("too_few", 16, 1))
+        self.assertIn("already fail", " ".join(result["notes"]))
+
+    def test_a_timed_out_call_is_charged_in_full(self):
+        def transport(url, key, body):
+            raise TimeoutError
+
+        gateway = gw.Gateway(0.02, None, True, Providers.ENV, transport)
+        gateway.begin("old", "c", 0, None, None)
+        with self.assertRaises(gw.CapReached):
+            for _ in range(10):
+                try:
+                    gateway.call({"messages": [{"role": "user", "content": "hi"}]})
+                except gw.ProviderError:
+                    pass
+        self.assertGreater(gateway.spent, 0.005)
+        self.assertAlmostEqual(sum(c["usd"] for c in gateway.calls), gateway.spent)
+
+    def test_a_replay_gives_the_live_result(self):
+        def transport(url, key, body):
+            judge = "JUDGE" in str(body["messages"])
+            word = "yes" if not judge or body["messages"][-1]["content"] == "old" else "no"
+            return {"choices": [{"message": {"content": "```json\n{\"v\": \"%s\"}\n```" % word}}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 1}}
+
+        ask = lambda g, role, text: g.call({"role": role, "json": True, "messages": [{"role": "user", "content": text}]})
+
+        def calls(gateway):
+            got = []
+            for side in ("old", "new"):
+                for repeat in range(2):
+                    gateway.begin(side, "c", repeat, None, None)
+                    got.append((ask(gateway, "answer", "q"),
+                                gateway.call({"role": "judge", "json": True, "messages": [
+                                    {"role": "user", "content": "JUDGE"}, {"role": "user", "content": side}]})))
+            return got
+
+        live = gw.Gateway(1, None, True, Providers.ENV, transport)
+        said = calls(live)
+        self.assertEqual(said, calls(gw.Gateway(1, json.loads(json.dumps(live.recording)))))
+        self.assertNotEqual(said[0][1], said[2][1])
+
+    def test_a_live_run_with_no_key_cannot_run(self):
+        tmp, registry = toy_repo(self)
+        with self.assertRaises(ValueError):
+            core.run("toy", "current", "current", registry=registry, env={}, out=tmp / "out")
+
+    def test_a_suite_that_times_out_is_could_not_run(self):
+        with mock.patch.object(core, "run", side_effect=subprocess.TimeoutExpired("x", 1)):
+            self.assertEqual(cli.main(["run", "t", "--old", "current", "--new", "current"]), 2)
+
+    def test_the_model_the_code_asks_for_is_the_one_used(self):
+        sent = []
+
+        def transport(url, key, body):
+            sent.append(body["model"])
+            return {"choices": [{"message": {"content": "ok"}}]}
+
+        gateway = gw.Gateway(1, None, True, Providers.ENV, transport)
+        sides = {n: {"model": None} for n in ("old", "new")}
+        for side, model in (("old", "openai.gpt-oss-20b-1:0"), ("new", "eval-model")):
+            gateway.begin(side, "c", 0, None, None)
+            gateway.call({"model": model, "messages": []})
+        self.assertEqual(sent[0], "openai.gpt-oss-20b-1:0")
+        with self.assertRaises(RuntimeError):
+            core.model_notes(gateway, sides)
 
 
 class Screens(unittest.TestCase):

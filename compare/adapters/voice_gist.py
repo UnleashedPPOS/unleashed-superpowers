@@ -26,7 +26,7 @@ def run(case_id):
             return original(target, name, value, **kw)
 
         async def chain(messages, **kwargs):
-            reply = ask(messages)
+            reply = ask(messages, model=kwargs.get("model"))
             if reply.get("repo_fake"):
                 return await value(messages, **kwargs)
             said.append(reply["content"])

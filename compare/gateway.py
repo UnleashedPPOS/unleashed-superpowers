@@ -10,6 +10,7 @@ import os
 import secrets
 import threading
 import time
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -104,6 +105,8 @@ class Gateway:
         self.calls: list[dict] = []
         self.failed = False
         self.recording: dict = {}
+        self.requested: dict = {}  # side -> model names the repo's own code asked for
+        self.unserved: dict = {}   # side -> those of them this chain cannot serve
         self._server = None
 
     def begin(self, side: str, case: str, repeat: int, model: str | None, prompt_text: str | None):
@@ -131,8 +134,19 @@ class Gateway:
         if self.recorded == "repo":
             return {"repo_fake": True, "messages": messages}
         if self.recorded is not None:
-            return self._replay(role)
+            return self._replay(role, bool(request.get("json")))
         model = ctx.get("model") if role == "answer" else None  # the judge is the same for both sides
+        asked = str(request.get("model") or "") if role == "answer" else ""
+        if asked:
+            self.requested.setdefault(ctx["side"], set()).add(asked)
+            if not model:
+                try:
+                    if build_hops(asked, self.sensitive, self.env):
+                        model = asked
+                except ValueError:
+                    pass
+                if not model:
+                    self.unserved.setdefault(ctx["side"], set()).add(asked)
         max_tokens = max(int(request.get("max_tokens") or 0), ANSWER_TOKENS)
         hops = build_hops(model, self.sensitive, self.env)
         if not hops:
@@ -160,26 +174,38 @@ class Gateway:
                     usd = (usage["prompt_tokens"] * price_in + usage["completion_tokens"] * price_out) / 1e6
                 else:
                     usd = worst
-            except Exception as err:  # a failed call may still be billed, so charge the input
-                self._charge(in_est * price_in / 1e6)
+            except Exception as err:
+                # Refused outright costs the input at most. A timeout, a dropped line or an unreadable
+                # reply may have been generated and billed in full.
+                code = err.code if isinstance(err, urllib.error.HTTPError) else 0
+                usd = in_est * price_in / 1e6 if (400 <= code < 500 and code != 408) or code == 503 else worst
+                self._charge(usd)
+                self.calls.append({"role": role, "provider": hop["name"], "model": hop["model"], "usd": usd,
+                                   "seconds": round(time.monotonic() - start, 3), "failed": True})
                 errors.append(f"{hop['name']}: {type(err).__name__} {getattr(err, 'code', '')}".strip())
                 continue
             self._charge(usd)
             self.calls.append({"role": role, "provider": hop["name"], "model": hop["model"], "usd": usd,
                                "seconds": round(time.monotonic() - start, 3)})
             if content.strip():
-                if role != "answer" or ctx.get("record", True):
-                    self.recording.setdefault(ctx["side"] if role == "answer" else role, {}).setdefault(ctx["case"], []).append(content.strip())
+                bank = self.recording.setdefault(ctx["side"] if role == "answer" else f"{role}:{ctx['side']}", {})
+                bank.setdefault(ctx["case"], {"repeats": {}})["repeats"].setdefault(str(ctx["repeat"]), []).append(content.strip())
                 return {"content": unfence(content.strip()) if request.get("json") else content.strip()}
             errors.append(f"{hop['name']}: empty reply")
         self.failed = True
         raise ProviderError("; ".join(errors))
 
-    def _replay(self, role: str) -> dict:
+    def _replay(self, role: str, as_json: bool) -> dict:
         ctx = self.context
-        key = ctx["side"] if role == "answer" else role
-        bank = self.recorded.get(key) or {}
+        key = ctx["side"] if role == "answer" else f"{role}:{ctx['side']}"
+        # A hand-written file may give both sides one judge.
+        bank = self.recorded.get(key) or (self.recorded.get(role) if role != "answer" else None) or {}
         entry = bank.get(ctx["case"], bank.get("*"))
+        if isinstance(entry, dict) and "repeats" in entry:  # made by --record: this repeat's calls, in order
+            said = entry["repeats"].get(str(ctx["repeat"])) or []
+            n = ctx["n"].get(role, 0)
+            ctx["n"][role] = n + 1
+            entry = said[n] if n < len(said) else None
         if entry is None:
             self.failed = True
             raise ProviderError(f"no recorded {role} for {key}/{ctx['case']}")
@@ -194,7 +220,7 @@ class Gateway:
         self._charge(usd)
         self.calls.append({"role": role, "provider": "recorded", "model": "recorded", "usd": usd,
                            "seconds": float(entry.get("seconds", 0.0))})
-        return {"content": entry["content"]}
+        return {"content": unfence(entry["content"]) if as_json else entry["content"]}
 
     def start(self) -> str:
         gateway = self

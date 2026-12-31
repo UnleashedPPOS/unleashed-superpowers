@@ -27,12 +27,15 @@ A safety example that fails once in three goes counts as worse, so a shaky one c
 ## Money and providers
 Adapters get no keys. Every model call goes through `gateway.py`: Bedrock, then Groq, then Anthropic; never OpenRouter;
 health or journal evals (all but `superpowers-skills`) never use Groq. `model=` is served only by that model's provider.
+A side without `model=` uses the model the repo's code asks for when this chain can serve it. If it cannot, or the
+eval never says (`phone-siri`), the report says so: a model swap on a `branch=` is then not tested, so name `model=`.
 The run stops before a call that could pass the cap ($1 by default). Prices are deliberately high estimates.
 
 ## Two kinds of eval
 - **Model evals** (`systems-triage`, `leadgen-replies`, `phone-siri`, `voice-callnotes`, `superpowers-skills`): take
   `model=`, `prompt=`, `branch=`. `prompt=FILE` replaces the system message the model is sent.
 - **Suites** (`*-evals`, `superpowers-tests`): the repo's own offline tests, each test one example; `branch=` only.
+  A test that already fails on the old side is not scored unless the new side passes it.
   Both sides run the old side's tests, so deleting a test does not hide it.
 
 The evals are imported or run from their repo, never copied. A branch is read from a throwaway clone and uses the main

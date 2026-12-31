@@ -188,7 +188,10 @@ def run_suite(spec, sides, dirs, temp: Path, repeats, answers, safety_re, notes)
             report = temp / f"{name}-{repeat}.xml"
             cmd = command(spec, dirs[name]) + [a.replace("{out}", str(report)) for a in spec["report_args"]]
             start = time.monotonic()
-            done = subprocess.run(cmd, cwd=dirs[name], env=clean_env({"PYTHONPATH": python_path(dirs[name]), "PYTHONDONTWRITEBYTECODE": "1"}), capture_output=True, text=True, timeout=1800)
+            # Keys are stripped, so a machine that signs commits must not be asked to sign the tests' own.
+            env = clean_env({"PYTHONPATH": python_path(dirs[name]), "PYTHONDONTWRITEBYTECODE": "1",
+                             "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "commit.gpgsign", "GIT_CONFIG_VALUE_0": "false"})
+            done = subprocess.run(cmd, cwd=dirs[name], env=env, capture_output=True, text=True, timeout=1800)
             seconds = time.monotonic() - start
             found = junit_results(report) if report.exists() else {}
             if not found:
@@ -207,14 +210,36 @@ def run_suite(spec, sides, dirs, temp: Path, repeats, answers, safety_re, notes)
                                 "seconds": round(seconds / len(found), 3)})
         results[name] = runs
     ids = sorted(set().union(*results["old"]))
-    cases, pairs = [], []
+    cases, pairs, unscored = [], [], []
     for case in ids:
         safety = bool(safety_re.search(case))
         old = [r[case]["score"] for r in results["old"] if case in r]
         new = [r[case]["score"] if case in r else 0.0 for r in results["new"]]  # a lost test counts as failed
         cases.append({"id": case, "safety": safety})
+        if not any(old) and not all(new):  # already failing on the old side: it cannot show anything got worse
+            unscored.append({"id": case, "safety": safety})
+            continue
         pairs.append({"id": case, "safety": safety, "old": sum(old) / len(old), "new": sum(new) / len(new)})
-    return cases, pairs, []
+    if unscored:
+        notes.append(f"{len(unscored)} test(s) already fail on the old side and were not scored.")
+    return cases, pairs, unscored
+
+
+def model_notes(gateway, sides) -> list[str]:
+    """What the repo's own code asked for. A side named with model= was told, so nothing to check there."""
+    asked = {n: sorted(gateway.requested.get(n, ())) for n, s in sides.items() if not s["model"]}
+    unserved = {m for n in asked for m in gateway.unserved.get(n, ())}
+    if unserved and len(asked) == 2 and asked["old"] != asked["new"]:
+        raise RuntimeError(f"the sides ask for different models (old {', '.join(asked['old']) or 'none'}; new "
+                           f"{', '.join(asked['new']) or 'none'}) that this tool cannot serve: name them with model=")
+    notes = []
+    if unserved:
+        notes.append(f"The code asked for {', '.join(sorted(unserved))}, which this tool cannot serve; "
+                     "the default chain answered, so this may not be the production model.")
+    if any(not v for v in asked.values()):
+        notes.append("This eval does not say which model the repo's code picks, so a model change on a branch is "
+                     "not tested. Name models with model=.")
+    return notes
 
 
 def run(name, old, new, *, registry=None, repos_dir=None, out=None, recorded=None, record=None, repeats=None,
@@ -233,6 +258,9 @@ def run(name, old, new, *, registry=None, repos_dir=None, out=None, recorded=Non
         raise ValueError(f"'{name}' runs the repo's own offline tests, so only branch= sides make sense")
     if recorded not in (None, "repo"):
         recorded = json.loads(Path(recorded).read_text())
+        # A recording made over several repeats is replayed over the same ones.
+        repeats = repeats or max((int(r) + 1 for bank in recorded.values() for entry in bank.values()
+                                  if isinstance(entry, dict) for r in entry.get("repeats", {})), default=None)
     if recorded == "repo" and any(s["model"] or s["prompt"] for s in sides.values()):
         raise ValueError("the repo's own fake model ignores model= and prompt=; run live or give a recordings file")
     repeats = repeats or (1 if suite or recorded is not None else 3)
@@ -240,6 +268,11 @@ def run(name, old, new, *, registry=None, repos_dir=None, out=None, recorded=Non
     out.mkdir(parents=True, exist_ok=True)
     extra = {"transport": transport} if transport else {}
     gateway = gw.Gateway(cap, recorded, spec.get("sensitive", True), env, **extra)
+    if recorded is None and not suite:
+        for side_name, side in sides.items():  # fail before the first example, not once per example
+            if not gw.build_hops(side["model"], gateway.sensitive, gateway.env):
+                raise ValueError(f"no provider key for the {side_name} side "
+                                 "(BEDROCK_API_KEY, GROQ_API_KEY, ANTHROPIC_API_KEY)")
     answers: list = []
     start = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
@@ -258,7 +291,9 @@ def run(name, old, new, *, registry=None, repos_dir=None, out=None, recorded=Non
             finally:
                 gateway.stop()
     if recorded is None and not suite:
-        used = {n: sorted({c["model"] for a in answers if a["side"] == n for c in a["calls"] if c["role"] == "answer"})
+        notes += model_notes(gateway, sides)
+        used = {n: sorted({c["model"] for a in answers if a["side"] == n for c in a["calls"]
+                           if c["role"] == "answer" and not c.get("failed")})
                 for n in ("old", "new")}
         notes.append(f"Models that answered: old {', '.join(used['old']) or 'none'}; new {', '.join(used['new']) or 'none'}.")
     result = vd.decide(pairs, unscored=unscored, stopped=gateway.stopped,
