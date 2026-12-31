@@ -19,7 +19,10 @@
    "seo-geo": "Helps your websites get found in search and by AI answers",
    "session-handoff": "Writes a note so a new chat carries on where this one stopped",
    "supabase-cli": "Works on the databases from the command line",
-   "where-work-runs": "Decides where each job runs and checks it really started"
+   "where-work-runs": "Decides where each job runs and checks it really started",
+   "final-check": "Has someone fresh try the finished thing before you are told it is done",
+   "learning-loop": "Tests a new way beside the old one and keeps whichever scores better",
+   "winning-products": "Checks people really buy a thing before we make our own version"
   },
   "command": {
    "ai-native-reframe": "Looks over an AI design for office-style thinking",
@@ -29,7 +32,8 @@
    "high-level-mode": "Switches short replies on or off",
    "learnings": "Turns a correction into something that is checked every time",
    "red-team": "Attacks the claim that the work is done",
-   "ship-check": "The full check before anything is called finished"
+   "ship-check": "The full check before anything is called finished",
+   "compare": "Puts the old and new way side by side and says which to keep"
   },
   "hook": {
    "archive-ready-gate": "Runs the close-the-chat check before a chat looks finished",

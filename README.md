@@ -86,6 +86,10 @@ After the merge, one agent that neither built nor reviewed the work gets only th
 
 For anything done many times that can be scored (messages, prompts, prices, rankings). [`loop.py`](skills/learning-loop/scripts/loop.py) fixes the rules before the test, splits old and new fairly, sizes a yes/no test from how often it happens now, and gives no verdict under 30 results each. Taken from what works in the Money Printer.
 
+**`winning-products`** — Proof that people pay, before anyone designs.
+
+For anything made to sell on a marketplace. [`market.py`](skills/winning-products/scripts/market.py) lists the phrases buyers type, counts shops with a recent buyer review on that kind of listing, works out what is left per sale, and sorts a shop's own listings into not found, too few views to judge, seen but not bought, and winners. At most 5 products at a time, and three separate AI buyers must say yes. Its cut-offs are starting guesses, and it says so.
+
 **`high-level`** — High-Level mode: end-state-only reporting.
 
 Like caveman mode, but you keep normal sentences and drop everything the reader doesn't need. No narration while the agent works, then one status page that lists only open items (Needs you first, count headline, finished items moved to a done log) and a one-line chat reply. One line per item, each fact said once, three short lines at most in chat, with open items kept on the page. Say "high-level mode" (or `/high-level`) to turn it on and "normal mode" to turn it off.
