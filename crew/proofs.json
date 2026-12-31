@@ -1,0 +1,53 @@
+{
+ "unleashed-superpowers:heads-up-block": {
+  "at": "2026-12-30T13:59:31Z",
+  "brain": "1d73da8fbc89",
+  "checks": {
+   "does_job": true,
+   "earns_place": true,
+   "stays_out": true,
+   "turns_up": true
+  },
+  "scores": {
+   "does_job": "3/3",
+   "stays_out": "5/5",
+   "turns_up": "5/5",
+   "without_it": "0/3"
+  },
+  "version": "8d3f2fed5a44"
+ },
+ "unleashed-superpowers:session-handoff": {
+  "at": "2026-12-30T14:05:01Z",
+  "brain": "1d73da8fbc89",
+  "checks": {
+   "does_job": true,
+   "earns_place": true,
+   "stays_out": true,
+   "turns_up": true
+  },
+  "scores": {
+   "does_job": "3/3",
+   "stays_out": "5/5",
+   "turns_up": "5/5",
+   "without_it": "0/3"
+  },
+  "version": "71e707ca26ed"
+ },
+ "unleashed-superpowers:supabase-cli": {
+  "at": "2026-12-30T14:02:40Z",
+  "brain": "1d73da8fbc89",
+  "checks": {
+   "does_job": true,
+   "earns_place": true,
+   "stays_out": true,
+   "turns_up": true
+  },
+  "scores": {
+   "does_job": "3/3",
+   "stays_out": "5/5",
+   "turns_up": "5/5",
+   "without_it": "2/3"
+  },
+  "version": "1c3242dd5064"
+ }
+}

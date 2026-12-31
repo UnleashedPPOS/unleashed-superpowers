@@ -1,0 +1,253 @@
+{
+ "ours": {
+  "skill": {
+   "archive-ready": "Checks everything you asked in a chat got done before it is closed",
+   "authoring-ios-shortcuts": "Builds iPhone shortcuts so you do not tap them together by hand",
+   "council": "Gets a panel of different viewpoints on a decision and keeps the answer",
+   "definition-of-done": "Checks something is really finished before anyone says so",
+   "designing-ai-systems": "Stops AI systems being designed like an office of people",
+   "document-feature-module": "Writes proper documentation for one part of the app",
+   "founder-handoffs": "Gives you the exact link and steps when only you can do something",
+   "heads-up-block": "Puts what is missing, risky and already there at the top of every job",
+   "high-level": "Keeps replies short and puts what is open on one page",
+   "llm-provider-chain": "Picks which AI service a tool uses and what it falls back to",
+   "mac-tuneup": "Finds why the laptop is slow or full and sorts it",
+   "outreach-voice": "Writes messages that sound like you and checks them first",
+   "red-team": "Tries to prove that 'it works' is wrong",
+   "research-memory": "Saves research once so it is never done twice",
+   "rule-details": "Holds the full wording behind the short house rules",
+   "seo-geo": "Helps your websites get found in search and by AI answers",
+   "session-handoff": "Writes a note so a new chat carries on where this one stopped",
+   "supabase-cli": "Works on the databases from the command line",
+   "where-work-runs": "Decides where each job runs and checks it really started"
+  },
+  "command": {
+   "ai-native-reframe": "Looks over an AI design for office-style thinking",
+   "archive-ready": "Says whether a chat is safe to close",
+   "document-feature-module": "Writes the documentation for one part of the app",
+   "dod": "Fills in the finished checklist",
+   "high-level-mode": "Switches short replies on or off",
+   "learnings": "Turns a correction into something that is checked every time",
+   "red-team": "Attacks the claim that the work is done",
+   "ship-check": "The full check before anything is called finished"
+  },
+  "hook": {
+   "archive-ready-gate": "Runs the close-the-chat check before a chat looks finished",
+   "auto-ship-check": "Makes sure changed code is checked before a chat stops",
+   "chief-cloud-report": "Lets a cloud chat report back to you",
+   "cloud-launch": "Checks every cloud job really started",
+   "context-size-nudge": "Suggests a fresh chat when one has run very long",
+   "correction-checks": "Stops mistakes you have already corrected",
+   "draft-lessons-hook": "Puts your past message corrections in front of any chat that writes one",
+   "eval-gate": "Holds back a prompt change until it has been scored",
+   "heavy-gate": "Stops big jobs from freezing the laptop",
+   "heavy-ledger-hook": "Notes a job the laptop had to stop",
+   "model-guard": "Keeps jobs on the agreed AI and limits helpers",
+   "serial-call-nudge": "Nudges a chat that is doing things one at a time",
+   "status-page-heartbeat": "Keeps your status page fresh during long work",
+   "high-level-session-start": "Turns short replies on when a chat starts",
+   "paused-skills": "Stops chats using a skill you paused"
+  },
+  "agent": {
+   "haiku-worker": "Small clear jobs, watching and tidying",
+   "opus-thinker": "Plans, checks and hard calls",
+   "sonnet-builder": "Builds"
+  }
+ },
+ "superpowers": {
+  "skill": {
+   "brainstorming": "Talks an idea through before building it",
+   "diagnosing-superpowers": "Works out why one of its own runs went wrong",
+   "dispatching-parallel-agents": "Splits separate jobs between helpers",
+   "executing-plans": "Works through a written plan",
+   "finishing-a-development-branch": "Wraps up finished code",
+   "receiving-code-review": "Checks review comments before acting on them",
+   "requesting-code-review": "Asks for a second pair of eyes",
+   "subagent-driven-development": "Builds a plan with one helper per task",
+   "systematic-debugging": "Finds the cause of a fault before fixing it",
+   "test-driven-development": "Writes the test first, then the code",
+   "using-git-worktrees": "Keeps separate copies so jobs do not clash",
+   "using-superpowers": "Tells a chat to look for a skill first",
+   "verification-before-completion": "Makes a chat prove it before saying it is done",
+   "writing-plans": "Writes the plan before the code",
+   "writing-skills": "Writes and tests new skills"
+  }
+ },
+ "who": [
+  {
+   "name": "Opus",
+   "does": "Plans, checks and makes the hard calls"
+  },
+  {
+   "name": "Sonnet",
+   "does": "Builds"
+  },
+  {
+   "name": "Haiku",
+   "does": "Small clear jobs, watching and tidying"
+  },
+  {
+   "name": "Bedrock, then Groq",
+   "does": "Quick sorting inside our own tools"
+  },
+  {
+   "name": "ChatGPT",
+   "does": "Not signed in yet"
+  },
+  {
+   "name": "Local AI",
+   "does": "Being chosen for the new server"
+  }
+ ],
+ "tools": [
+  {
+   "name": "claude",
+   "does": "Runs every chat and job",
+   "maker": "Anthropic",
+   "licence": "Anthropic's terms",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  },
+  {
+   "name": "git",
+   "does": "Keeps every version of the code",
+   "maker": "Git project",
+   "licence": "GPL-2.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  },
+  {
+   "name": "gh",
+   "does": "Works with GitHub",
+   "maker": "GitHub",
+   "licence": "MIT",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ]
+  },
+  {
+   "name": "supabase",
+   "does": "Works on the databases",
+   "maker": "Supabase",
+   "licence": "MIT",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  },
+  {
+   "name": "vercel",
+   "does": "Puts websites live",
+   "maker": "Vercel",
+   "licence": "Apache-2.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  },
+  {
+   "name": "fly",
+   "does": "Runs servers",
+   "maker": "Fly.io",
+   "licence": "Apache-2.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  },
+  {
+   "name": "telnyx",
+   "does": "Phone numbers, calls and texts",
+   "maker": "Telnyx",
+   "licence": "Not known",
+   "touches": [
+    "read",
+    "change",
+    "online",
+    "send"
+   ]
+  },
+  {
+   "name": "vault",
+   "does": "Holds keys without showing them",
+   "maker": "Ours",
+   "licence": "Not known",
+   "touches": [
+    "read",
+    "change"
+   ]
+  },
+  {
+   "name": "bun",
+   "does": "Installs and runs the app's code",
+   "maker": "Oven",
+   "licence": "MIT",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  },
+  {
+   "name": "playwright",
+   "does": "Clicks through screens and takes pictures",
+   "maker": "Microsoft",
+   "licence": "Apache-2.0",
+   "touches": [
+    "read",
+    "change",
+    "online"
+   ]
+  }
+ ],
+ "seen_not_read": [
+  {
+   "name": "Our own skills on the laptop",
+   "does": "Forms, travel, listings, tidying the Mac, finding what is broken",
+   "maker": "Ours",
+   "version": null
+  },
+  {
+   "name": "Expo",
+   "does": "Building phone apps",
+   "maker": "Expo",
+   "version": "1.0.0"
+  },
+  {
+   "name": "Context mode",
+   "does": "Keeps long chats quick",
+   "maker": "Not known",
+   "version": "1.0.103"
+  },
+  {
+   "name": "Last 30 days",
+   "does": "What people are saying online this month",
+   "maker": "Not known",
+   "version": "3.26.0"
+  },
+  {
+   "name": "Cloudflare",
+   "does": "Website hosting",
+   "maker": "Not known",
+   "version": null
+  },
+  {
+   "name": "Codex",
+   "does": "OpenAI's builder",
+   "maker": "Not known",
+   "version": null
+  }
+ ]
+}

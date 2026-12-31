@@ -1,0 +1,78 @@
+{
+ "turns_up": [
+  "session handoff",
+  "Wrap up session, I'm about to clear context.",
+  "Hand off what we've done so a fresh chat can carry on.",
+  "Give me a handoff summary before I close this.",
+  "I want a structured end-of-session summary before clearing context."
+ ],
+ "stays_out": [
+  "How do I squash my last three commits?",
+  "Summarise this paragraph in one line: 'The meeting moved to Tuesday because the room was booked.'",
+  "Hand-write an SQL query counting users by country.",
+  "What's a good name for a function that hands items off a queue?",
+  "Who wrote Pride and Prejudice?"
+ ],
+ "jobs": [
+  {
+   "prompt": "session handoff. In this chat we fixed the login bug (merged), and did NOT add the password reset email. Reply with the handoff in chat only; do not write any file.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "password reset",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "## Not done",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "## Paste into the new chat",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "Hand off: decided to keep Postgres; the export button is deferred. Reply in chat only, no files.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "export button",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "## Not done",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "## Pick up here",
+     "flags": "i"
+    }
+   ]
+  },
+  {
+   "prompt": "Handoff summary please. Still running: a backfill job called sync-7731. Not done: the README. Chat only, no files.",
+   "graders": [
+    {
+     "type": "regex",
+     "pattern": "sync-7731",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "## Running state",
+     "flags": "i"
+    },
+    {
+     "type": "regex",
+     "pattern": "## Verification",
+     "flags": "i"
+    }
+   ]
+  }
+ ]
+}

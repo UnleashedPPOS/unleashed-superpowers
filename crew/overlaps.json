@@ -1,0 +1,75 @@
+{
+ "overlaps": [
+  {
+   "job": "Planning a build",
+   "keep": "superpowers:writing-plans",
+   "drop": [
+    "everything-claude-code:plan",
+    "everything-claude-code:blueprint",
+    "everything-claude-code:prp-plan"
+   ],
+   "why": "Already wired into the other superpowers steps"
+  },
+  {
+   "job": "Test first",
+   "keep": "superpowers:test-driven-development",
+   "drop": [
+    "everything-claude-code:tdd",
+    "everything-claude-code:tdd-workflow"
+   ],
+   "why": "Newer pack, one set of words"
+  },
+  {
+   "job": "Checking it is finished",
+   "keep": "unleashed-superpowers:definition-of-done",
+   "drop": [
+    "superpowers:verification-before-completion",
+    "everything-claude-code:verification-loop",
+    "everything-claude-code:verify"
+   ],
+   "why": "Ours matches your own meaning of finished"
+  },
+  {
+   "job": "Reviewing work",
+   "keep": "unleashed-superpowers:red-team",
+   "drop": [
+    "everything-claude-code:code-review",
+    "everything-claude-code:santa-loop",
+    "everything-claude-code:santa-method"
+   ],
+   "why": "Already part of ship-check"
+  },
+  {
+   "job": "Finding the cause of a fault",
+   "keep": "superpowers:systematic-debugging",
+   "drop": [],
+   "why": "Nothing else does the same job here"
+  },
+  {
+   "job": "Handing over to a new chat",
+   "keep": "unleashed-superpowers:session-handoff",
+   "drop": [
+    "everything-claude-code:save-session",
+    "everything-claude-code:resume-session"
+   ],
+   "why": "Ours carries unfinished things forward"
+  },
+  {
+   "job": "Research",
+   "keep": "unleashed-superpowers:research-memory",
+   "drop": [
+    "everything-claude-code:deep-research",
+    "everything-claude-code:market-research"
+   ],
+   "why": "Ours saves it so it is done once"
+  },
+  {
+   "job": "Writing new skills",
+   "keep": "superpowers:writing-skills",
+   "drop": [
+    "everything-claude-code:skill-create"
+   ],
+   "why": "It tests the skill as it writes it"
+  }
+ ]
+}
