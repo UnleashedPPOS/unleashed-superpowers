@@ -314,6 +314,17 @@ class EventTest(TempHome):
             if e.get("action") == "ask":
                 self.assertTrue(e.get("cloud"), e["id"])
 
+    def test_pre_tool_read_and_grep_of_secret_files(self):
+        def call(tool, **inp):
+            return self.call({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": inp})
+        for out in (call("Read", file_path="/app/.env"), call("Grep", pattern="KEY", path="/app/.env", output_mode="content"),
+                    call("Grep", pattern="KEY", glob=".env*", output_mode="content")):
+            self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "deny")
+            self.assertIn("print-secret", out["hookSpecificOutput"]["permissionDecisionReason"])
+        self.assertFalse(call("Read", file_path="/app/.env.example"))
+        self.assertFalse(call("Grep", pattern="KEY", path="/app/.env"))  # file names only
+        self.assertFalse(call("Grep", pattern="process.env", path="/app/src", output_mode="content"))
+
     def test_pre_tool_write_and_multiedit(self):
         out = self.call({"hook_event_name": "PreToolUse", "tool_name": "MultiEdit",
                          "tool_input": {"file_path": "src/pages/Home.tsx", "edits": [{"old_string": "a", "new_string": "The Uber for coaches"}]}})
