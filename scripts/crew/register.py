@@ -45,7 +45,7 @@ def scan(pack, root, plain, meta):
         for sub in ("cloud-kit/hooks", "hooks"):
             for n in sorted(os.listdir(os.path.join(root, sub))):
                 stem, ext = os.path.splitext(n)
-                if ext in (".py", ".sh") and stem not in ("corrections_lib", "heavy_lib"):
+                if ext in (".py", ".sh") and stem not in ("corrections_lib", "heavy_lib", "secret_lib"):
                     out.append(entry(pack, "hook", stem, os.path.join(root, sub, n), plain, meta))
     else:
         path = os.path.join(root, "hooks", "hooks.json")

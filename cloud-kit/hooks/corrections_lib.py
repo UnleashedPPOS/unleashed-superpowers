@@ -5,7 +5,7 @@ Founder corrections live as data in corrections.json next to this file. An entry
 ("check": "fn:<name>"). Each check names a surface (where it looks) and an action:
 
   surfaces: bash (a Bash command), write (text an Edit/Write/MultiEdit/NotebookEdit adds),
-            reply (the final chat reply), prompt (the founder's message), turn (text the
+            read (the file a Read / Grep call would show), reply (the final chat reply), prompt (the founder's message), turn (text the
             assistant wrote next to a tool call while working)
   actions:  block (PreToolUse deny / Stop block), ask (PreToolUse ask),
             warn (PostToolUse context), context (UserPromptSubmit context)
@@ -17,6 +17,8 @@ checks never fire. Standard library only.
 """
 import base64, json, os, re, time
 from urllib.parse import urlsplit
+
+import secret_lib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REGISTRY = os.path.join(HERE, "corrections.json")
@@ -98,6 +100,10 @@ def fn_secret(entry, text, ctx):
         return None  # storing the pasted value in the vault is the fix, not the leak
     kinds = find_secrets(text, passwords=surface in ("reply", "prompt", "bash"))
     return ", ".join(kinds) if kinds else None
+
+
+def fn_print_secret(entry, text, ctx):
+    return secret_lib.find(text)
 
 
 # ---------------------------------------------------------------- OpenRouter outside the OS app
@@ -315,6 +321,7 @@ def fn_no_replies_claim(entry, text, ctx):
 FUNCTIONS = {
     "no_replies_claim": fn_no_replies_claim,
     "secret": fn_secret,
+    "print_secret": fn_print_secret,
     "openrouter_outside_os": fn_openrouter_outside_os,
     "unverified_url": fn_unverified_url,
     "status_in_chat": fn_status_in_chat,

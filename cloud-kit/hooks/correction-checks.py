@@ -4,7 +4,7 @@
 Founder 2026-11-16: corrections typed into Claude should become verifiers, checks, skills and
 hooks, because many are never learned and he repeats himself. One script, four events:
 
-  PreToolUse        Bash / Edit / Write / MultiEdit / NotebookEdit / Agent: "block" checks deny the call,
+  PreToolUse        Read / Grep / Bash / Edit / Write / MultiEdit / NotebookEdit / Agent: "block" checks deny the call,
                     "ask" checks ask first (credentials, OpenRouter outside the OS app, banned
                     providers, "X for Y" brand copy, empty commits, test-account deletes ...).
   PostToolUse       "warn" checks on the same input add a nudge (commit message format), and text
@@ -40,6 +40,12 @@ def tool_surface(name, inp):
         return None
     if name == "Bash":
         return "bash", inp.get("command") or "", ""
+    if name == "Read":
+        return "read", lib.secret_lib.READ_PREFIX + str(inp.get("file_path") or ""), ""
+    if name == "Grep" and inp.get("output_mode") == "content":
+        paths = [str(inp.get(k) or "") for k in ("path", "glob")]
+        shown = next((p for p in paths if lib.secret_lib.is_secret_file(p)), "")
+        return "read", lib.secret_lib.READ_PREFIX + shown, ""
     if name in EDIT_TOOLS:
         if name == "MultiEdit":
             text = "\n".join(e.get("new_string") or "" for e in inp.get("edits") or [] if isinstance(e, dict))
